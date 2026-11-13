@@ -1,0 +1,12 @@
+// Feature matrix of the FireSuppression variant point. Elements gated by `feature="..."` must name
+// a feature declared here, and a variant that provides the element must declare the feature.
+// Variants are not versions: absence of a feature in a variant is not an incompatibility (ICD 9.4).
+variant-point "FireSuppression" {
+    feature "NacelleZone"
+    feature "TowerBaseZone"
+    feature "DualDetectorConfirmation"
+    variant "Variant1" status="legacy"  // lamp/valve based system, modelled in the legacy IDL only
+    variant "Variant3" status="active" node="Variant3" {
+        has "NacelleZone" "TowerBaseZone" "DualDetectorConfirmation"
+    }
+}

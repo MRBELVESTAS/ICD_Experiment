@@ -1,0 +1,13 @@
+// Facade interface of the whole subsystem. It owns no definitions: it promotes selected elements
+// of descendant nodes (by reference), so peers see one stable contract while the internal
+// allocation (variants, components) may change underneath (ICD 9.4 "facade first").
+interface "IFireProtection" id="IF-FP" since="1.0.0" version="1.0.0" {
+    description "Fire protection status as seen by the turbine controller and SCADA"
+    provided {
+        signal "FireSuppression::FS_SuppressionState"
+        signal "FireSuppression::FS_DischargeActive"
+        signal "FireDetection::Variant1::FD_DetectorHealth"
+        alarm  "FireDetection::Variant1::FireDetected"
+        alarm  "FireSuppression::SuppressionDischarged"
+    }
+}

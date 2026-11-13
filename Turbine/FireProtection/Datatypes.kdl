@@ -1,0 +1,27 @@
+// FireProtection-wide datatypes shared by detection and suppression.
+
+enum "FireZone" since="1.0.0" {
+    value "Nacelle" 0
+    value "TowerBase" 1
+}
+
+enum "SuppressionState" since="1.0.0" {
+    value "Idle" 0
+    value "Armed" 1
+    value "PreDischarge" 2
+    value "Discharging" 3
+    value "Discharged" 4
+    value "Inhibited" 5
+    value "Fault" 6
+}
+
+enum "DetectorHealth" since="1.0.0" {
+    value "Ok" 0
+    value "Degraded" 1
+    value "Failed" 2
+}
+
+enum "ConfirmationMode" since="1.0.0" {
+    value "SingleDetector" 0
+    value "DualDetector" 1
+}

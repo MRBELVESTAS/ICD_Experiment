@@ -1,0 +1,32 @@
+// Variant3 interface. `extends` inherits everything from the variant-neutral IFireSuppression.
+// provided = offered to peers (signals out, commands accepted, alarms raised, parameters owned)
+// required = consumed from peers (signals in, commands issued). `optional=#true` = peer may omit it.
+interface "IFireSuppressionVariant3" id="IF-FS3" since="1.0.0" version="1.1.0" extends="FireSuppression::IFireSuppression" extends-version="1.0" {
+    description "Contract of the Variant3 fire suppression controller"
+    requires interface="FireDetection::Variant1::IFireDetectionVariant1" version="1.0"
+
+    provided {
+        signal "FS3_AgentPressure"
+        signal "FS3_CylinderTemperature"
+        signal "FS3_NacelleZoneArmed"
+        signal "FS3_TowerBaseZoneArmed"
+        signal "FS3_AgentPressureLowFlag"
+        parameter "FS3_PreDischargeDelay"
+        parameter "FS3_DischargeDuration"
+        parameter "FS3_AgentPressureLowLimit"
+        parameter "FS3_SignalInvalidDelay"
+        parameter "FS3_ConfirmationMode"
+        parameter "FS3_TowerBaseZoneEnabled"
+        command "FS3_ManualDischarge"
+        command "FS3_InhibitDischarge"
+        command "FS3_ReleaseInhibit"
+        command "FS3_ResetFault"
+        alarm "AgentPressureLowFault"
+    }
+    required {
+        signal "FireDetection::Variant1::FD_NacelleSmokeDetected"
+        signal "FireDetection::Variant1::FD_TowerBaseSmokeDetected" optional=#true
+        signal "FireDetection::Variant1::FD_NacelleHeatAlarm"
+        signal "FireDetection::Variant1::FD_DetectorHealth"
+    }
+}

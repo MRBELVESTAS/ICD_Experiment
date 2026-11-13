@@ -1,0 +1,75 @@
+signal "FS3_AgentPressure" id="SIG-FS3-0001" since="1.0.0" {
+    description "Extinguishing agent cylinder pressure"
+    internalName "FS3_AgentPressure"
+    internalPath "Turbine/FireProtection/FireSuppression/Variant3/Cylinder/Pressure"
+    iecPath "WNAC.FireSupprPres"
+    type "Pressure"
+    unit "bar"
+    resolution 0.1
+    range min=0.0 max=250.0
+    timestamp #true
+    quality "good" "invalid" "substituted"
+    sampleRateHz 10
+    timeoutMs 500
+    ipProtected #false
+    recordedLocally #true
+    trace requirement="REQ-FP-040" test="TC-FS3-001"
+}
+
+signal "FS3_CylinderTemperature" id="SIG-FS3-0002" since="1.1.0" {
+    description "Extinguishing agent cylinder temperature"
+    internalName "FS3_CylinderTemperature"
+    internalPath "Turbine/FireProtection/FireSuppression/Variant3/Cylinder/Temperature"
+    iecPath "WNAC.FireSupprTmp"
+    type "Temperature"
+    unit "degC"
+    resolution 0.5
+    range min=-40.0 max=80.0
+    quality "good" "invalid"
+    sampleRateHz 1
+    timeoutMs 5000
+    recordedLocally #true
+    trace requirement="REQ-FP-041"
+}
+
+signal "FS3_NacelleZoneArmed" id="SIG-FS3-0003" since="1.0.0" {
+    description "Nacelle zone is armed for discharge"
+    internalName "FS3_NacelleZoneArmed"
+    internalPath "Turbine/FireProtection/FireSuppression/Variant3/Zone/Nacelle/Armed"
+    iecPath "WNAC.FireSupprArmNac"
+    type "Boolean"
+    unit "none"
+    timestamp #true
+    quality "good" "invalid"
+    sampleRateHz 10
+    timeoutMs 500
+    feature "NacelleZone"
+    trace requirement="REQ-FP-033" test="TC-FS3-003"
+}
+
+signal "FS3_TowerBaseZoneArmed" id="SIG-FS3-0004" since="1.0.0" {
+    description "Tower base zone is armed for discharge"
+    internalName "FS3_TowerBaseZoneArmed"
+    internalPath "Turbine/FireProtection/FireSuppression/Variant3/Zone/TowerBase/Armed"
+    iecPath "WTOW.FireSupprArmTwr"
+    type "Boolean"
+    unit "none"
+    timestamp #true
+    quality "good" "invalid"
+    sampleRateHz 10
+    timeoutMs 500
+    feature "TowerBaseZone"
+    trace requirement="REQ-FP-033" test="TC-FS3-004"
+}
+
+signal "FS3_AgentPressureLowFlag" id="SIG-FS3-0005" since="1.0.0" deprecated="1.1.0" removal="2.0.0" {
+    description "DEPRECATED: use alarm AgentPressureLowFault. Agent pressure below FS3_AgentPressureLowLimit"
+    internalName "FS3_AgentPressureLowFlag"
+    internalPath "Turbine/FireProtection/FireSuppression/Variant3/Cylinder/PressureLow"
+    type "Boolean"
+    unit "none"
+    quality "good" "invalid"
+    sampleRateHz 1
+    timeoutMs 2000
+    trace requirement="REQ-FP-040"
+}

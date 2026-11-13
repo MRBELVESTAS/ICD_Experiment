@@ -1,0 +1,9 @@
+// Variant-neutral base interface. Variant interfaces `extends` it, so every variant offers at least this.
+interface "IFireSuppression" id="IF-FS" since="1.0.0" version="1.0.0" {
+    description "Minimum contract every fire suppression variant provides"
+    provided {
+        signal "FS_SuppressionState"
+        signal "FS_DischargeActive"
+        alarm "SuppressionDischarged"
+    }
+}

@@ -1,0 +1,9 @@
+// Root of the architecture hierarchy. The folder path below the model root is the namespace path.
+// Include order is irrelevant; every child manifest is parsed recursively so that any ancestor can
+// aggregate everything beneath it (`icd rollup Turbine`).
+node "Turbine" kind="system" version="1.0.0" {
+    description "Wind turbine software architecture (ICD example: FireProtection slice)"
+    include "Datatypes.kdl"
+    include "FireProtection/Architecture.kdl"
+    // Other subsystems (ProdCtrl, Yaw, Brake, ...) are merged here by adding one include line each.
+}

@@ -1,0 +1,89 @@
+// Element templates: which attributes each ICD element may carry, which are mandatory,
+// and how a change to each attribute is classified for versioning (ICD strategy section 9.3).
+//
+//   required  #true  -> validation error if missing (and no default)
+//   layer     contract | binding | doc
+//               contract = visible to peers, goes into the contract snapshot and the compatibility check
+//               binding  = where the value comes from internally (ICD 9.1); never breaks a peer
+//               doc      = editorial only
+//   change    how a modification of a contract attribute is classified when diffing two versions
+//               none   no version step          major  breaking, MAJOR
+//               minor  additive, MINOR          range  widen = minor, narrow = major
+//               rate   increase = minor, decrease = major
+//               finer  smaller resolution = minor, larger = major
+//               set    values added = minor, values removed = major
+// "When unsure, treat the change as breaking."
+//
+// Types: String Real Natural Boolean Uuid Period Range Type Args
+//        Enum:<Name>  List:<type>  RefList:<signal|parameter|command|alarm>
+
+meta {
+    attr "id"         type="String" required=#true  layer="contract" change="major"  // stable identity, never reused
+    attr "since"      type="String" required=#true  layer="doc"      change="none"   // MAJOR.MINOR (or MAJOR.MINOR.PATCH) of first release
+    attr "deprecated" type="String" required=#false layer="doc"      change="none"   // version in which the element was deprecated
+    attr "removal"    type="String" required=#false layer="doc"      change="none"   // planned removal version (must be a MAJOR step)
+    attr "feature"    type="String" required=#false layer="contract" change="none"   // variant feature that gates this element
+    attr "trace"      type="Trace"  required=#false layer="doc"      change="none"   // requirement= hazard= test= links
+}
+
+template "signal" {
+    attr "description"     type="String"             required=#true  layer="doc"      change="none"
+    attr "internalName"    type="String"             required=#true  layer="binding"  change="none"
+    attr "internalPath"    type="String"             required=#false layer="binding"  change="none"
+    attr "iecPath"         type="String"             required=#false layer="contract" change="major"
+    attr "type"            type="Type"               required=#true  layer="contract" change="major"   // SysML: value
+    attr "unit"            type="Enum:UnitKind"      required=#true  layer="contract" change="major"
+    attr "resolution"      type="Real"               required=#false layer="contract" change="finer"
+    attr "range"           type="Range"              required=#false layer="contract" change="range"
+    attr "timestamp"       type="Boolean"            required=#false layer="contract" change="major"   default=#false
+    attr "quality"         type="List:Enum:QualityKind" required=#true layer="contract" change="set"
+    attr "sampleRateHz"    type="Natural"            required=#true  layer="contract" change="rate"
+    attr "timeoutMs"       type="Natural"            required=#true  layer="contract" change="major"
+    attr "ipProtected"     type="Boolean"            required=#false layer="contract" change="major"   default=#false
+    attr "recordedLocally" type="Boolean"            required=#false layer="doc"      change="none"    default=#false
+}
+
+template "parameter" {
+    attr "description"   type="String"        required=#true  layer="doc"      change="none"
+    attr "internalName"  type="String"        required=#true  layer="binding"  change="none"
+    attr "type"          type="Type"          required=#true  layer="contract" change="major"
+    attr "unit"          type="Enum:UnitKind" required=#true  layer="contract" change="major"
+    attr "range"         type="Range"         required=#false layer="contract" change="range"
+    attr "default"       type="Any"           required=#true  layer="contract" change="major"
+    attr "access"        type="Enum:AccessKind" required=#true layer="contract" change="major"
+    attr "persistent"    type="Boolean"       required=#true  layer="contract" change="major"
+    attr "auditRequired" type="Boolean"       required=#false layer="contract" change="major"   default=#false
+    attr "activation"    type="String"        required=#false layer="doc"      change="none"
+}
+
+template "command" {
+    attr "description"   type="String" required=#true  layer="doc"      change="none"
+    attr "internalName"  type="String" required=#true  layer="binding"  change="none"
+    attr "internalSource" type="String" required=#true layer="binding"  change="none"
+    attr "internalPath"  type="String" required=#false layer="binding"  change="none"
+    attr "args"          type="Args"   required=#false layer="contract" change="major"   // added args with a default are MINOR
+    attr "preconditions" type="String" required=#true  layer="contract" change="major"
+    attr "response"      type="String" required=#true  layer="contract" change="major"
+}
+
+template "alarm" {
+    attr "vmp-global-id"         type="Natural"            required=#true  layer="binding"  change="none"
+    attr "vmp-classic-id"        type="Natural"            required=#false layer="binding"  change="none"
+    attr "uuid"                  type="Uuid"               required=#true  layer="contract" change="major"
+    attr "description"           type="String"             required=#true  layer="doc"      change="none"
+    attr "parameters"            type="RefList:parameter"  required=#false layer="binding"  change="none"
+    attr "signals"               type="RefList:signal"     required=#false layer="binding"  change="none"
+    attr "initial-type"          type="Enum:AlarmInitialType" required=#true layer="contract" change="major"
+    attr "ack-type-required"     type="Enum:AlarmAckType"  required=#true  layer="contract" change="major"
+    attr "warning-timeout"       type="Period"             required=#false layer="contract" change="major"
+    attr "max-auto-count"        type="Natural"            required=#false layer="contract" change="major"
+    attr "max-auto-period"       type="Period"             required=#false layer="contract" change="major"
+    attr "stabilize-period"      type="Period"             required=#false layer="contract" change="major"
+    attr "iec-category"          type="Enum:IecCategory"   required=#true  layer="contract" change="major"
+    attr "iec-optional-category" type="String"             required=#false layer="contract" change="major"
+    attr "trigger-time-trace"    type="Boolean"            required=#false layer="doc"      change="none"
+    attr "paneltext"             type="String"             required=#true  layer="doc"      change="none"
+    attr "logtext"               type="String"             required=#true  layer="doc"      change="none"
+    attr "shutdown-type"         type="Enum:ShutdownType"  required=#true  layer="contract" change="major"
+    attr "engineering-system"    type="String"             required=#true  layer="binding"  change="none"
+}

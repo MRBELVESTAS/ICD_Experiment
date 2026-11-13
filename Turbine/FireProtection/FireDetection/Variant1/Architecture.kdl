@@ -1,0 +1,14 @@
+node "Variant1" kind="variant" version="1.0.0" {
+    description "Addressable optical smoke detectors plus a nacelle heat detector"
+    component "CFireDetectionVariant1" {
+        implements "IFireDetectionVariant1"
+        cycleMs 100
+    }
+    include "Interface.kdl"
+    include "Signals.kdl"
+    include "Parameters.kdl"
+    include "Commands.kdl"
+    include "Alarms.kdl"
+    include "Behavior.kdl"
+    include "Security.kdl"
+}

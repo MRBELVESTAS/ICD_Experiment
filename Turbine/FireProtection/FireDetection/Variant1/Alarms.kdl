@@ -1,0 +1,42 @@
+alarm "FireDetected" id="ALM-FD1-0001" since="1.0.0" {
+    vmp-global-id 5001
+    vmp-classic-id 5001
+    uuid "1f4e6e32-e463-4f64-a918-8cf6de8ae3f9"
+    description "Smoke or heat detected. Alarm is active when any of the following holds: FD_NacelleSmokeDetected, FD_TowerBaseSmokeDetected, FD_NacelleHeatAlarm."
+    parameters "FD_SmokeConfirmTime" "FD_HeatAlarmThreshold"
+    signals "FD_NacelleSmokeDetected" "FD_TowerBaseSmokeDetected" "FD_NacelleHeatAlarm"
+    initial-type "alarm"
+    ack-type-required "manual"
+    warning-timeout "1 hour"
+    stabilize-period "10 seconds"
+    iec-category "forced-outage"
+    iec-optional-category "fire"
+    trigger-time-trace #true
+    paneltext "Fire detected"
+    logtext "Fire Protection - Fire Detected"
+    shutdown-type "emergency-stop"
+    engineering-system "TCS_FireProtection"
+    trace requirement="REQ-FP-020" hazard="HAZ-FP-001"
+}
+
+alarm "SmokeDetectorFault" id="ALM-FD1-0002" since="1.0.0" {
+    vmp-global-id 5002
+    vmp-classic-id 5002
+    uuid "a093c7fe-7ffc-460e-b6ff-2b30ef6aae3e"
+    description "A smoke detector reports a failed self-test. Alarm is active when FD_DetectorHealth is not Ok for more than 60 seconds."
+    signals "FD_DetectorHealth"
+    initial-type "warning"
+    ack-type-required "auto"
+    warning-timeout "1 hour"
+    max-auto-count 5
+    max-auto-period "1 hour"
+    stabilize-period "1 minute"
+    iec-category "forced-outage"
+    iec-optional-category "sensor-error"
+    trigger-time-trace #false
+    paneltext "Smoke detector fault"
+    logtext "Fire Protection - Smoke Detector Fault"
+    shutdown-type "pause-slow"
+    engineering-system "TCS_FireProtection"
+    trace requirement="REQ-FP-021"
+}

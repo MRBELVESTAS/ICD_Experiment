@@ -1,0 +1,76 @@
+signal "FD_NacelleSmokeDetected" id="SIG-FD1-0001" since="1.0.0" {
+    description "Confirmed smoke in the nacelle (debounced by FD_SmokeConfirmTime)"
+    internalName "FD_NacelleSmokeDetected"
+    internalPath "Turbine/FireProtection/FireDetection/Variant1/NacelleSmoke"
+    iecPath "WNAC.FireSmokeNac"
+    type "Boolean"
+    unit "none"
+    timestamp #true
+    quality "good" "invalid" "substituted"
+    sampleRateHz 10
+    timeoutMs 500
+    ipProtected #false
+    recordedLocally #true
+    trace requirement="REQ-FP-010" hazard="HAZ-FP-001" test="TC-FD1-001"
+}
+
+signal "FD_TowerBaseSmokeDetected" id="SIG-FD1-0002" since="1.0.0" {
+    description "Confirmed smoke in the tower base (converter and transformer cabinets)"
+    internalName "FD_TowerBaseSmokeDetected"
+    internalPath "Turbine/FireProtection/FireDetection/Variant1/TowerBaseSmoke"
+    iecPath "WTOW.FireSmokeTwr"
+    type "Boolean"
+    unit "none"
+    timestamp #true
+    quality "good" "invalid" "substituted"
+    sampleRateHz 10
+    timeoutMs 500
+    recordedLocally #true
+    feature "TowerBaseZone"
+    trace requirement="REQ-FP-011" hazard="HAZ-FP-002" test="TC-FD1-002"
+}
+
+signal "FD_NacelleHeatAlarm" id="SIG-FD1-0003" since="1.0.0" {
+    description "Nacelle temperature above FD_HeatAlarmThreshold"
+    internalName "FD_NacelleHeatAlarm"
+    internalPath "Turbine/FireProtection/FireDetection/Variant1/NacelleHeat"
+    iecPath "WNAC.FireHeatNac"
+    type "Boolean"
+    unit "none"
+    timestamp #true
+    quality "good" "invalid"
+    sampleRateHz 1
+    timeoutMs 2000
+    recordedLocally #true
+    trace requirement="REQ-FP-012" hazard="HAZ-FP-001" test="TC-FD1-003"
+}
+
+signal "FD_NacelleTemperature" id="SIG-FD1-0004" since="1.0.0" {
+    description "Nacelle air temperature at the heat detector"
+    internalName "FD_NacelleTemperature"
+    internalPath "Turbine/FireProtection/FireDetection/Variant1/NacelleTemp"
+    iecPath "WNAC.TmpNac"
+    type "Temperature"
+    unit "degC"
+    resolution 0.1
+    range min=-40.0 max=150.0
+    quality "good" "invalid" "substituted"
+    sampleRateHz 1
+    timeoutMs 5000
+    recordedLocally #true
+    trace requirement="REQ-FP-012"
+}
+
+signal "FD_DetectorHealth" id="SIG-FD1-0005" since="1.0.0" {
+    description "Aggregated self-test result of all detectors"
+    internalName "FD_DetectorHealth"
+    internalPath "Turbine/FireProtection/FireDetection/Variant1/Health"
+    iecPath "WNAC.FireDetHealth"
+    type "DetectorHealth"
+    unit "none"
+    quality "good" "invalid"
+    sampleRateHz 1
+    timeoutMs 5000
+    recordedLocally #true
+    trace requirement="REQ-FP-013"
+}

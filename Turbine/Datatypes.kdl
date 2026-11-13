@@ -1,0 +1,56 @@
+// Turbine-wide datatypes. Inherited by every node below.
+// `cpp` is the C++ spelling used by generated code; `unit` ties a quantity to its default UnitKind.
+
+datatype "Boolean" cpp="bool"          kind="primitive"
+datatype "Real"    cpp="double"        kind="primitive"
+datatype "Natural" cpp="std::uint32_t" kind="primitive"
+datatype "String"  cpp="halo::string"  kind="primitive"
+datatype "TimeStamp" cpp="std::uint64_t" kind="primitive" description="Nanoseconds since epoch, UTC"
+
+datatype "Pressure"    cpp="halo::si::pressure"    kind="quantity" base="Real" unit="bar"
+datatype "Temperature" cpp="halo::si::temperature" kind="quantity" base="Real" unit="degC"
+datatype "Duration"    cpp="halo::si::time"        kind="quantity" base="Real" unit="s"
+
+enum "UnitKind" since="1.0.0" {
+    value "none" 0
+    value "bar" 1
+    value "degC" 2
+    value "s" 3
+    value "ms" 4
+    value "percent" 5
+}
+
+enum "QualityKind" since="1.0.0" {
+    value "good" 0
+    value "invalid" 1
+    value "substituted" 2
+}
+
+enum "AccessKind" since="1.0.0" {
+    value "ReadOnly" 0
+    value "RestrictedWrite" 1
+    value "Write" 2
+}
+
+// Vocabularies used by AlarmObject / supervision definitions
+enum "AlarmInitialType" since="1.0.0" {
+    value "alarm" 0
+    value "warning" 1
+}
+enum "AlarmAckType" since="1.0.0" {
+    value "auto" 0
+    value "manual" 1
+    value "remote" 2
+}
+enum "IecCategory" since="1.0.0" {
+    value "forced-outage" 0
+    value "scheduled-maintenance" 1
+    value "force-majeure" 2
+    value "information" 3
+}
+enum "ShutdownType" since="1.0.0" {
+    value "none" 0
+    value "pause-slow" 1
+    value "pause-fast" 2
+    value "emergency-stop" 3
+}

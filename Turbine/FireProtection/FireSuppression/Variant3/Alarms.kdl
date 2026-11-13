@@ -1,0 +1,22 @@
+alarm "AgentPressureLowFault" id="ALM-FS3-0001" since="1.0.0" {
+    vmp-global-id 5101
+    vmp-classic-id 5101
+    uuid "d57182a1-f020-4ffc-8fa6-d0efc801704c"
+    description "This supervision checks that the extinguishing agent cylinder can still discharge. An alarm is activated if FS3_AgentPressure is below FS3_AgentPressureLowLimit for more than FS3_SignalInvalidDelay seconds."
+    parameters "FS3_AgentPressureLowLimit" "FS3_SignalInvalidDelay"
+    signals "FS3_AgentPressure"
+    initial-type "alarm"
+    ack-type-required "manual"
+    warning-timeout "1 hour"
+    max-auto-count 5
+    max-auto-period "1 hour"
+    stabilize-period "1 minute"
+    iec-category "forced-outage"
+    iec-optional-category "fire"
+    trigger-time-trace #true
+    paneltext "Fire suppression agent pressure low"
+    logtext "Fire Protection - Suppression Agent Pressure Low"
+    shutdown-type "pause-slow"
+    engineering-system "TCS_FireProtection"
+    trace requirement="REQ-FP-042" test="TC-FS3-020"
+}

@@ -1,0 +1,42 @@
+command "FS3_ManualDischarge" id="CMD-FS3-0001" since="1.0.0" {
+    description "Manually release the extinguishing agent into a zone"
+    internalName "FS3_ManualDischarge"
+    internalSource "Turbine/FireProtection/FireSuppression/Variant3/ManualCommandCix"
+    internalPath "Nacelle.Commands.FS3_ManualDischarge"
+    args {
+        arg "zone" type="FireZone"
+    }
+    preconditions "Cylinder pressure at or above FS3_AgentPressureLowLimit; not Fault or Discharged"
+    response "Accepted or rejected with reason"
+    trace requirement="REQ-FP-050" hazard="HAZ-FP-003" test="TC-FS3-010"
+}
+
+command "FS3_InhibitDischarge" id="CMD-FS3-0002" since="1.0.0" {
+    description "Inhibit automatic discharge while personnel are in the nacelle"
+    internalName "FS3_InhibitDischarge"
+    internalSource "Turbine/FireProtection/FireSuppression/Variant3/ManualCommandCix"
+    internalPath "Nacelle.Commands.FS3_InhibitDischarge"
+    preconditions "State is Idle or Armed"
+    response "Accepted or rejected with reason"
+    trace requirement="REQ-FP-051" test="TC-FS3-011"
+}
+
+command "FS3_ReleaseInhibit" id="CMD-FS3-0003" since="1.0.0" {
+    description "Remove the discharge inhibit"
+    internalName "FS3_ReleaseInhibit"
+    internalSource "Turbine/FireProtection/FireSuppression/Variant3/ManualCommandCix"
+    internalPath "Nacelle.Commands.FS3_ReleaseInhibit"
+    preconditions "State is Inhibited"
+    response "Accepted or rejected with reason"
+    trace requirement="REQ-FP-051" test="TC-FS3-012"
+}
+
+command "FS3_ResetFault" id="CMD-FS3-0004" since="1.0.0" {
+    description "Reset a latched fault or return to Idle after the cylinder has been replaced"
+    internalName "FS3_ResetFault"
+    internalSource "Turbine/FireProtection/FireSuppression/Variant3/ManualCommandCix"
+    internalPath "Nacelle.Commands.FS3_ResetFault"
+    preconditions "State is Fault or Discharged; pressure at or above FS3_AgentPressureLowLimit"
+    response "Accepted or rejected with reason"
+    trace requirement="REQ-FP-052" test="TC-FS3-013"
+}

@@ -1,0 +1,8 @@
+// Alarm supervisions only; the detection signals themselves are produced by hand-written
+// application code in the `applicationStep()` hook of the generated component.
+supervision "FireDetected" when="FD_NacelleSmokeDetected || FD_TowerBaseSmokeDetected || FD_NacelleHeatAlarm" {
+    trace requirement="REQ-FP-020"
+}
+supervision "SmokeDetectorFault" when="FD_DetectorHealth != DetectorHealth::Ok" hold=60.0 {
+    trace requirement="REQ-FP-021"
+}

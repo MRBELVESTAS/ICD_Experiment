@@ -1,0 +1,12 @@
+// Subsystem level behaviour: an abstract mode machine (no code is generated for it; codegen=#false).
+// Guards may name any signal beneath this node.
+statemachine "FireProtectionMode" id="BEH-FP-0001" since="1.0.0" initial="Normal" codegen=#false {
+    description "Overall fire protection mode of the turbine, derived from detection and suppression"
+    state "Normal"
+    state "FireAlert"
+    state "Suppressed"
+    transition from="Normal"    to="FireAlert"  on="step" guard="FD_NacelleSmokeDetected || FD_TowerBaseSmokeDetected || FD_NacelleHeatAlarm"
+    transition from="FireAlert" to="Suppressed" on="step" guard="FS_DischargeActive"
+    transition from="FireAlert" to="Normal"     on="step" guard="!FD_NacelleSmokeDetected && !FD_TowerBaseSmokeDetected && !FD_NacelleHeatAlarm"
+    trace requirement="REQ-FP-001"
+}

@@ -1,0 +1,29 @@
+signal "FS_SuppressionState" id="SIG-FS-0001" since="1.0.0" {
+    description "State of the suppression control"
+    internalName "FS_SuppressionState"
+    internalPath "Turbine/FireProtection/FireSuppression/State"
+    iecPath "WNAC.FireSupprState"
+    type "SuppressionState"
+    unit "none"
+    timestamp #true
+    quality "good" "invalid"
+    sampleRateHz 10
+    timeoutMs 500
+    recordedLocally #true
+    trace requirement="REQ-FP-030" test="TC-FS-001"
+}
+
+signal "FS_DischargeActive" id="SIG-FS-0002" since="1.0.0" {
+    description "Extinguishing agent is being discharged"
+    internalName "FS_DischargeActive"
+    internalPath "Turbine/FireProtection/FireSuppression/DischargeActive"
+    iecPath "WNAC.FireSupprActv"
+    type "Boolean"
+    unit "none"
+    timestamp #true
+    quality "good" "invalid"
+    sampleRateHz 10
+    timeoutMs 500
+    recordedLocally #true
+    trace requirement="REQ-FP-031" hazard="HAZ-FP-003" test="TC-FS-002"
+}

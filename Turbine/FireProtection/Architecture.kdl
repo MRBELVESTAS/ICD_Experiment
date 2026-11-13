@@ -1,0 +1,8 @@
+node "FireProtection" kind="subsystem" version="1.0.0" {
+    description "Detects fires in the nacelle and tower base and discharges extinguishing agent"
+    include "Datatypes.kdl"
+    include "Interface.kdl"
+    include "Behavior.kdl"
+    include "FireDetection/Architecture.kdl"
+    include "FireSuppression/Architecture.kdl"
+}

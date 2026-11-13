@@ -1,0 +1,19 @@
+interface "IFireDetectionVariant1" id="IF-FD1" since="1.0.0" version="1.0.0" {
+    description "Detection results, health and test command of the Variant1 detector set"
+    provided {
+        signal "FD_NacelleSmokeDetected"
+        signal "FD_TowerBaseSmokeDetected"
+        signal "FD_NacelleHeatAlarm"
+        signal "FD_NacelleTemperature"
+        signal "FD_DetectorHealth"
+        parameter "FD_SmokeConfirmTime"
+        parameter "FD_HeatAlarmThreshold"
+        command "FD_TestDetectors"
+        alarm "FireDetected"
+        alarm "SmokeDetectorFault"
+    }
+    required {
+        // Raw measurement delivered by the I/O layer of another subsystem; not modelled in this slice.
+        signal "Turbine::IoLayer::RawNacelleSmokeObscuration" external=#true type="Real"
+    }
+}
