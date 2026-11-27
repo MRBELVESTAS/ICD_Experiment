@@ -83,7 +83,7 @@ Runtime findings made while porting (not caused by the ICD): `BrakeRequest::Manu
 
 ```bash
 cd icd-experiment/brake                    # branch experiment/manual-merge
-make build                                 # generated skeleton + src/ -> build/scenarios  (needs only g++)
+make build                                 # generated skeleton + the C*Impl files -> build/scenarios  (needs only g++)
 make scenarios                             # 56 checks
 PY=/home/mrbel/software-interface-management/model/.venv/bin/python
 $PY tools/icd.py validate && $PY tools/icd.py gen --check && $PY tools/icd.py check
