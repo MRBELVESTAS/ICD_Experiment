@@ -11,6 +11,7 @@ interface "IFireDetectionVariant1" id="IF-FD1" since="1.0.0" version="1.0.0" {
         command "FD_TestDetectors"
         alarm "FireDetected"
         alarm "SmokeDetectorFault"
+        signalsgroup "wind_meausrement" 
     }
     required {
         // Raw measurement delivered by the I/O layer of another subsystem; not modelled in this slice.

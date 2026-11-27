@@ -25,3 +25,13 @@ enum "ConfirmationMode" since="1.0.0" {
     value "SingleDetector" 0
     value "DualDetector" 1
 }
+
+
+
+
+flaot wind_speed since x
+flaot wind_direction since x
+
+struct wind 
+wind_speed
+wind_direction

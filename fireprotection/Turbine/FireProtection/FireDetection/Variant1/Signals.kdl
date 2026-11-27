@@ -34,7 +34,7 @@ signal "FD_NacelleHeatAlarm" id="SIG-FD1-0003" since="1.0.0" {
     description "Nacelle temperature above FD_HeatAlarmThreshold"
     internalName "FD_NacelleHeatAlarm"
     internalPath "Turbine/FireProtection/FireDetection/Variant1/NacelleHeat"
-    iecPath "WNAC.FireHeatNac"
+    iecPath "WNAC.FireHeatNacelle"
     type "Boolean"
     unit "none"
     timestamp #true
