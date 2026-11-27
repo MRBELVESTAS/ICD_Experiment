@@ -4,7 +4,7 @@ PY  ?= /home/mrbel/software-interface-management/model/.venv/bin/python
 CXX ?= c++
 ICD  = $(PY) tools/icd.py
 
-.PHONY: all validate gen check test cpp-test export snapshot evidence
+.PHONY: all validate gen check test cpp-test export snapshot evidence build scenarios
 
 all: validate gen check test
 
@@ -38,3 +38,10 @@ evidence:
 	python3 analysis/extract_runtime.py
 	python3 analysis/build_icd.py
 	python3 analysis/extend_icd.py
+
+# GENERATED skeleton (Turbine/) + HAND-WRITTEN logic (src/) -> one executable; then the scenario tests
+build:
+	mkdir -p build && ./build.sh tests/manual_scenarios.cpp build/scenarios
+
+scenarios: build
+	./build/scenarios
