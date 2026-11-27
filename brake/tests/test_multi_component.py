@@ -94,9 +94,10 @@ class SeveralComponents(Scratch):
         self.assertEqual(compat.snapshot(m, m.interface_of(comps[SUB]))['behavior'], {})
 
     def test_a_supervision_or_statemachine_defined_twice_is_rejected(self):
-        self.add_behavior('supervision "BrakeWorn" when="BrakeThermistorOK"\n')  # BrakeWorn is already supervised in CBrakeVariant1/Behavior.kdl
+        self.add_behavior('supervision "BrakeWorn" when="BrakeThermistorOK"\nsupervision "BrakeWorn" when="BrakeThermistorOK"\n')
         self.assertTrue(any('DUP004' in e and 'BrakeWorn' in e for e in errors(load(self.root))))
-        self.add_behavior('statemachine "BrakeActualState" id="BEH-X" since="1.0.0" initial="A" codegen=#false { state "A" }\n')
+        m_ = 'statemachine "BrakeActualState" id="BEH-X" since="1.0.0" initial="A" codegen=#false { state "A" }\n'
+        self.add_behavior(m_ + m_)
         self.assertTrue(any('DUP004' in e and 'BrakeActualState' in e for e in errors(load(self.root))))
 
     def test_supervision_of_an_alarm_nobody_provides_is_rejected(self):

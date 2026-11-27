@@ -71,28 +71,5 @@ datatype "VolumeFlowRate"  cpp="halo::si::volume_flow_rate" kind="quantity" base
 // (opaque); the owning subsystems should publish them.
 datatype "ProdCtrlMainState" cpp="Turbine::EProdCtrlMainState"        kind="opaque-enum"
 datatype "MainCommandType"   cpp="OperationManager::EMainCommandType" kind="opaque-enum"
-// ASSUMED numbering (docs/signals.md order); owner: OperationManager
-enum "MainStateType" since="1.0.0" {
-    value "PendingInit" 0
-    value "Emergency" 1
-    value "PendingStop" 2
-    value "Stopped" 3
-    value "PendingIdle" 4
-    value "Idle" 5
-    value "PendingProduction" 6
-    value "Production" 7
-}
-// SubOprCtrl::COprCmd is a CLASS (IsServiceMode(), IsManInTurbine() ...); only its command constants are modelled. ASSUMED numbering.
-enum "OprCmd" since="1.0.0" {
-    value "InitCmd" 0
-    value "AutoCmd" 1
-    value "ManCmd" 2
-    value "StopCmd" 3
-}
-// SubOprCtrl::COprCmd is a CLASS (IsServiceMode(), IsManInTurbine() ...); only its command constants are modelled. ASSUMED numbering.
-enum "OprCmd" since="1.0.0" {
-    value "InitCmd" 0
-    value "AutoCmd" 1
-    value "ManCmd" 2
-    value "StopCmd" 3
-}
+datatype "MainStateType"     cpp="OperationManager::EMainStateType"   kind="opaque-enum"
+datatype "OprCmd" cpp="SubOprCtrl::COprCmd" kind="opaque-enum"  // Operation Manager command; InitCmd/AutoCmd/ManCmd/StopCmd seen

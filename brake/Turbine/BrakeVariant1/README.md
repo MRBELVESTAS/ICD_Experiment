@@ -332,42 +332,6 @@ Rotor-speed limitation that gates "brake apply allowed" (sub-component attached 
 | BrakeReleaseError | ALM-BRV1-0025 | 1.0.0 | This alarm is reported when the brake cannot be released The alarm is reported when the brake has been ordered to be released, but it is detected that it is not released |
 | BrakeWorn | ALM-BRV1-0026 | 1.0.0 | This alarm is raised if the brake is worn |
 
-## Behavior BrakeActualState
-
-Brake position derived from the brake pressure with hysteresis
-
-States: Undefined, Released, Applied
-
-## Behavior BrakeExpectedStateCtrl
-
-Brake state the turbine control expects
-
-States: Released, Applied
-
-## Behavior BrakeCtrl
-
-Valve sequencing of the brake: automatic apply / release / accumulator draining, manual mode, test inhibit
-
-States: Inactive, Release, Apply, DrainAccPress, ManualRelease, ManualApply, ManualValveCtrl
-
-## Behavior BrakeSupplyValveCtrl
-
-Supply valve of the brake accumulator, with pressure-stable timer
-
-States: Closed, Opened, Inactive
-
-## Behavior MonitorLowAccPress
-
-Low brake accumulator pressure supervision, re-armed after every change of the expected brake state
-
-States: Inactive, Ok, Low
-
-## Behavior BrakeFeedback
-
-Supervision that the brake reaches the expected state (apply / release error)
-
-States: Idle, Stabilize, CountOk, CountError
-
 ## Generated code
 
 - `CBrakeVariant1/CBrakeVariant1.h`, `CBrakeVariant1/CBrakeVariant1.cpp`
