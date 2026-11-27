@@ -1,0 +1,214 @@
+// COMMANDS OF CBrakeVariant1 - intentionally still commented out.
+// RUNTIME EVIDENCE: CBrakeVariant1 DOES attach commands: 18 via command::cmds Cix_BrakeManualCtrl (apply/release, 8 valve open/close,
+// 8 test-function commands) and 5 externalcommand::ExternalCommand objects (BrakeVariant1.cpp constructor). These are exactly the 23
+// candidates below (the baseline claim "no production command attach calls" was wrong - the attach.jsonl extraction did not capture them).
+// Ownership is therefore confirmed: Turbine::BrakeVariant1::CBrakeVariant1. Preconditions/response are derived from the handlers.
+// Only blocker for enabling them: a valid `command` needs a Security.kdl `authorize` entry (SEC001) and NO source defines roles for
+// the brake commands. Decide the roles, uncomment, add Security.kdl.
+
+// command "ManCommand" id="CMD-BRV1-0001" since="1.0.0" {
+//     description "External manual command ApplyValve1Command"
+//     internalName "ManCommand"  // external command group ApplyValve1Command
+//     internalSource "Brake/ApplyValve1Command/ExtCmdCix"
+//     preconditions "External manual command (On/Off) while BrakeCtrl is Manual (externalcommand::ExternalCommand scanned with Hx_BrakeCtrlManual)"
+//     response "On = open/apply handler, Off = close/release handler of the same manual command; state fed back to the command interface"
+//     trace requirement="REQ-BRK-TBD" source="BrakeVariant1.cpp:1802" evidence="runtime: externalcommand::ExternalCommand m_ManBrakeApplyValve1Command, On handler ManualOpenApplyValve1Cmd" datamodel="$.Commands[Id=187]"
+// }
+
+// command "ManCommand" id="CMD-BRV1-0002" since="1.0.0" {
+//     description "External manual command BrakeCommand"
+//     internalName "ManCommand"  // external command group BrakeCommand
+//     internalSource "Brake/BrakeCommand/ExtCmdCix"
+//     preconditions "External manual command (On/Off) while BrakeCtrl is Manual (externalcommand::ExternalCommand scanned with Hx_BrakeCtrlManual)"
+//     response "On = open/apply handler, Off = close/release handler of the same manual command; state fed back to the command interface"
+//     trace requirement="REQ-BRK-TBD" source="BrakeVariant1.cpp:1792" evidence="runtime: externalcommand::ExternalCommand m_ManBrakeApplyCommand, On handler ManualApplyBrakeCmd" datamodel="$.Commands[Id=185]"
+// }
+
+// command "BrakeApplyBrake" id="CMD-BRV1-0003" since="1.0.0" {
+//     description "Manual brake command BrakeApplyBrake (handler CBrakeVariant1::ManualApplyBrakeCmd)"
+//     internalName "BrakeApplyBrake"
+//     internalSource "Brake/BrakeCommandInterfaceCix"
+//     preconditions "BrakeCtrl is in its Manual state (Operation Manager ManCmd, service mode with MainTurbineCmd != Production, or auto-service) and BrakeApplyAllowed is true (IsManualApplyRequested)"
+//     response "Latches a manual apply request: BrakeCtrlManual enters Apply, BrakeOperationRequest = ManualApply, valves set through SetBrakeValves"
+//     trace requirement="REQ-BRK-TBD" source="BrakeVariant1.cpp:1761" evidence="runtime: command::cmds Cix_BrakeManualCtrl.attach(tag::Cx_BrakeApplyBrake) -> CBrakeVariant1::ManualApplyBrakeCmd" datamodel="$.Commands[Id=172]"
+// }
+
+// command "BrakeReleaseBrake" id="CMD-BRV1-0004" since="1.0.0" {
+//     description "Manual brake command BrakeReleaseBrake (handler CBrakeVariant1::ManualReleaseBrakeCmd)"
+//     internalName "BrakeReleaseBrake"
+//     internalSource "Brake/BrakeCommandInterfaceCix"
+//     preconditions "BrakeCtrl is in its Manual state, BrakeAccumulatorPress > Px_BrakeReleasePressureMinLimit, manual brake switch not applied and BrakeReleaseAllowed (IsManualReleaseRequested)"
+//     response "Latches a manual release request: BrakeCtrlManual enters Release, BrakeOperationRequest = ManualRelease"
+//     trace requirement="REQ-BRK-TBD" source="BrakeVariant1.cpp:1762" evidence="runtime: command::cmds Cix_BrakeManualCtrl.attach(tag::Cx_BrakeReleaseBrake) -> CBrakeVariant1::ManualReleaseBrakeCmd" datamodel="$.Commands[Id=173]"
+// }
+
+// command "CloseBrakeApplyValve1" id="CMD-BRV1-0005" since="1.0.0" {
+//     description "Manual brake command CloseBrakeApplyValve1 (handler CBrakeVariant1::ManualCloseApplyValve1Cmd)"
+//     internalName "CloseBrakeApplyValve1"
+//     internalSource "Brake/BrakeCommandInterfaceCix"
+//     preconditions "BrakeCtrl is in its Manual state; the command starts manual valve control (BrakeCtrlManualValveCtrl)"
+//     response "Latches the new target of this valve, the other valves keep their current feedback; hydraulic flow/pressure requests are updated (supply valve opened: HydrFlowMin = Px_BrakeAccumulatorFlowRequest, HydrPressMin = Px_BrakeAccumulatorPressureMaxLimit; otherwise the HydrStation DontCare values)"
+//     trace requirement="REQ-BRK-TBD" source="BrakeVariant1.cpp:1766" evidence="runtime: command::cmds Cix_BrakeManualCtrl.attach(tag::Cx_CloseBrakeApplyValve1) -> CBrakeVariant1::ManualCloseApplyValve1Cmd" datamodel="$.Commands[Id=210]"
+// }
+
+// command "CloseBrakeApplyValve2" id="CMD-BRV1-0006" since="1.0.0" {
+//     description "Manual brake command CloseBrakeApplyValve2 (handler CBrakeVariant1::ManualCloseApplyValve2Cmd)"
+//     internalName "CloseBrakeApplyValve2"
+//     internalSource "Brake/BrakeCommandInterfaceCix"
+//     preconditions "BrakeCtrl is in its Manual state; the command starts manual valve control (BrakeCtrlManualValveCtrl)"
+//     response "Latches the new target of this valve, the other valves keep their current feedback; hydraulic flow/pressure requests are updated (supply valve opened: HydrFlowMin = Px_BrakeAccumulatorFlowRequest, HydrPressMin = Px_BrakeAccumulatorPressureMaxLimit; otherwise the HydrStation DontCare values)"
+//     trace requirement="REQ-BRK-TBD" source="BrakeVariant1.cpp:1768" evidence="runtime: command::cmds Cix_BrakeManualCtrl.attach(tag::Cx_CloseBrakeApplyValve2) -> CBrakeVariant1::ManualCloseApplyValve2Cmd" datamodel="$.Commands[Id=212]"
+// }
+
+// command "CloseBrakeDrainValve" id="CMD-BRV1-0007" since="1.0.0" {
+//     description "Manual brake command CloseBrakeDrainValve (handler CBrakeVariant1::ManualCloseDrainValveCmd)"
+//     internalName "CloseBrakeDrainValve"
+//     internalSource "Brake/BrakeCommandInterfaceCix"
+//     preconditions "BrakeCtrl is in its Manual state; the command starts manual valve control (BrakeCtrlManualValveCtrl)"
+//     response "Latches the new target of this valve, the other valves keep their current feedback; hydraulic flow/pressure requests are updated (supply valve opened: HydrFlowMin = Px_BrakeAccumulatorFlowRequest, HydrPressMin = Px_BrakeAccumulatorPressureMaxLimit; otherwise the HydrStation DontCare values)"
+//     trace requirement="REQ-BRK-TBD" source="BrakeVariant1.cpp:1770" evidence="runtime: command::cmds Cix_BrakeManualCtrl.attach(tag::Cx_CloseBrakeDrainValve) -> CBrakeVariant1::ManualCloseDrainValveCmd" datamodel="$.Commands[Id=214]"
+// }
+
+// command "CloseBrakeSupplyValve" id="CMD-BRV1-0008" since="1.0.0" {
+//     description "Manual brake command CloseBrakeSupplyValve (handler CBrakeVariant1::ManualCloseSupplyValveCmd)"
+//     internalName "CloseBrakeSupplyValve"
+//     internalSource "Brake/BrakeCommandInterfaceCix"
+//     preconditions "BrakeCtrl is in its Manual state; the command starts manual valve control (BrakeCtrlManualValveCtrl)"
+//     response "Latches the new target of this valve, the other valves keep their current feedback; hydraulic flow/pressure requests are updated (supply valve opened: HydrFlowMin = Px_BrakeAccumulatorFlowRequest, HydrPressMin = Px_BrakeAccumulatorPressureMaxLimit; otherwise the HydrStation DontCare values)"
+//     trace requirement="REQ-BRK-TBD" source="BrakeVariant1.cpp:1763" evidence="runtime: command::cmds Cix_BrakeManualCtrl.attach(tag::Cx_CloseBrakeSupplyValve) -> CBrakeVariant1::ManualCloseSupplyValveCmd" datamodel="$.Commands[Id=174]"
+// }
+
+// command "OpenBrakeApplyValve1" id="CMD-BRV1-0009" since="1.0.0" {
+//     description "Manual brake command OpenBrakeApplyValve1 (handler CBrakeVariant1::ManualOpenApplyValve1Cmd)"
+//     internalName "OpenBrakeApplyValve1"
+//     internalSource "Brake/BrakeCommandInterfaceCix"
+//     preconditions "BrakeCtrl is in its Manual state; the command starts manual valve control (BrakeCtrlManualValveCtrl)"
+//     response "Latches the new target of this valve, the other valves keep their current feedback; hydraulic flow/pressure requests are updated (supply valve opened: HydrFlowMin = Px_BrakeAccumulatorFlowRequest, HydrPressMin = Px_BrakeAccumulatorPressureMaxLimit; otherwise the HydrStation DontCare values)"
+//     trace requirement="REQ-BRK-TBD" source="BrakeVariant1.cpp:1767" evidence="runtime: command::cmds Cix_BrakeManualCtrl.attach(tag::Cx_OpenBrakeApplyValve1) -> CBrakeVariant1::ManualOpenApplyValve1Cmd" datamodel="$.Commands[Id=211]"
+// }
+
+// command "OpenBrakeApplyValve2" id="CMD-BRV1-0010" since="1.0.0" {
+//     description "Manual brake command OpenBrakeApplyValve2 (handler CBrakeVariant1::ManualOpenApplyValve2Cmd)"
+//     internalName "OpenBrakeApplyValve2"
+//     internalSource "Brake/BrakeCommandInterfaceCix"
+//     preconditions "BrakeCtrl is in its Manual state; the command starts manual valve control (BrakeCtrlManualValveCtrl)"
+//     response "Latches the new target of this valve, the other valves keep their current feedback; hydraulic flow/pressure requests are updated (supply valve opened: HydrFlowMin = Px_BrakeAccumulatorFlowRequest, HydrPressMin = Px_BrakeAccumulatorPressureMaxLimit; otherwise the HydrStation DontCare values)"
+//     trace requirement="REQ-BRK-TBD" source="BrakeVariant1.cpp:1769" evidence="runtime: command::cmds Cix_BrakeManualCtrl.attach(tag::Cx_OpenBrakeApplyValve2) -> CBrakeVariant1::ManualOpenApplyValve2Cmd" datamodel="$.Commands[Id=213]"
+// }
+
+// command "OpenBrakeDrainValve" id="CMD-BRV1-0011" since="1.0.0" {
+//     description "Manual brake command OpenBrakeDrainValve (handler CBrakeVariant1::ManualOpenDrainValveCmd)"
+//     internalName "OpenBrakeDrainValve"
+//     internalSource "Brake/BrakeCommandInterfaceCix"
+//     preconditions "BrakeCtrl is in its Manual state; the command starts manual valve control (BrakeCtrlManualValveCtrl)"
+//     response "Latches the new target of this valve, the other valves keep their current feedback; hydraulic flow/pressure requests are updated (supply valve opened: HydrFlowMin = Px_BrakeAccumulatorFlowRequest, HydrPressMin = Px_BrakeAccumulatorPressureMaxLimit; otherwise the HydrStation DontCare values)"
+//     trace requirement="REQ-BRK-TBD" source="BrakeVariant1.cpp:1771" evidence="runtime: command::cmds Cix_BrakeManualCtrl.attach(tag::Cx_OpenBrakeDrainValve) -> CBrakeVariant1::ManualOpenDrainValveCmd" datamodel="$.Commands[Id=215]"
+// }
+
+// command "OpenBrakeSupplyValve" id="CMD-BRV1-0012" since="1.0.0" {
+//     description "Manual brake command OpenBrakeSupplyValve (handler CBrakeVariant1::ManualOpenSupplyValveCmd)"
+//     internalName "OpenBrakeSupplyValve"
+//     internalSource "Brake/BrakeCommandInterfaceCix"
+//     preconditions "BrakeCtrl is in its Manual state; the command starts manual valve control (BrakeCtrlManualValveCtrl)"
+//     response "Latches the new target of this valve, the other valves keep their current feedback; hydraulic flow/pressure requests are updated (supply valve opened: HydrFlowMin = Px_BrakeAccumulatorFlowRequest, HydrPressMin = Px_BrakeAccumulatorPressureMaxLimit; otherwise the HydrStation DontCare values)"
+//     trace requirement="REQ-BRK-TBD" source="BrakeVariant1.cpp:1764" evidence="runtime: command::cmds Cix_BrakeManualCtrl.attach(tag::Cx_OpenBrakeSupplyValve) -> CBrakeVariant1::ManualOpenSupplyValveCmd" datamodel="$.Commands[Id=175]"
+// }
+
+// command "PerformAccTestValveControl" id="CMD-BRV1-0013" since="1.0.0" {
+//     description "Manual brake command PerformAccTestValveControl (handler CBrakeVariant1::PerformAccTestValveControlCmd)"
+//     internalName "PerformAccTestValveControl"
+//     internalSource "Brake/BrakeCommandInterfaceCix"
+//     preconditions "Issued by the Brake Test Function (TurbineTestFunctions) while the brake is in Manual valve control; BrakeTestInProgress is set by the test function"
+//     response "Latches the valve pattern of the test step (supply/apply1/apply2/drain) and the matching hydraulic requests"
+//     trace requirement="REQ-BRK-TBD" source="BrakeVariant1.cpp:1776" evidence="runtime: command::cmds Cix_BrakeManualCtrl.attach(tag::Cx_PerformAccTestValveControl) -> CBrakeVariant1::PerformAccTestValveControlCmd" datamodel="$.Commands[Id=246]"
+// }
+
+// command "PerformDrainValveTestValveControl" id="CMD-BRV1-0014" since="1.0.0" {
+//     description "Manual brake command PerformDrainValveTestValveControl (handler CBrakeVariant1::PerformDrainValveTestValveControlCmd)"
+//     internalName "PerformDrainValveTestValveControl"
+//     internalSource "Brake/BrakeCommandInterfaceCix"
+//     preconditions "Issued by the Brake Test Function (TurbineTestFunctions) while the brake is in Manual valve control; BrakeTestInProgress is set by the test function"
+//     response "Latches the valve pattern of the test step (supply/apply1/apply2/drain) and the matching hydraulic requests"
+//     trace requirement="REQ-BRK-TBD" source="BrakeVariant1.cpp:1786" evidence="runtime: command::cmds Cix_BrakeManualCtrl.attach(tag::Cx_PerformDrainValveTestValveControl) -> CBrakeVariant1::PerformDrainValveTestValveControlCmd" datamodel="$.Commands[Id=250]"
+// }
+
+// command "StartAccTestValveControl" id="CMD-BRV1-0015" since="1.0.0" {
+//     description "Manual brake command StartAccTestValveControl (handler CBrakeVariant1::StartAccTestValveControlCmd)"
+//     internalName "StartAccTestValveControl"
+//     internalSource "Brake/BrakeCommandInterfaceCix"
+//     preconditions "Issued by the Brake Test Function (TurbineTestFunctions) while the brake is in Manual valve control; BrakeTestInProgress is set by the test function"
+//     response "Latches the valve pattern of the test step (supply/apply1/apply2/drain) and the matching hydraulic requests"
+//     trace requirement="REQ-BRK-TBD" source="BrakeVariant1.cpp:1774" evidence="runtime: command::cmds Cix_BrakeManualCtrl.attach(tag::Cx_StartAccTestValveControl) -> CBrakeVariant1::StartAccTestValveControlCmd" datamodel="$.Commands[Id=245]"
+// }
+
+// command "StartApplyValve1TestValveControl" id="CMD-BRV1-0016" since="1.0.0" {
+//     description "Manual brake command StartApplyValve1TestValveControl (handler CBrakeVariant1::StartApplyValve1TestValveControlCmd)"
+//     internalName "StartApplyValve1TestValveControl"
+//     internalSource "Brake/BrakeCommandInterfaceCix"
+//     preconditions "Issued by the Brake Test Function (TurbineTestFunctions) while the brake is in Manual valve control; BrakeTestInProgress is set by the test function"
+//     response "Latches the valve pattern of the test step (supply/apply1/apply2/drain) and the matching hydraulic requests"
+//     trace requirement="REQ-BRK-TBD" source="BrakeVariant1.cpp:1780" evidence="runtime: command::cmds Cix_BrakeManualCtrl.attach(tag::Cx_StartApplyValve1TestValveControl) -> CBrakeVariant1::StartApplyValve1TestValveControlCmd" datamodel="$.Commands[Id=247]"
+// }
+
+// command "StartApplyValve2TestValveControl" id="CMD-BRV1-0017" since="1.0.0" {
+//     description "Manual brake command StartApplyValve2TestValveControl (handler CBrakeVariant1::StartApplyValve2TestValveControlCmd)"
+//     internalName "StartApplyValve2TestValveControl"
+//     internalSource "Brake/BrakeCommandInterfaceCix"
+//     preconditions "Issued by the Brake Test Function (TurbineTestFunctions) while the brake is in Manual valve control; BrakeTestInProgress is set by the test function"
+//     response "Latches the valve pattern of the test step (supply/apply1/apply2/drain) and the matching hydraulic requests"
+//     trace requirement="REQ-BRK-TBD" source="BrakeVariant1.cpp:1782" evidence="runtime: command::cmds Cix_BrakeManualCtrl.attach(tag::Cx_StartApplyValve2TestValveControl) -> CBrakeVariant1::StartApplyValve2TestValveControlCmd" datamodel="$.Commands[Id=248]"
+// }
+
+// command "StartDrainValveTestValveControl" id="CMD-BRV1-0018" since="1.0.0" {
+//     description "Manual brake command StartDrainValveTestValveControl (handler CBrakeVariant1::StartDrainValveTestValveControlCmd)"
+//     internalName "StartDrainValveTestValveControl"
+//     internalSource "Brake/BrakeCommandInterfaceCix"
+//     preconditions "Issued by the Brake Test Function (TurbineTestFunctions) while the brake is in Manual valve control; BrakeTestInProgress is set by the test function"
+//     response "Latches the valve pattern of the test step (supply/apply1/apply2/drain) and the matching hydraulic requests"
+//     trace requirement="REQ-BRK-TBD" source="BrakeVariant1.cpp:1784" evidence="runtime: command::cmds Cix_BrakeManualCtrl.attach(tag::Cx_StartDrainValveTestValveControl) -> CBrakeVariant1::StartDrainValveTestValveControlCmd" datamodel="$.Commands[Id=249]"
+// }
+
+// command "StartRebuildPressureValveControl" id="CMD-BRV1-0019" since="1.0.0" {
+//     description "Manual brake command StartRebuildPressureValveControl (handler CBrakeVariant1::StartRebuildPressureValveControlCmd)"
+//     internalName "StartRebuildPressureValveControl"
+//     internalSource "Brake/BrakeCommandInterfaceCix"
+//     preconditions "Issued by the Brake Test Function (TurbineTestFunctions) while the brake is in Manual valve control; BrakeTestInProgress is set by the test function"
+//     response "Latches the valve pattern of the test step (supply/apply1/apply2/drain) and the matching hydraulic requests"
+//     trace requirement="REQ-BRK-TBD" source="BrakeVariant1.cpp:1788" evidence="runtime: command::cmds Cix_BrakeManualCtrl.attach(tag::Cx_StartRebuildPressureValveControl) -> CBrakeVariant1::StartRebuildPressureValveControlCmd" datamodel="$.Commands[Id=371]"
+// }
+
+// command "StartSupplyValveTestValveControl" id="CMD-BRV1-0020" since="1.0.0" {
+//     description "Manual brake command StartSupplyValveTestValveControl (handler CBrakeVariant1::StartSupplyValveTestValveControlCmd)"
+//     internalName "StartSupplyValveTestValveControl"
+//     internalSource "Brake/BrakeCommandInterfaceCix"
+//     preconditions "Issued by the Brake Test Function (TurbineTestFunctions) while the brake is in Manual valve control; BrakeTestInProgress is set by the test function"
+//     response "Latches the valve pattern of the test step (supply/apply1/apply2/drain) and the matching hydraulic requests"
+//     trace requirement="REQ-BRK-TBD" source="BrakeVariant1.cpp:1778" evidence="runtime: command::cmds Cix_BrakeManualCtrl.attach(tag::Cx_StartSupplyValveTestValveControl) -> CBrakeVariant1::StartSupplyValveTestValveControlCmd" datamodel="$.Commands[Id=370]"
+// }
+
+// command "ManCommand" id="CMD-BRV1-0021" since="1.0.0" {
+//     description "External manual command DrainValveCommand"
+//     internalName "ManCommand"  // external command group DrainValveCommand
+//     internalSource "Brake/DrainValveCommand/ExtCmdCix"
+//     preconditions "External manual command (On/Off) while BrakeCtrl is Manual (externalcommand::ExternalCommand scanned with Hx_BrakeCtrlManual)"
+//     response "On = open/apply handler, Off = close/release handler of the same manual command; state fed back to the command interface"
+//     trace requirement="REQ-BRK-TBD" source="BrakeVariant1.cpp:1813" evidence="runtime: externalcommand::ExternalCommand m_ManBrakeDrainValveCommand, On handler ManualOpenDrainValveCmd" datamodel="$.Commands[Id=189]"
+// }
+
+// command "ManCommand" id="CMD-BRV1-0022" since="1.0.0" {
+//     description "External manual command ApplyValve2Command"
+//     internalName "ManCommand"  // external command group ApplyValve2Command
+//     internalSource "Turbine/BrakeVariant1/ApplyValve2Command/ExtCmdCix"
+//     preconditions "External manual command (On/Off) while BrakeCtrl is Manual (externalcommand::ExternalCommand scanned with Hx_BrakeCtrlManual)"
+//     response "On = open/apply handler, Off = close/release handler of the same manual command; state fed back to the command interface"
+//     trace requirement="REQ-BRK-TBD" source="BrakeVariant1.cpp:1808" evidence="runtime: externalcommand::ExternalCommand m_ManBrakeApplyValve2Command, On handler ManualOpenApplyValve2Cmd" datamodel="$.Commands[Id=188]"
+// }
+
+// command "ManCommand" id="CMD-BRV1-0023" since="1.0.0" {
+//     description "External manual command SupplyValveCommand"
+//     internalName "ManCommand"  // external command group SupplyValveCommand
+//     internalSource "Turbine/BrakeVariant1/SupplyValveCommand/ExtCmdCix"
+//     preconditions "External manual command (On/Off) while BrakeCtrl is Manual (externalcommand::ExternalCommand scanned with Hx_BrakeCtrlManual)"
+//     response "On = open/apply handler, Off = close/release handler of the same manual command; state fed back to the command interface"
+//     trace requirement="REQ-BRK-TBD" source="BrakeVariant1.cpp:1797" evidence="runtime: externalcommand::ExternalCommand m_ManBrakeSupplyValveCommand, On handler ManualOpenSupplyValveCmd" datamodel="$.Commands[Id=186]"
+// }

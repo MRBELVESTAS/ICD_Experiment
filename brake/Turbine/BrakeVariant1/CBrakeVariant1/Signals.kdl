@@ -1,0 +1,572 @@
+// Signals provided by this component (owned by node Turbine::BrakeVariant1). Source: attach.jsonl
+// (tag, C++ type, call site) enriched from combined_datamodel.json where the tag matches exactly.
+// `// TODO` marks values without a source. Extended with runtime evidence by analysis/extend_icd.py.
+
+signal "SafetySystemBrakeManualControlRequest" id="SIG-BRV1-0001" since="1.0.0" feature="SafetyProtocolBrakeControl" {
+    description "Request to the Safety System to take manual control of the brake valves (set whenever the brake valves are driven through the safety protocol)."
+    internalName "SafetySystemBrakeManualControlRequest"
+    type "Boolean"
+    unit "none"
+    timestamp #false
+    quality "good" "invalid"  // TODO: plain dao::output port; no status in the source, quality semantics unconfirmed
+    sampleRateHz 10  // runtime: DataModel [Rate]=100 ms (Brake_Seq) = 10 Hz; unit-test harness runs CBrakeVariant1Deployment at 100 ms (DFIG: Brake_50_seq 50 ms)
+    timeoutMs 0  // TODO: no timeout source
+    ipProtected #false
+    recordedLocally #true
+    trace requirement="REQ-BRK-TBD" attach="application/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:110:5" source="BrakeVariant1.cpp:110" test="BrakeVariant1Test.cpp:CBrakeVariant1CtrlApplyReleaseTest"
+}
+
+signal "SafetySystemBrakeApplyRequest" id="SIG-BRV1-0002" since="1.0.0" feature="SafetyProtocolBrakeControl" {
+    description "Request to the Safety System to apply the brake (safety protocol interface, Px_BrakeApplyProtocolInterfaceUpdated)."
+    internalName "SafetySystemBrakeApplyRequest"
+    type "Boolean"
+    unit "none"
+    timestamp #false
+    quality "good" "invalid"  // TODO: plain dao::output port; no status in the source, quality semantics unconfirmed
+    sampleRateHz 10  // runtime: DataModel [Rate]=100 ms (Brake_Seq) = 10 Hz; unit-test harness runs CBrakeVariant1Deployment at 100 ms (DFIG: Brake_50_seq 50 ms)
+    timeoutMs 0  // TODO: no timeout source
+    ipProtected #false
+    recordedLocally #true
+    trace requirement="REQ-BRK-TBD" attach="application/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:111:5" source="BrakeVariant1.cpp:111" test="BrakeVariant1Test.cpp:CBrakeVariant1CtrlApplyReleaseTest"
+}
+
+signal "SafetySystemBrakeApplyValve1ManualOpenRequest" id="SIG-BRV1-0003" since="1.0.0" feature="SafetyProtocolBrakeControl" {
+    description "Request to the Safety System to open brake apply valve 1 while manual valve control is requested."
+    internalName "SafetySystemBrakeApplyValve1ManualOpenRequest"
+    type "Boolean"
+    unit "none"
+    timestamp #false
+    quality "good" "invalid"  // TODO: plain dao::output port; no status in the source, quality semantics unconfirmed
+    sampleRateHz 10  // runtime: DataModel [Rate]=100 ms (Brake_Seq) = 10 Hz; unit-test harness runs CBrakeVariant1Deployment at 100 ms (DFIG: Brake_50_seq 50 ms)
+    timeoutMs 0  // TODO: no timeout source
+    ipProtected #false
+    recordedLocally #true
+    trace requirement="REQ-BRK-TBD" attach="application/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:112:5" source="BrakeVariant1.cpp:112" test="BrakeVariant1Test.cpp:CBrakeVariant1CtrlApplyReleaseTest"
+}
+
+signal "SafetySystemBrakeApplyValve2ManualOpenRequest" id="SIG-BRV1-0004" since="1.0.0" feature="SafetyProtocolBrakeControl" {
+    description "Request to the Safety System to open brake apply valve 2 while manual valve control is requested."
+    internalName "SafetySystemBrakeApplyValve2ManualOpenRequest"
+    type "Boolean"
+    unit "none"
+    timestamp #false
+    quality "good" "invalid"  // TODO: plain dao::output port; no status in the source, quality semantics unconfirmed
+    sampleRateHz 10  // runtime: DataModel [Rate]=100 ms (Brake_Seq) = 10 Hz; unit-test harness runs CBrakeVariant1Deployment at 100 ms (DFIG: Brake_50_seq 50 ms)
+    timeoutMs 0  // TODO: no timeout source
+    ipProtected #false
+    recordedLocally #true
+    trace requirement="REQ-BRK-TBD" attach="application/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:114:5" source="BrakeVariant1.cpp:114" test="BrakeVariant1Test.cpp:CBrakeVariant1CtrlApplyReleaseTest"
+}
+
+signal "SafetySystemBrakeDrainValveManualOpenRequest" id="SIG-BRV1-0005" since="1.0.0" feature="SafetyProtocolBrakeControl" {
+    description "Request to the Safety System to open the brake drain valve while manual valve control is requested."
+    internalName "SafetySystemBrakeDrainValveManualOpenRequest"
+    type "Boolean"
+    unit "none"
+    timestamp #false
+    quality "good" "invalid"  // TODO: plain dao::output port; no status in the source, quality semantics unconfirmed
+    sampleRateHz 10  // runtime: DataModel [Rate]=100 ms (Brake_Seq) = 10 Hz; unit-test harness runs CBrakeVariant1Deployment at 100 ms (DFIG: Brake_50_seq 50 ms)
+    timeoutMs 0  // TODO: no timeout source
+    ipProtected #false
+    recordedLocally #true
+    trace requirement="REQ-BRK-TBD" attach="application/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:116:5" source="BrakeVariant1.cpp:116" test="BrakeVariant1Test.cpp:CBrakeVariant1CtrlApplyReleaseTest"
+}
+
+signal "BrakeApplyValve1Open" id="SIG-BRV1-0006" since="1.0.0" feature="DirectValveControl" {
+    description "Signal to the Safety System to control the brake apply valve 1. This signal is 1 (true) when the brake apply valve 1 should open, and 0 (false) when it should close."
+    internalName "BrakeApplyValve1Open"
+    iecPath "WTRM01.BrkOpSt"
+    type "Boolean"
+    unit "none"
+    timestamp #false
+    quality "good" "invalid"  // runtime: signals::SOutputAndStatus carries a status
+    sampleRateHz 10  // runtime: DataModel [Rate]=100 ms (Brake_Seq) = 10 Hz; unit-test harness runs CBrakeVariant1Deployment at 100 ms (DFIG: Brake_50_seq 50 ms)
+    timeoutMs 0  // TODO: no timeout source
+    ipProtected #false
+    recordedLocally #true
+    trace requirement="REQ-BRK-TBD" attach="application/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:120:5" source="BrakeVariant1.cpp:120" test="BrakeVariant1Test.cpp:CBrakeVariant1CtrlApplyReleaseTest,BrakeVariant1Test.cpp:CBrakeVariant1CtrlSupplyValveTest"
+}
+
+signal "BrakeApplyValve2Open" id="SIG-BRV1-0007" since="1.0.0" feature="DirectValveControl" {
+    description "Signal to the Safety System to control the brake apply valve 2. This signal is 1 (true) when the brake apply valve 2 should open, and 0 (false) when it should close."
+    internalName "BrakeApplyValve2Open"
+    type "Boolean"
+    unit "none"
+    timestamp #false
+    quality "good" "invalid"  // runtime: signals::SOutputAndStatus carries a status
+    sampleRateHz 10  // runtime: DataModel [Rate]=100 ms (Brake_Seq) = 10 Hz; unit-test harness runs CBrakeVariant1Deployment at 100 ms (DFIG: Brake_50_seq 50 ms)
+    timeoutMs 0  // TODO: no timeout source
+    ipProtected #false
+    recordedLocally #true
+    trace requirement="REQ-BRK-TBD" attach="application/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:122:5" source="BrakeVariant1.cpp:122" test="BrakeVariant1Test.cpp:CBrakeVariant1CtrlApplyReleaseTest,BrakeVariant1Test.cpp:CBrakeVariant1CtrlSupplyValveTest"
+}
+
+signal "BrakeDrainValveOpen" id="SIG-BRV1-0008" since="1.0.0" feature="DirectValveControl" {
+    description "Signal to the Safety System to control the brake drain valve. This signal is 1 (true) when the brake drain valve should open, and 0 (false) when it should close."
+    internalName "BrakeDrainValveOpen"
+    type "Boolean"
+    unit "none"
+    timestamp #false
+    quality "good" "invalid"  // runtime: signals::SOutputAndStatus carries a status
+    sampleRateHz 10  // runtime: DataModel [Rate]=100 ms (Brake_Seq) = 10 Hz; unit-test harness runs CBrakeVariant1Deployment at 100 ms (DFIG: Brake_50_seq 50 ms)
+    timeoutMs 0  // TODO: no timeout source
+    ipProtected #false
+    recordedLocally #true
+    trace requirement="REQ-BRK-TBD" attach="application/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:124:5" source="BrakeVariant1.cpp:124" test="BrakeVariant1Test.cpp:CBrakeVariant1CtrlApplyReleaseTest,BrakeVariant1Test.cpp:CBrakeVariant1CtrlSupplyValveTest"
+}
+
+signal "BrakeApplyAllowed" id="SIG-BRV1-0009" since="1.0.0" {
+    description "True when the brake may be applied: the safety system allows it, the brake temperature is OK and the rotor speed is not too high."
+    internalName "BrakeApplyAllowed"
+    type "Boolean"
+    unit "none"
+    timestamp #false
+    quality "good" "invalid"  // TODO: plain dao::output port; no status in the source, quality semantics unconfirmed
+    sampleRateHz 10  // runtime: DataModel [Rate]=100 ms (Brake_Seq) = 10 Hz; unit-test harness runs CBrakeVariant1Deployment at 100 ms (DFIG: Brake_50_seq 50 ms)
+    timeoutMs 0  // TODO: no timeout source
+    trace requirement="REQ-BRK-TBD" attach="application/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1909:3" source="BrakeVariant1.cpp:1909" test="BrakeVariant1Test.cpp:CBrakeVariant1BrakeAccumulatorDrainingTest,BrakeVariant1Test.cpp:CBrakeVariant1BrakeApplyAllowedTest,BrakeVariant1Test.cpp:CBrakeVariant1CtrlApplyReleaseTest"
+}
+
+signal "BrakeReleaseAllowed" id="SIG-BRV1-0010" since="1.0.0" {
+    description "True when the brake may be released: the safety system allows it (always true while Px_BrakeReleaseAllowedInterfaceUpdated is false)."
+    internalName "BrakeReleaseAllowed"
+    type "Boolean"
+    unit "none"
+    timestamp #false
+    quality "good" "invalid"  // TODO: plain dao::output port; no status in the source, quality semantics unconfirmed
+    sampleRateHz 10  // runtime: DataModel [Rate]=100 ms (Brake_Seq) = 10 Hz; unit-test harness runs CBrakeVariant1Deployment at 100 ms (DFIG: Brake_50_seq 50 ms)
+    timeoutMs 0  // TODO: no timeout source
+    trace requirement="REQ-BRK-TBD" attach="application/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1910:3" source="BrakeVariant1.cpp:1910" test="BrakeVariant1Test.cpp:CBrakeVariant1BrakeReleaseAllowedTest,BrakeVariant1Test.cpp:CBrakeVariant1CtrlApplyReleaseTest"
+}
+
+signal "ActivationCounter" id="SIG-BRV1-0011" since="1.0.0" {
+    description "Number of brake supply valve activations inside the leakage sliding window (Px_BrakeLeakageSlidingWindowTime)."
+    internalName "Turbine/BrakeVariant1/ActivationCounter"
+    type "Natural"
+    unit "none"
+    timestamp #false
+    quality "good" "invalid"  // TODO: plain dao::output port; no status in the source, quality semantics unconfirmed
+    sampleRateHz 10  // runtime: DataModel [Rate]=100 ms (Brake_Seq) = 10 Hz; unit-test harness runs CBrakeVariant1Deployment at 100 ms (DFIG: Brake_50_seq 50 ms)
+    timeoutMs 0  // TODO: no timeout source
+    trace requirement="REQ-BRK-TBD" attach="application/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1911:3" source="BrakeVariant1.cpp:1911" test="BrakeVariant1Test.cpp:CBrakeVariant1BrakeLeakageTest"
+}
+
+signal "BrakeAccDrainingCounter" id="SIG-BRV1-0012" since="1.0.0" {
+    description "Number of brake accumulator draining activations inside the sliding window (Px_BrakeAccDrainingMaxActivationTime)."
+    internalName "Turbine/BrakeVariant1/BrakeAccDrainingCounter"
+    type "Natural"
+    unit "none"
+    timestamp #false
+    quality "good" "invalid"  // TODO: plain dao::output port; no status in the source, quality semantics unconfirmed
+    sampleRateHz 10  // runtime: DataModel [Rate]=100 ms (Brake_Seq) = 10 Hz; unit-test harness runs CBrakeVariant1Deployment at 100 ms (DFIG: Brake_50_seq 50 ms)
+    timeoutMs 0  // TODO: no timeout source
+    trace requirement="REQ-BRK-TBD" attach="application/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1912:3" source="BrakeVariant1.cpp:1912" test="BrakeVariant1Test.cpp:CBrakeVariant1BrakeAccumulatorDrainingTest"
+}
+
+signal "TurbineControlBrakeApplied" id="SIG-BRV1-0013" since="1.0.0" {
+    description "True when the brake is applied on request of the turbine control (logged with Lx_BrakeApplied / Lx_BrakeReleased)."
+    internalName "Turbine/BrakeVariant1/TurbineControlBrakeApplied"
+    type "Boolean"
+    unit "none"
+    timestamp #false
+    quality "good" "invalid"  // TODO: plain dao::output port; no status in the source, quality semantics unconfirmed
+    sampleRateHz 10  // runtime: DataModel [Rate]=100 ms (Brake_Seq) = 10 Hz; unit-test harness runs CBrakeVariant1Deployment at 100 ms (DFIG: Brake_50_seq 50 ms)
+    timeoutMs 0  // TODO: no timeout source
+    trace requirement="REQ-BRK-TBD" attach="application/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1913:3" source="BrakeVariant1.cpp:1913" test="BrakeVariant1Test.cpp:CBrakeVariant1BrakeExpectedStateTest,BrakeVariant1Test.cpp:CBrakeVariant1CtrlApplyReleaseTest,BrakeVariant1Test.cpp:CBrakeVariant1CtrlSupplyValveTest"
+}
+
+signal "BrakeAccumulatorPressTooHigh" id="SIG-BRV1-0014" since="1.0.0" {
+    description "True when the brake accumulator pressure exceeds Px_BrakeAccumulatorPressureMaxLimit; triggers accumulator draining."
+    internalName "Turbine/BrakeVariant1/BrakeAccumulatorPressTooHigh"
+    type "Boolean"
+    unit "none"
+    timestamp #false
+    quality "good" "invalid"  // TODO: plain dao::output port; no status in the source, quality semantics unconfirmed
+    sampleRateHz 10  // runtime: DataModel [Rate]=100 ms (Brake_Seq) = 10 Hz; unit-test harness runs CBrakeVariant1Deployment at 100 ms (DFIG: Brake_50_seq 50 ms)
+    timeoutMs 0  // TODO: no timeout source
+    trace requirement="REQ-BRK-TBD" attach="application/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1914:3" source="BrakeVariant1.cpp:1914" test="BrakeVariant1Test.cpp:CBrakeVariant1BrakePressureTest,BrakeVariant1Test.cpp:CBrakeVariant1CtrlApplyReleaseTest"
+}
+
+signal "RunningNumberOfSupplyValveActivations" id="SIG-BRV1-0015" since="1.0.0" {
+    description "Signal to indicate the number of supply valve activations."
+    internalName "RunningNumberOfSupplyValveActivations"
+    type "Natural"
+    unit "none"
+    timestamp #false
+    quality "good" "invalid"  // TODO: plain dao::output port; no status in the source, quality semantics unconfirmed
+    sampleRateHz 10  // runtime: DataModel [Rate]=100 ms (Brake_Seq) = 10 Hz; unit-test harness runs CBrakeVariant1Deployment at 100 ms (DFIG: Brake_50_seq 50 ms)
+    timeoutMs 0  // TODO: no timeout source
+    ipProtected #false
+    recordedLocally #false
+    trace requirement="REQ-BRK-TBD" attach="application/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1915:3" source="BrakeVariant1.cpp:1915" test="BrakeVariant1Test.cpp:CBrakeVariant1BrakeLeakageTest"
+}
+
+signal "RunningNumberOfBrakeAccDrainingActivations" id="SIG-BRV1-0016" since="1.0.0" {
+    description "Running count of accumulator draining activations inside the current sliding window (debug)."
+    internalName "Turbine/BrakeVariant1/RunningNumberOfBrakeAccDrainingActivations"
+    type "Natural"
+    unit "none"
+    timestamp #false
+    quality "good" "invalid"  // TODO: plain dao::output port; no status in the source, quality semantics unconfirmed
+    sampleRateHz 10  // runtime: DataModel [Rate]=100 ms (Brake_Seq) = 10 Hz; unit-test harness runs CBrakeVariant1Deployment at 100 ms (DFIG: Brake_50_seq 50 ms)
+    timeoutMs 0  // TODO: no timeout source
+    trace requirement="REQ-BRK-TBD" attach="application/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1916:3" source="BrakeVariant1.cpp:1916"
+}
+
+signal "AccDrainingActive" id="SIG-BRV1-0017" since="1.0.0" {
+    description "True while the brake accumulator is being drained (debug); supervised by BrakeDrainingDurationError."
+    internalName "Turbine/BrakeVariant1/AccDrainingActive"
+    type "Boolean"
+    unit "none"
+    timestamp #false
+    quality "good" "invalid"  // TODO: no quality source
+    sampleRateHz 10  // runtime: DataModel [Rate]=100 ms (Brake_Seq) = 10 Hz; unit-test harness runs CBrakeVariant1Deployment at 100 ms (DFIG: Brake_50_seq 50 ms)
+    timeoutMs 0  // TODO: no timeout source
+    trace requirement="REQ-BRK-TBD" attach="application/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1917:3"
+}
+
+signal "BrakeFeedbackApplied" id="SIG-BRV1-0018" since="1.0.0" {
+    description "Feedback signal from the brake pressure switch hardware."
+    internalName "BrakeFeedbackApplied"
+    internalPath "IO.Digital.Input.S208"
+    type "Boolean"
+    unit "none"
+    timestamp #false
+    quality "good" "invalid"  // runtime: signals::SOutputAndStatusDerived carries a status
+    sampleRateHz 10  // runtime: DataModel [Rate]=100 ms (Brake_Seq) = 10 Hz; unit-test harness runs CBrakeVariant1Deployment at 100 ms (DFIG: Brake_50_seq 50 ms)
+    timeoutMs 0  // TODO: no timeout source
+    ipProtected #false
+    trace requirement="REQ-BRK-TBD" attach="application/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1918:3" source="BrakeVariant1.cpp:1918" test="BrakeVariant1Test.cpp:CBrakeVariant1BrakeActualStateTest"
+}
+
+signal "BrakeFeedbackReleased" id="SIG-BRV1-0019" since="1.0.0" {
+    description "True when the brake pressure is below the release limit (brake released). Status follows the BrakePress input."
+    internalName "BrakeFeedbackReleased"
+    type "Boolean"
+    unit "none"
+    timestamp #false
+    quality "good" "invalid"  // runtime: signals::SOutputAndStatusDerived carries a status
+    sampleRateHz 10  // runtime: DataModel [Rate]=100 ms (Brake_Seq) = 10 Hz; unit-test harness runs CBrakeVariant1Deployment at 100 ms (DFIG: Brake_50_seq 50 ms)
+    timeoutMs 0  // TODO: no timeout source
+    trace requirement="REQ-BRK-TBD" attach="application/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1919:3" source="BrakeVariant1.cpp:1919" test="BrakeVariant1Test.cpp:CBrakeVariant1BrakeActualStateTest"
+}
+
+signal "BrakeExpectedState" id="SIG-BRV1-0020" since="1.0.0" {
+    description "Brake state expected by the turbine control (Released or Applied); the brake feedback supervision compares it with BrakeState."
+    internalName "Turbine/BrakeVariant1/BrakeExpectedState"
+    type "BrakeState"
+    unit "none"
+    timestamp #false
+    quality "good" "invalid"  // TODO: plain dao::output port; no status in the source, quality semantics unconfirmed
+    sampleRateHz 10  // runtime: DataModel [Rate]=100 ms (Brake_Seq) = 10 Hz; unit-test harness runs CBrakeVariant1Deployment at 100 ms (DFIG: Brake_50_seq 50 ms)
+    timeoutMs 0  // TODO: no timeout source
+    trace requirement="REQ-BRK-TBD" attach="application/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1920:3" source="BrakeVariant1.cpp:1920" test="BrakeVariant1Test.cpp:CBrakeVariant1BrakeAppliedInProductionTest,BrakeVariant1Test.cpp:CBrakeVariant1BrakeExpectedStateTest,BrakeVariant1Test.cpp:CBrakeVariant1BrakeFeedbackTest"
+}
+
+signal "BrakeState" id="SIG-BRV1-0021" since="1.0.0" {
+    description "Actual brake state determined from the brake pressure: InTransition, Applied or Released (status follows the status of the BrakePress input)."
+    internalName "BrakeState"
+    type "BrakeState"
+    unit "none"
+    timestamp #false
+    quality "good" "invalid"  // runtime: signals::SOutputAndStatusDerived carries a status
+    sampleRateHz 10  // runtime: DataModel [Rate]=100 ms (Brake_Seq) = 10 Hz; unit-test harness runs CBrakeVariant1Deployment at 100 ms (DFIG: Brake_50_seq 50 ms)
+    timeoutMs 0  // TODO: no timeout source
+    trace requirement="REQ-BRK-TBD" attach="application/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1921:3" source="BrakeVariant1.cpp:1921" test="BrakeVariant1Test.cpp:CBrakeVariant1BrakeActualStateTest,BrakeVariant1Test.cpp:CBrakeVariant1BrakeAppliedTooLongTimeTest,BrakeVariant1Test.cpp:CBrakeVariant1BrakeFeedbackTest"
+}
+
+signal "BrakeApplyNotAllowedReason" id="SIG-BRV1-0022" since="1.0.0" {
+    description "Reason why BrakeApplyAllowed is false (None, SafetyRotorSpeedTooHigh, ModeSelectorPositionWrong, PitchAngleTooLow, SignalFaultAwaitingShutdown, AwaitingIdlePitchAngle, BlockedBySafety, TemperatureTooHigh, RotorSpeedTooHigh)."
+    internalName "Turbine/BrakeVariant1/BrakeApplyNotAllowedReason"
+    type "BrakeApplyNotAllowedReason"
+    unit "none"
+    timestamp #false
+    quality "good" "invalid"  // TODO: plain dao::output port; no status in the source, quality semantics unconfirmed
+    sampleRateHz 10  // runtime: DataModel [Rate]=100 ms (Brake_Seq) = 10 Hz; unit-test harness runs CBrakeVariant1Deployment at 100 ms (DFIG: Brake_50_seq 50 ms)
+    timeoutMs 0  // TODO: no timeout source
+    trace requirement="REQ-BRK-TBD" attach="application/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1923:3" source="BrakeVariant1.cpp:1923" test="BrakeVariant1Test.cpp:CBrakeVariant1BrakeApplyAllowedTest"
+}
+
+signal "BrakeReleaseNotAllowedReason" id="SIG-BRV1-0023" since="1.0.0" {
+    description "Reason why BrakeReleaseAllowed is false (None, RotorLockInTransit, BlockedBySafety)."
+    internalName "Turbine/BrakeVariant1/BrakeReleaseNotAllowedReason"
+    type "BrakeReleaseNotAllowedReason"
+    unit "none"
+    timestamp #false
+    quality "good" "invalid"  // TODO: plain dao::output port; no status in the source, quality semantics unconfirmed
+    sampleRateHz 10  // runtime: DataModel [Rate]=100 ms (Brake_Seq) = 10 Hz; unit-test harness runs CBrakeVariant1Deployment at 100 ms (DFIG: Brake_50_seq 50 ms)
+    timeoutMs 0  // TODO: no timeout source
+    trace requirement="REQ-BRK-TBD" attach="application/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1924:3" source="BrakeVariant1.cpp:1924" test="BrakeVariant1Test.cpp:CBrakeVariant1BrakeReleaseAllowedTest"
+}
+
+signal "BrakeOperationRequest" id="SIG-BRV1-0024" since="1.0.0" {
+    description "Request currently issued by the brake control state machine: Release, Apply, Drain, ManualRelease, ManualApply or ManualValveCtrl."
+    internalName "Turbine/BrakeVariant1/BrakeOperationRequest"
+    type "BrakeRequest"
+    unit "none"
+    timestamp #false
+    quality "good" "invalid"  // TODO: plain dao::output port; no status in the source, quality semantics unconfirmed
+    sampleRateHz 10  // runtime: DataModel [Rate]=100 ms (Brake_Seq) = 10 Hz; unit-test harness runs CBrakeVariant1Deployment at 100 ms (DFIG: Brake_50_seq 50 ms)
+    timeoutMs 0  // TODO: no timeout source
+    trace requirement="REQ-BRK-TBD" attach="application/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1925:3" source="BrakeVariant1.cpp:1925" test="BrakeVariant1Test.cpp:CBrakeVariant1BrakeFeedbackTest,BrakeVariant1Test.cpp:CBrakeVariant1CtrlApplyReleaseTest"
+}
+
+signal "BrakeSupplyValveOpen" id="SIG-BRV1-0025" since="1.0.0" {
+    description "Signal to control the brake supply valve (signal to the brake block)"
+    internalName "BrakeSupplyValveOpen"
+    internalPath "Brake.Status.SupplyValveOpen"
+    type "Boolean"
+    unit "none"
+    timestamp #false
+    quality "good" "invalid"  // runtime: signals::SOutputAndStatus carries a status
+    sampleRateHz 10  // runtime: DataModel [Rate]=100 ms (Brake_Seq) = 10 Hz; unit-test harness runs CBrakeVariant1Deployment at 100 ms (DFIG: Brake_50_seq 50 ms)
+    timeoutMs 0  // TODO: no timeout source
+    ipProtected #false
+    recordedLocally #true
+    trace requirement="REQ-BRK-TBD" attach="application/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1928:3" source="BrakeVariant1.cpp:1928" test="BrakeVariant1Test.cpp:CBrakeVariant1BrakeLeakageTest,BrakeVariant1Test.cpp:CBrakeVariant1CtrlSupplyValveTest"
+}
+
+signal "BrakeApplyErrorAcousticSignallingRequest" id="SIG-BRV1-0026" since="1.0.0" {
+    description "Acoustic signalling request (Deactivate / Caution) while the brake apply/release feedback supervision reports an error."
+    internalName "Turbine/BrakeVariant1/BrakeApplyErrorAcousticSignallingRequest"
+    gate "Gx_AcousticSignallingRequest"
+    type "AcousticSignallingRequest"
+    unit "none"
+    timestamp #false
+    quality "good" "invalid"  // TODO: no status on this port in the source; quality semantics unconfirmed
+    sampleRateHz 10  // runtime: DataModel [Rate]=100 ms (Brake_Seq) = 10 Hz; unit-test harness runs CBrakeVariant1Deployment at 100 ms (DFIG: Brake_50_seq 50 ms)
+    timeoutMs 0  // TODO: no timeout source
+    trace requirement="REQ-BRK-TBD" source="BrakeVariant1.cpp:1936" evidence="runtime: gate::COutput attached with AttachGate (not visible in attach.jsonl); tag literal follows the data-model naming Turbine/BrakeVariant1/<Name> (generated mpublic.h not in repo)" test="BrakeVariant1Test.cpp:CBrakeVariant1BrakeFeedbackTest"
+}
+
+signal "BrakePressLowAcousticSignallingRequest" id="SIG-BRV1-0027" since="1.0.0" {
+    description "Acoustic signalling request while the brake accumulator pressure is low."
+    internalName "Turbine/BrakeVariant1/BrakePressLowAcousticSignallingRequest"
+    gate "Gx_AcousticSignallingRequest"
+    type "AcousticSignallingRequest"
+    unit "none"
+    timestamp #false
+    quality "good" "invalid"  // TODO: no status on this port in the source; quality semantics unconfirmed
+    sampleRateHz 10  // runtime: DataModel [Rate]=100 ms (Brake_Seq) = 10 Hz; unit-test harness runs CBrakeVariant1Deployment at 100 ms (DFIG: Brake_50_seq 50 ms)
+    timeoutMs 0  // TODO: no timeout source
+    trace requirement="REQ-BRK-TBD" source="BrakeVariant1.cpp:1939" evidence="runtime: gate::COutput attached with AttachGate (not visible in attach.jsonl); tag literal follows the data-model naming Turbine/BrakeVariant1/<Name> (generated mpublic.h not in repo)" test="BrakeVariant1Test.cpp:CBrakeVariant1BrakePressureTest"
+}
+
+signal "BrakeHotAcousticSignallingRequest" id="SIG-BRV1-0028" since="1.0.0" {
+    description "Acoustic signalling request (Caution) while the brake thermistor reports a hot brake."
+    internalName "Turbine/BrakeVariant1/BrakeHotAcousticSignallingRequest"
+    gate "Gx_AcousticSignallingRequest"
+    type "AcousticSignallingRequest"
+    unit "none"
+    timestamp #false
+    quality "good" "invalid"  // TODO: no status on this port in the source; quality semantics unconfirmed
+    sampleRateHz 10  // runtime: DataModel [Rate]=100 ms (Brake_Seq) = 10 Hz; unit-test harness runs CBrakeVariant1Deployment at 100 ms (DFIG: Brake_50_seq 50 ms)
+    timeoutMs 0  // TODO: no timeout source
+    trace requirement="REQ-BRK-TBD" source="BrakeVariant1.cpp:1942" evidence="runtime: gate::COutput attached with AttachGate (not visible in attach.jsonl); tag literal follows the data-model naming Turbine/BrakeVariant1/<Name> (generated mpublic.h not in repo)" test="BrakeVariant1Test.cpp:CBrakeVariant1BrakeThermistorTest"
+}
+
+signal "BrakeWornAcousticSignallingRequest" id="SIG-BRV1-0029" since="1.0.0" {
+    description "Acoustic signalling request (Caution) while the brake wear indicator reports a worn brake."
+    internalName "Turbine/BrakeVariant1/BrakeWornAcousticSignallingRequest"
+    gate "Gx_AcousticSignallingRequest"
+    type "AcousticSignallingRequest"
+    unit "none"
+    timestamp #false
+    quality "good" "invalid"  // TODO: no status on this port in the source; quality semantics unconfirmed
+    sampleRateHz 10  // runtime: DataModel [Rate]=100 ms (Brake_Seq) = 10 Hz; unit-test harness runs CBrakeVariant1Deployment at 100 ms (DFIG: Brake_50_seq 50 ms)
+    timeoutMs 0  // TODO: no timeout source
+    trace requirement="REQ-BRK-TBD" source="BrakeVariant1.cpp:1945" evidence="runtime: gate::COutput attached with AttachGate (not visible in attach.jsonl); tag literal follows the data-model naming Turbine/BrakeVariant1/<Name> (generated mpublic.h not in repo)" test="BrakeVariant1Test.cpp:CBrakeVariant1BrakeWearAndCBTest"
+}
+
+signal "BrakeApplyValvesCBAcousticSignallingRequest" id="SIG-BRV1-0030" since="1.0.0" feature="ValveCBFeedback" {
+    description "Acoustic signalling request (Caution) when both apply-valve circuit breakers are activated (only with ValveCBFeedback)."
+    internalName "Turbine/BrakeVariant1/BrakeApplyValvesCBAcousticSignallingRequest"
+    gate "Gx_AcousticSignallingRequest"
+    type "AcousticSignallingRequest"
+    unit "none"
+    timestamp #false
+    quality "good" "invalid"  // TODO: no status on this port in the source; quality semantics unconfirmed
+    sampleRateHz 10  // runtime: DataModel [Rate]=100 ms (Brake_Seq) = 10 Hz; unit-test harness runs CBrakeVariant1Deployment at 100 ms (DFIG: Brake_50_seq 50 ms)
+    timeoutMs 0  // TODO: no timeout source
+    trace requirement="REQ-BRK-TBD" source="BrakeVariant1.cpp:1948" evidence="runtime: gate::COutput attached with AttachGate (not visible in attach.jsonl); tag literal follows the data-model naming Turbine/BrakeVariant1/<Name> (generated mpublic.h not in repo)" test="BrakeVariant1Test.cpp:CBrakeVariant1BrakeWearAndCBTest"
+}
+
+signal "BrakeApplyValve1FaultyAcousticSignallingRequest" id="SIG-BRV1-0031" since="1.0.0" feature="ValveFaultSupervision" {
+    description "Acoustic signalling request (Caution) while brake apply valve 1 is reported faulty (only with ValveFaultSupervision)."
+    internalName "Turbine/BrakeVariant1/BrakeApplyValve1FaultyAcousticSignallingRequest"
+    gate "Gx_AcousticSignallingRequest"
+    type "AcousticSignallingRequest"
+    unit "none"
+    timestamp #false
+    quality "good" "invalid"  // TODO: no status on this port in the source; quality semantics unconfirmed
+    sampleRateHz 10  // runtime: DataModel [Rate]=100 ms (Brake_Seq) = 10 Hz; unit-test harness runs CBrakeVariant1Deployment at 100 ms (DFIG: Brake_50_seq 50 ms)
+    timeoutMs 0  // TODO: no timeout source
+    trace requirement="REQ-BRK-TBD" source="BrakeVariant1.cpp:1951" evidence="runtime: gate::COutput attached with AttachGate (not visible in attach.jsonl); tag literal follows the data-model naming Turbine/BrakeVariant1/<Name> (generated mpublic.h not in repo)" test="BrakeVariant1Test.cpp:CBrakeVariant1BrakeFaultyValvesTest"
+}
+
+signal "BrakeApplyValve2FaultyAcousticSignallingRequest" id="SIG-BRV1-0032" since="1.0.0" feature="ValveFaultSupervision" {
+    description "Acoustic signalling request (Caution) while brake apply valve 2 is reported faulty (only with ValveFaultSupervision)."
+    internalName "Turbine/BrakeVariant1/BrakeApplyValve2FaultyAcousticSignallingRequest"
+    gate "Gx_AcousticSignallingRequest"
+    type "AcousticSignallingRequest"
+    unit "none"
+    timestamp #false
+    quality "good" "invalid"  // TODO: no status on this port in the source; quality semantics unconfirmed
+    sampleRateHz 10  // runtime: DataModel [Rate]=100 ms (Brake_Seq) = 10 Hz; unit-test harness runs CBrakeVariant1Deployment at 100 ms (DFIG: Brake_50_seq 50 ms)
+    timeoutMs 0  // TODO: no timeout source
+    trace requirement="REQ-BRK-TBD" source="BrakeVariant1.cpp:1954" evidence="runtime: gate::COutput attached with AttachGate (not visible in attach.jsonl); tag literal follows the data-model naming Turbine/BrakeVariant1/<Name> (generated mpublic.h not in repo)" test="BrakeVariant1Test.cpp:CBrakeVariant1BrakeFaultyValvesTest"
+}
+
+signal "BrakeDrainValveFaultyAcousticSignallingRequest" id="SIG-BRV1-0033" since="1.0.0" feature="ValveFaultSupervision" {
+    description "Acoustic signalling request (Caution) while the brake drain valve is reported faulty (only with ValveFaultSupervision)."
+    internalName "Turbine/BrakeVariant1/BrakeDrainValveFaultyAcousticSignallingRequest"
+    gate "Gx_AcousticSignallingRequest"
+    type "AcousticSignallingRequest"
+    unit "none"
+    timestamp #false
+    quality "good" "invalid"  // TODO: no status on this port in the source; quality semantics unconfirmed
+    sampleRateHz 10  // runtime: DataModel [Rate]=100 ms (Brake_Seq) = 10 Hz; unit-test harness runs CBrakeVariant1Deployment at 100 ms (DFIG: Brake_50_seq 50 ms)
+    timeoutMs 0  // TODO: no timeout source
+    trace requirement="REQ-BRK-TBD" source="BrakeVariant1.cpp:1957" evidence="runtime: gate::COutput attached with AttachGate (not visible in attach.jsonl); tag literal follows the data-model naming Turbine/BrakeVariant1/<Name> (generated mpublic.h not in repo)" test="BrakeVariant1Test.cpp:CBrakeVariant1BrakeFaultyValvesTest"
+}
+
+signal "BrakeApplyTimeExceededAcousticSignallingRequest" id="SIG-BRV1-0034" since="1.0.0" {
+    description "Signal to activate the acoustic signalling when the brake has been applied for too long (Px_BrakeApplyMaxTime)."
+    internalName "Turbine/BrakeVariant1/BrakeApplyTimeExceededAcousticSignallingRequest"
+    gate "Gx_AcousticSignallingRequest"
+    type "AcousticSignallingRequest"
+    unit "none"
+    timestamp #false
+    quality "good" "invalid"  // TODO: no status on this port in the source; quality semantics unconfirmed
+    sampleRateHz 10  // runtime: DataModel [Rate]=100 ms (Brake_Seq) = 10 Hz; unit-test harness runs CBrakeVariant1Deployment at 100 ms (DFIG: Brake_50_seq 50 ms)
+    timeoutMs 0  // TODO: no timeout source
+    trace requirement="REQ-BRK-TBD" source="BrakeVariant1.cpp:1960" evidence="runtime: gate::COutput attached with AttachGate (not visible in attach.jsonl); tag literal follows the data-model naming Turbine/BrakeVariant1/<Name> (generated mpublic.h not in repo)" test="BrakeVariant1Test.cpp:CBrakeVariant1BrakeAppliedTooLongTimeTest"
+}
+
+signal "ModeSelectorLEDFlashingRequest" id="SIG-BRV1-0035" since="1.0.0" {
+    description "Request to flash the mode-selector attention LED while the brake is not released."
+    internalName "Turbine/BrakeVariant1/ModeSelectorLEDFlashingRequest"
+    gate "Gx_ModeSelectorLEDFlashingRequest"
+    type "Boolean"
+    unit "none"
+    timestamp #false
+    quality "good" "invalid"  // TODO: no status on this port in the source; quality semantics unconfirmed
+    sampleRateHz 10  // runtime: DataModel [Rate]=100 ms (Brake_Seq) = 10 Hz; unit-test harness runs CBrakeVariant1Deployment at 100 ms (DFIG: Brake_50_seq 50 ms)
+    timeoutMs 0  // TODO: no timeout source
+    trace requirement="REQ-BRK-TBD" source="BrakeVariant1.cpp:1965" evidence="runtime: gate::COutput attached with AttachGate (not visible in attach.jsonl); tag literal follows the data-model naming Turbine/BrakeVariant1/<Name> (generated mpublic.h not in repo)" test="BrakeVariant1Test.cpp:CBrakeVariant1BrakeActualStateTest"
+}
+
+signal "HydrSupplyRequest" id="SIG-BRV1-0036" since="1.0.0" {
+    description "Request to the hydraulic station to supply the brake circuit (brake supply valve control)."
+    internalName "Turbine/BrakeVariant1/HydrSupplyRequest"
+    gate "Gx_HydrSupplyRequest"
+    type "Boolean"
+    unit "none"
+    timestamp #false
+    quality "good" "invalid"  // TODO: no status on this port in the source; quality semantics unconfirmed
+    sampleRateHz 10  // runtime: DataModel [Rate]=100 ms (Brake_Seq) = 10 Hz; unit-test harness runs CBrakeVariant1Deployment at 100 ms (DFIG: Brake_50_seq 50 ms)
+    timeoutMs 0  // TODO: no timeout source
+    trace requirement="REQ-BRK-TBD" source="BrakeVariant1.cpp:1968" evidence="runtime: gate::COutput attached with AttachGate (not visible in attach.jsonl); tag literal follows the data-model naming Turbine/BrakeVariant1/<Name> (generated mpublic.h not in repo)" test="BrakeVariant1Test.cpp:CBrakeVariant1CtrlSupplyValveTest"
+}
+
+signal "HydrPressMaxRequest" id="SIG-BRV1-0037" since="1.0.0" {
+    description "Maximum pressure requested from the hydraulic station for the brake circuit (\"don't care\" value when not constrained)."
+    internalName "HydrStation/BrakeVariant1/NormalOperation/PitchHydr/PressMax"
+    gate "Gx_HydrPressMaxRequest"
+    type "Pressure"
+    unit "bar"
+    timestamp #false
+    quality "good" "invalid"  // TODO: no status on this port in the source; quality semantics unconfirmed
+    sampleRateHz 10  // runtime: DataModel [Rate]=100 ms (Brake_Seq) = 10 Hz; unit-test harness runs CBrakeVariant1Deployment at 100 ms (DFIG: Brake_50_seq 50 ms)
+    timeoutMs 0  // TODO: no timeout source
+    trace requirement="REQ-BRK-TBD" source="BrakeVariant1.cpp:1970" evidence="runtime: gate::COutput attached with AttachGate (not visible in attach.jsonl); tag literal from public.h" test="BrakeVariant1Test.cpp:CBrakeVariant1CtrlSupplyValveTest"
+}
+
+signal "HydrPressMinRequest" id="SIG-BRV1-0038" since="1.0.0" {
+    description "Minimum pressure requested from the hydraulic station for the brake circuit."
+    internalName "HydrStation/BrakeVariant1/NormalOperation/PitchHydr/PressMin"
+    gate "Gx_HydrPressMinRequest"
+    type "Pressure"
+    unit "bar"
+    timestamp #false
+    quality "good" "invalid"  // TODO: no status on this port in the source; quality semantics unconfirmed
+    sampleRateHz 10  // runtime: DataModel [Rate]=100 ms (Brake_Seq) = 10 Hz; unit-test harness runs CBrakeVariant1Deployment at 100 ms (DFIG: Brake_50_seq 50 ms)
+    timeoutMs 0  // TODO: no timeout source
+    trace requirement="REQ-BRK-TBD" source="BrakeVariant1.cpp:1972" evidence="runtime: gate::COutput attached with AttachGate (not visible in attach.jsonl); tag literal from public.h" test="BrakeVariant1Test.cpp:CBrakeVariant1CtrlSupplyValveTest"
+}
+
+signal "HydrFlowMaxRequest" id="SIG-BRV1-0039" since="1.0.0" {
+    description "Maximum flow requested from the hydraulic station for the brake circuit."
+    internalName "HydrStation/BrakeVariant1/NormalOperation/PitchHydr/FlowMax"
+    gate "Gx_HydrFlowMaxRequest"
+    type "VolumeFlowRate"
+    unit "L/min"
+    timestamp #false
+    quality "good" "invalid"  // TODO: no status on this port in the source; quality semantics unconfirmed
+    sampleRateHz 10  // runtime: DataModel [Rate]=100 ms (Brake_Seq) = 10 Hz; unit-test harness runs CBrakeVariant1Deployment at 100 ms (DFIG: Brake_50_seq 50 ms)
+    timeoutMs 0  // TODO: no timeout source
+    trace requirement="REQ-BRK-TBD" source="BrakeVariant1.cpp:1974" evidence="runtime: gate::COutput attached with AttachGate (not visible in attach.jsonl); tag literal from public.h" test="BrakeVariant1Test.cpp:CBrakeVariant1CtrlSupplyValveTest"
+}
+
+signal "HydrFlowMinRequest" id="SIG-BRV1-0040" since="1.0.0" {
+    description "Minimum flow requested from the hydraulic station for the brake circuit (Px_BrakeAccumulatorFlowRequest while the supply valve is opened for accumulator charging)."
+    internalName "HydrStation/BrakeVariant1/NormalOperation/PitchHydr/FlowMin"
+    gate "Gx_HydrFlowMinRequest"
+    type "VolumeFlowRate"
+    unit "L/min"
+    timestamp #false
+    quality "good" "invalid"  // TODO: no status on this port in the source; quality semantics unconfirmed
+    sampleRateHz 10  // runtime: DataModel [Rate]=100 ms (Brake_Seq) = 10 Hz; unit-test harness runs CBrakeVariant1Deployment at 100 ms (DFIG: Brake_50_seq 50 ms)
+    timeoutMs 0  // TODO: no timeout source
+    trace requirement="REQ-BRK-TBD" source="BrakeVariant1.cpp:1976" evidence="runtime: gate::COutput attached with AttachGate (not visible in attach.jsonl); tag literal from public.h" test="BrakeVariant1Test.cpp:CBrakeVariant1CtrlSupplyValveTest"
+}
+
+signal "MotorModeAllowed" id="SIG-BRV1-0041" since="1.0.0" {
+    description "True only when the brake is fully released; motor mode is not allowed otherwise. Tag Brake/MotorModeAllowed is shared with CBrake."
+    internalName "Brake/MotorModeAllowed"
+    gate "Gx_MotorModeAllowed"
+    type "Boolean"
+    unit "none"
+    timestamp #false
+    quality "good" "invalid"  // TODO: no status on this port in the source; quality semantics unconfirmed
+    sampleRateHz 10  // runtime: DataModel [Rate]=100 ms (Brake_Seq) = 10 Hz; unit-test harness runs CBrakeVariant1Deployment at 100 ms (DFIG: Brake_50_seq 50 ms)
+    timeoutMs 0  // TODO: no timeout source
+    trace requirement="REQ-BRK-TBD" source="BrakeVariant1.cpp:1978" evidence="runtime: gate::COutput attached with AttachGate (not visible in attach.jsonl); tag literal from public.h" test="BrakeVariant1Test.cpp:CBrakeVariant1BrakeActualStateTest"
+}
+
+signal "BrakeSafetySystemAlarmDetected" id="SIG-BRV1-0042" since="1.0.0" feature="EPitchBySafety" {
+    description "True when the brake has been applied for too long (emergency pitch by the safety system); only with EPitchBySafety."
+    internalName "Turbine/BrakeVariant1/BrakeSafetySystemAlarmDetected"
+    gate "Gx_SafetySystemAlarmDetected"
+    type "Boolean"
+    unit "none"
+    timestamp #false
+    quality "good" "invalid"  // TODO: no status on this port in the source; quality semantics unconfirmed
+    sampleRateHz 10  // runtime: DataModel [Rate]=100 ms (Brake_Seq) = 10 Hz; unit-test harness runs CBrakeVariant1Deployment at 100 ms (DFIG: Brake_50_seq 50 ms)
+    timeoutMs 0  // TODO: no timeout source
+    trace requirement="REQ-BRK-TBD" source="BrakeVariant1.cpp:66" evidence="runtime: gate::COutput attached with AttachGate (not visible in attach.jsonl); tag literal follows the data-model naming Turbine/BrakeVariant1/<Name> (generated mpublic.h not in repo)" test="BrakeVariant1Test.cpp:CBrakeVariant1BrakeApplyTimeoutTest"
+}
+
+signal "BrakeCtrlReturnState" id="SIG-BRV1-0043" since="1.0.0" {
+    description "Return state of the brake control to the Operation Manager (SubOprCtrl::COprState; Initialised / Manual / Auto / Stopped observed)."
+    internalName "BrakeCtrlReturnState"
+    type "OprState"
+    unit "none"
+    timestamp #false
+    quality "good" "invalid"  // TODO: no status on this port in the source; quality semantics unconfirmed
+    sampleRateHz 10  // runtime: DataModel [Rate]=100 ms (Brake_Seq) = 10 Hz; unit-test harness runs CBrakeVariant1Deployment at 100 ms (DFIG: Brake_50_seq 50 ms)
+    timeoutMs 0  // TODO: no timeout source
+    trace requirement="REQ-BRK-TBD" source="BrakeVariant1.cpp:1823" evidence="runtime: SubOprCtrl::COprState attached for the Operation Manager (not visible as a signal in attach.jsonl)"
+}
+
+signal "BrakeSupplyValveCtrlReturnState" id="SIG-BRV1-0044" since="1.0.0" {
+    description "Return state of the brake supply valve control to the Operation Manager (SubOprCtrl::COprState)."
+    internalName "BrakeSupplyValveCtrlReturnState"
+    type "OprState"
+    unit "none"
+    timestamp #false
+    quality "good" "invalid"  // TODO: no status on this port in the source; quality semantics unconfirmed
+    sampleRateHz 10  // runtime: DataModel [Rate]=100 ms (Brake_Seq) = 10 Hz; unit-test harness runs CBrakeVariant1Deployment at 100 ms (DFIG: Brake_50_seq 50 ms)
+    timeoutMs 0  // TODO: no timeout source
+    trace requirement="REQ-BRK-TBD" source="BrakeVariant1.cpp:1824" evidence="runtime: SubOprCtrl::COprState attached for the Operation Manager (not visible as a signal in attach.jsonl)"
+}

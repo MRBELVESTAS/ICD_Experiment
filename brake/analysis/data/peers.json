@@ -1,0 +1,2134 @@
+[
+ {
+  "comp": "Turbine::Brake::CBrake",
+  "dir": "Input",
+  "tag": "BrakeAccuPressOk",
+  "type": "bool",
+  "opposite": {
+   "prod": [],
+   "sim": [
+    "Sim::Brake::CBrakeSim"
+   ],
+   "stub": [],
+   "test": []
+  },
+  "same_direction": {
+   "prod": [],
+   "sim": [],
+   "stub": [],
+   "test": []
+  }
+ },
+ {
+  "comp": "Turbine::Brake::CBrake",
+  "dir": "Output",
+  "tag": "BrakeDrainValveOpen",
+  "type": "bool",
+  "opposite": {
+   "prod": [],
+   "sim": [
+    "Sim::Brake::CBrakeSim",
+    "Sim::BrakeVariant1::CBrakeVariant1SafetySystemSim",
+    "Sim::HydraulicStation::CHydraulicStationBrakeSimStub",
+    "Sim::HydraulicStationVariant4::CHydraulicStationVariant4BrakeSimStub",
+    "Sim::SafetySystem::SafetySim::CSafetySim"
+   ],
+   "stub": [],
+   "test": []
+  },
+  "same_direction": {
+   "prod": [
+    "Turbine::BrakeVariant1::CBrakeVariant1"
+   ],
+   "sim": [
+    "Sim::HydraulicStation::CHydraulicStationBrakeStub",
+    "Sim::HydraulicStationVariant4::CHydraulicStationVariant4BrakeStub"
+   ],
+   "stub": [],
+   "test": []
+  }
+ },
+ {
+  "comp": "Turbine::Brake::CBrake",
+  "dir": "Input",
+  "tag": "PitchBladeAngle",
+  "type": "halo::si::plane_angle",
+  "opposite": {
+   "prod": [
+    "Turbine::AdaptivePitchAngleCorrection::CAdaptivePitchAngleCorrection_dao"
+   ],
+   "sim": [
+    "Sim::HydraulicStation::CHydraulicStationPitchStub"
+   ],
+   "stub": [],
+   "test": []
+  },
+  "same_direction": {
+   "prod": [
+    "Turbine::HydraulicStation::CHydraulicStation",
+    "Turbine::PitchCtrl::PLM::CPLM_dao",
+    "Turbine::PitchCtrl::PiSV::CPiSV_dao",
+    "Turbine::ProdCtrl::AGO::CAGO_dao",
+    "Turbine::ProdCtrl::PSC::CPSC_dao",
+    "Turbine::ProdCtrl::SC::CSC_dao",
+    "Turbine::ProdCtrl::SP::CSP_dao",
+    "Turbine::ProdCtrl::TL::CTL_dao",
+    "Turbine::ProdCtrl::WE::CWE_dao",
+    "Turbine::WIS::CWIS_dao"
+   ],
+   "sim": [],
+   "stub": [],
+   "test": []
+  }
+ },
+ {
+  "comp": "Turbine::Brake::CBrake",
+  "dir": "Input",
+  "tag": "WindSpeedExpMean100s",
+  "type": "halo::si::speed",
+  "opposite": {
+   "prod": [
+    "Turbine::WIS::CWIS_dao"
+   ],
+   "sim": [
+    "Sim::BrakeVariant1::CBrakeVariant1TTFStub",
+    "Sim::WindMeasurement::CYawCommonWindMeasurementStub",
+    "Sim::Yaw::YawControlVariant1::CYawControlVariant1WindMeasurementSystemStub"
+   ],
+   "stub": [],
+   "test": []
+  },
+  "same_direction": {
+   "prod": [
+    "Turbine::AuxPower::Manager::CPowerModeHandler",
+    "Turbine::AuxPower::Manager::PowerSaveManager",
+    "Turbine::BrakeVariant1::CBrakeVariant1",
+    "Turbine::Hydraulics::TurnerGear::Variant1::CTurnerGearVariant1_dao",
+    "Turbine::Misc::AcousticMasking::Variant0::CAcousticMasking",
+    "Turbine::Misc::AcousticMasking::Variant1::CAcousticMaskingVariant1",
+    "Turbine::RSPS::CRSPS_dao",
+    "Turbine::Yaw::YawCommon::CYawMoveUnexpected"
+   ],
+   "sim": [],
+   "stub": [],
+   "test": [
+    "Turbine::TurbineTestFunctions2::BrakeTestFunction::CBrakeTestFunction",
+    "Turbine::TurbineTestFunctions2::DeIcingVariant1TestFunction::CDeIcingVariant1TestFunction",
+    "Turbine::TurbineTestFunctions2::TowerNaturalFrequencyTestFunction::CTowerNaturalFrequencyTestFunction",
+    "Turbine::TurbineTestFunctions2::TurbineTestFunctions2Common::TestFunctionScheduler"
+   ]
+  }
+ },
+ {
+  "comp": "Turbine::Brake::CBrake",
+  "dir": "Input",
+  "tag": "PSC_ShutDownType",
+  "type": "int",
+  "opposite": {
+   "prod": [
+    "Turbine::ProdCtrl::PSC::CPSC_dao"
+   ],
+   "sim": [],
+   "stub": [],
+   "test": []
+  },
+  "same_direction": {
+   "prod": [
+    "Turbine::OperationalStrategy::RoadrunnerAgent::CRoadrunnerAgent",
+    "Turbine::OperationalStrategy::vmp_emulator::CVMPEmulator",
+    "Turbine::ProdCtrl::SV::CSV_dao",
+    "Turbine::TestAndVerificationInterface::CTestAndVerificationInterface"
+   ],
+   "sim": [],
+   "stub": [],
+   "test": [
+    "TestController::StateController::CTestController",
+    "Turbine::TurbineTestFunctions2::TurbineTestFunctions2Common::TestFunctionScheduler"
+   ]
+  }
+ },
+ {
+  "comp": "Turbine::Brake::CBrake",
+  "dir": "Input",
+  "tag": "SafetyCircuitClosed",
+  "type": "bool",
+  "opposite": {
+   "prod": [
+    "Turbine::SafetySystem::Variant2::CSafetySystemVariant2"
+   ],
+   "sim": [
+    "Sim::Brake::CBrakeEmergencyStubSim"
+   ],
+   "stub": [],
+   "test": []
+  },
+  "same_direction": {
+   "prod": [
+    "Turbine::ProdCtrl::PSC::CPSC_dao"
+   ],
+   "sim": [],
+   "stub": [],
+   "test": [
+    "Turbine::TurbineTestFunctions2::HydrSysStartupProcedureTestFunction::CHydrSysStartupProcedureTestFunction"
+   ]
+  }
+ },
+ {
+  "comp": "Turbine::Brake::CBrake",
+  "dir": "Input",
+  "tag": "SafetySystemBrakeApplied",
+  "type": "bool",
+  "opposite": {
+   "prod": [],
+   "sim": [
+    "Sim::Brake::CBrakeEmergencyStubSim",
+    "Sim::SafetySystem::SafetySim::CSafetySim"
+   ],
+   "stub": [],
+   "test": []
+  },
+  "same_direction": {
+   "prod": [
+    "Turbine::BrakeVariant1::CBrakeVariant1"
+   ],
+   "sim": [
+    "Sim::BrakeVariant1::CBrakeVariant1Sim",
+    "Sim::Hydraulics::RotorLock::Variant1Sim::CRotorLockVariant1Sim_dao",
+    "Sim::Hydraulics::TurnerGear::Variant1Sim::CTurnerGearVariant1Sim_dao"
+   ],
+   "stub": [],
+   "test": []
+  }
+ },
+ {
+  "comp": "Turbine::Brake::CBrake",
+  "dir": "Input",
+  "tag": "BrakeWarn",
+  "type": "bool",
+  "opposite": {
+   "prod": [],
+   "sim": [
+    "Sim::Brake::CBrakeSim"
+   ],
+   "stub": [],
+   "test": []
+  },
+  "same_direction": {
+   "prod": [],
+   "sim": [],
+   "stub": [],
+   "test": []
+  }
+ },
+ {
+  "comp": "Turbine::Brake::CBrake",
+  "dir": "Input",
+  "tag": "HydrNormalOperation",
+  "type": "bool",
+  "opposite": {
+   "prod": [
+    "Turbine::HydraulicStation::CHydraulicStation",
+    "Turbine::HydraulicStationVariant4::PressureControl",
+    "Turbine::Hydraulics::HydrStation::Variant5::CHydrStationVariant5_dao"
+   ],
+   "sim": [
+    "Sim::HubInSafeModeVariant1::CHubInSafeModeVariant1HydraulicStub"
+   ],
+   "stub": [
+    "Turbine::Brake::CBrakePressureOKStub"
+   ],
+   "test": []
+  },
+  "same_direction": {
+   "prod": [
+    "Turbine::HydraulicStation::CHydraulicStation"
+   ],
+   "sim": [],
+   "stub": [],
+   "test": [
+    "Turbine::TurbineTestFunctions2::BrakeTestFunction::CBrakeTestFunction",
+    "Turbine::TurbineTestFunctions2::HydrSysStartupProcedureTestFunction::CHydrSysStartupProcedureTestFunction"
+   ]
+  }
+ },
+ {
+  "comp": "Turbine::Brake::CBrake",
+  "dir": "Input",
+  "tag": "BrakeFeedbackApplied",
+  "type": "bool",
+  "opposite": {
+   "prod": [
+    "Turbine::BrakeVariant1::CBrakeVariant1"
+   ],
+   "sim": [
+    "Sim::Brake::CBrakeSim"
+   ],
+   "stub": [],
+   "test": []
+  },
+  "same_direction": {
+   "prod": [
+    "Turbine::Hydraulics::TurnerGear::Variant1::CTurnerGearVariant1_dao",
+    "Turbine::PitchCtrl::CPiRM_dao",
+    "Turbine::SafetySystem::Variant4::CSafetyApplicationVariant4",
+    "Turbine::SafetySystem::Variant4::CSafetyApplicationVariant6",
+    "Turbine::SafetySystem::Variant4::CSafetyApplicationVariant7"
+   ],
+   "sim": [],
+   "stub": [],
+   "test": [
+    "Turbine::TurbineTestFunctions2::BrakeTestVariant1TestFunction::CBrakeTestVariant1TestFunction"
+   ]
+  }
+ },
+ {
+  "comp": "Turbine::Brake::CBrake",
+  "dir": "Input",
+  "tag": "BrakeThermistorOK",
+  "type": "bool",
+  "opposite": {
+   "prod": [],
+   "sim": [
+    "Sim::Brake::CBrakeSim"
+   ],
+   "stub": [],
+   "test": []
+  },
+  "same_direction": {
+   "prod": [
+    "Turbine::BrakeVariant1::CBrakeVariant1"
+   ],
+   "sim": [],
+   "stub": [],
+   "test": []
+  }
+ },
+ {
+  "comp": "Turbine::Brake::CBrake",
+  "dir": "Input",
+  "tag": "GeneratorTachoSpeed",
+  "type": "halo::si::angular_velocity",
+  "opposite": {
+   "prod": [],
+   "sim": [
+    "Sim::ArcLightDetectorVariant1::CArcLightDetectorVariant1GeneratorTachoSpeedStub",
+    "Sim::BrakeVariant1::CBrakeVariant1DriveTrainSimStub",
+    "Sim::BrakeVariant::CBrakeDriveTrainStub",
+    "Sim::ConverterCtrl::CConverterCtrlForPCSim",
+    "Sim::DriveTrain::Converter::CConverterCtrl_EXT",
+    "Sim::GearboxInlineFilter::CGearboxInlineFilterGeneratorRPMStubSim",
+    "Sim::GearboxLubrication::CGearboxLubrGeneratorRPMStubSim",
+    "Sim::GearboxLubricationVariant1::CGearboxLubricationVariant1DriveTrainSimStub",
+    "Sim::GearboxLubricationVariant2::CGearboxLubricationVariant2DriveTrainSimStub",
+    "Sim::GeneratorLubrication::CGeneratorLubricationGeneratorStub",
+    "Sim::HubInSafeMode::CHubInSafeModeGeneratorTachoSpeedSimStub",
+    "Sim::HubInSafeModeVariant1::CHubInSafeModeVariant1GeneratorStub",
+    "Sim::HubPowerConnector::HubPowerConnectorGeneratorTachoStub",
+    "Sim::OverspeedGuardVariant2GeneratorRotorTachoStub::OverspeedGuardVariant2GeneratorRotorTachoStub",
+    "Sim::WatchdogMaster::CWatchdogMasterSurround",
+    "Sim::Yaw::YawControlVariant1::CYawControlVariant1DriveTrainSimStub"
+   ],
+   "stub": [],
+   "test": []
+  },
+  "same_direction": {
+   "prod": [
+    "Turbine::ArcLightDetectorVariant1::CArcDetectorErrorMonitor",
+    "Turbine::ArcLightDetectorVariant1::CArcLightDetectorVariant1",
+    "Turbine::BrakeVariant1::CBrakeApplyAllowedRotorSpeed",
+    "Turbine::GID::CGID_dao",
+    "Turbine::GearboxInlineFilter::CGearboxInlineFilter",
+    "Turbine::GearboxLubrication::CGearboxLubrication",
+    "Turbine::GearboxLubricationVariant1::CGearOilLevelCalculator",
+    "Turbine::GearboxLubricationVariant1::CGearboxLubricationVariant1",
+    "Turbine::GearboxLubricationVariant2::CGearboxLubricationVariant2",
+    "Turbine::GearboxVariant2::CGearboxVariant2",
+    "Turbine::GeneratorLubrication::CGeneratorLubrication",
+    "Turbine::GeneratorVariant1::CGeneratorVariant1",
+    "Turbine::HubInSafeMode::CHubInSafeMode",
+    "Turbine::HubInSafeModeVariant1::CHubInSafeModeVariant1",
+    "Turbine::Hydraulics::TurnerGear::Variant1::CTurnerGearVariant1_dao",
+    "Turbine::Misc::AcousticMasking::Variant0::CAcousticMasking",
+    "Turbine::Misc::AcousticMasking::Variant1::CAcousticMaskingVariant1",
+    "Turbine::OperationalStrategy::vmp_emulator::CVMPEmulator",
+    "Turbine::OptiStopVariant2::COptiStopVariant2",
+    "Turbine::OverspeedGuardVariant1::COverspeedGuardVariant1",
+    "Turbine::OverspeedGuardVariant2::COverspeedGuardVariant2",
+    "Turbine::PowerTrainLubricationVariant3::CPowerTrainLubricationVariant3",
+    "Turbine::Powertrain::NoiseControl::Variant0::CNoiseControlVariant0",
+    "Turbine::ProdCtrl::LDO::CLDO_dao",
+    "Turbine::ProdCtrl::PSC::CPSC_dao",
+    "Turbine::ProdCtrl::SP::CSPf_dao",
+    "Turbine::ProdCtrl::SV::CSV_dao",
+    "Turbine::RSPS::CRSPS_dao",
+    "Turbine::SafetySystem::Variant4::CSafetyApplicationVariant3",
+    "Turbine::SafetySystem::Variant4::CSafetyApplicationVariant4",
+    "Turbine::SafetySystem::Variant4::CSafetyApplicationVariant5",
+    "Turbine::SafetySystem::Variant4::CSafetyApplicationVariant6",
+    "Turbine::SafetySystem::Variant4::CSafetyApplicationVariant7",
+    "Turbine::Sys8000MissingSignals::CSys8000MissingSignals",
+    "Turbine::Transformer::CTransformer",
+    "Turbine::WIS::CWIS_dao",
+    "Turbine::WatchdogMaster::CWatchdogMaster",
+    "Turbine::Yaw::YawCommon::CYawMoveUnexpected"
+   ],
+   "sim": [
+    "Sim::FakeConverter::CFakeConverterSimulator",
+    "Sim::HubPowerConnector::HubPowerConnectorSim",
+    "Sim::PowerBackupVariant4::CPowerBackupVariant4Sim"
+   ],
+   "stub": [],
+   "test": [
+    "TestController::RotorAerodyn::CRotorAerodyn",
+    "TestController::StateController::CTestController",
+    "Turbine::TurbineTestFunctions2::BladeLoadsCalibrationVariant2TestFunction::CBladeLoadsCalibrationVariant2TestFunction",
+    "Turbine::TurbineTestFunctions2::ProportionalValvesTestFunction::CProportionalValvesTestFunction",
+    "Turbine::TurbineTestFunctions2::TowerNaturalFrequencyTestFunction::CTowerNaturalFrequencyTestFunction",
+    "Turbine::TurbineTestFunctions2::TurbineTestFunctions2Common::CTestFunctionBase<Turbine::TurbineTestFunctions2::BladeHeatingVariant2TestFunction::CBladeHeatingVariant2TestFunction>",
+    "Turbine::TurbineTestFunctions2::TurbineTestFunctions2Common::CTestFunctionBase<Turbine::TurbineTestFunctions2::DeIcingVariant1TestFunction::CDeIcingVariant1TestFunction>",
+    "Turbine::TurbineTestFunctions2::TurbineTestFunctions2Common::CTestFunctionBase<Turbine::TurbineTestFunctions2::HelihoistTestFunction::CHelihoistTestFunction>",
+    "Turbine::TurbineTestFunctions2::TurbineTestFunctions2Common::CTestFunctionBase<Turbine::TurbineTestFunctions2::RotorPositioningTestFunction::CRotorPositioningTestFunction>"
+   ]
+  }
+ },
+ {
+  "comp": "Turbine::Brake::CBrake",
+  "dir": "Input",
+  "tag": "GridFaultRideThrough",
+  "type": "bool",
+  "opposite": {
+   "prod": [],
+   "sim": [
+    "Sim::ConverterCtrl::CConverterCtrlForPCSim"
+   ],
+   "stub": [],
+   "test": []
+  },
+  "same_direction": {
+   "prod": [
+    "Turbine::OperationalStrategy::RoadrunnerAgent::CRoadrunnerAgent",
+    "Turbine::ProdCtrl::AGO::CAGO_dao",
+    "Turbine::ProdCtrl::PLC::CPLC_dao",
+    "Turbine::ProdCtrl::SV::CSV_dao",
+    "Turbine::ProdCtrl::TL::CTL_dao"
+   ],
+   "sim": [],
+   "stub": [],
+   "test": [
+    "TestController::RotorAerodyn::CRotorAerodyn"
+   ]
+  }
+ },
+ {
+  "comp": "Turbine::Brake::CBrake",
+  "dir": "Input",
+  "tag": "HydrSupplyOk",
+  "type": "bool",
+  "opposite": {
+   "prod": [
+    "Turbine::HydraulicStation::CHydraulicStation",
+    "Turbine::HydraulicStationVariant4::PressureControl",
+    "Turbine::Hydraulics::HydrStation::Variant5::CHydrStationVariant5_dao"
+   ],
+   "sim": [
+    "Sim::Hydraulics::PitchHydr::Variant2::CPitchHydrVariant2HydrStationStub"
+   ],
+   "stub": [],
+   "test": []
+  },
+  "same_direction": {
+   "prod": [
+    "Turbine::PitchBlock::CPitchBlock"
+   ],
+   "sim": [],
+   "stub": [],
+   "test": []
+  }
+ },
+ {
+  "comp": "Turbine::Brake::CBrake",
+  "dir": "Output",
+  "tag": "BrakeApply",
+  "type": "bool",
+  "opposite": {
+   "prod": [],
+   "sim": [
+    "Sim::Brake::CBrakeSim"
+   ],
+   "stub": [],
+   "test": []
+  },
+  "same_direction": {
+   "prod": [],
+   "sim": [],
+   "stub": [],
+   "test": []
+  }
+ },
+ {
+  "comp": "Turbine::Brake::CBrake",
+  "dir": "Output",
+  "tag": "Turbine/Brake/OpenSafetyCircuitRequest",
+  "type": "bool",
+  "opposite": {
+   "prod": [],
+   "sim": [],
+   "stub": [],
+   "test": []
+  },
+  "same_direction": {
+   "prod": [],
+   "sim": [],
+   "stub": [],
+   "test": []
+  }
+ },
+ {
+  "comp": "Turbine::Brake::CBrake",
+  "dir": "Output",
+  "tag": "Turbine/Brake/BrakeCtrlState",
+  "type": "Turbine::Brake::EBrakeCtrlStates",
+  "opposite": {
+   "prod": [],
+   "sim": [],
+   "stub": [],
+   "test": []
+  },
+  "same_direction": {
+   "prod": [],
+   "sim": [],
+   "stub": [],
+   "test": []
+  }
+ },
+ {
+  "comp": "Turbine::Brake::CBrake",
+  "dir": "Output",
+  "tag": "Brake/WGEmcBrakeCtrlState",
+  "type": "Turbine::Brake::EWGEmcBrakeCtrlStates",
+  "opposite": {
+   "prod": [],
+   "sim": [],
+   "stub": [],
+   "test": []
+  },
+  "same_direction": {
+   "prod": [],
+   "sim": [],
+   "stub": [],
+   "test": []
+  }
+ },
+ {
+  "comp": "Turbine::Brake::CBrake",
+  "dir": "Output",
+  "tag": "Turbine/Brake/BrakeMonState",
+  "type": "Turbine::Brake::EBrakeMonStates",
+  "opposite": {
+   "prod": [],
+   "sim": [],
+   "stub": [],
+   "test": []
+  },
+  "same_direction": {
+   "prod": [],
+   "sim": [],
+   "stub": [],
+   "test": []
+  }
+ },
+ {
+  "comp": "Turbine::Brake::CBrake",
+  "dir": "Output",
+  "tag": "BrakeActivationTestState",
+  "type": "Turbine::Brake::EBrakeActivationTestStates",
+  "opposite": {
+   "prod": [],
+   "sim": [],
+   "stub": [],
+   "test": []
+  },
+  "same_direction": {
+   "prod": [],
+   "sim": [],
+   "stub": [],
+   "test": []
+  }
+ },
+ {
+  "comp": "Turbine::Brake::CBrake",
+  "dir": "Output",
+  "tag": "BrakeFeedbackReleased",
+  "type": "bool",
+  "opposite": {
+   "prod": [],
+   "sim": [],
+   "stub": [],
+   "test": []
+  },
+  "same_direction": {
+   "prod": [
+    "Turbine::BrakeVariant1::CBrakeVariant1"
+   ],
+   "sim": [],
+   "stub": [],
+   "test": []
+  }
+ },
+ {
+  "comp": "Turbine::BrakeVariant1::CBrakeVariant1",
+  "dir": "Input",
+  "tag": "BrakeApplyValve1CBOk",
+  "type": "bool",
+  "opposite": {
+   "prod": [],
+   "sim": [],
+   "stub": [],
+   "test": []
+  },
+  "same_direction": {
+   "prod": [],
+   "sim": [],
+   "stub": [],
+   "test": []
+  }
+ },
+ {
+  "comp": "Turbine::BrakeVariant1::CBrakeVariant1",
+  "dir": "Input",
+  "tag": "BrakeApplyValve2CBOk",
+  "type": "bool",
+  "opposite": {
+   "prod": [],
+   "sim": [],
+   "stub": [],
+   "test": []
+  },
+  "same_direction": {
+   "prod": [],
+   "sim": [],
+   "stub": [],
+   "test": []
+  }
+ },
+ {
+  "comp": "Turbine::BrakeVariant1::CBrakeVariant1",
+  "dir": "Input",
+  "tag": "BrakeDrainValveCBOk",
+  "type": "bool",
+  "opposite": {
+   "prod": [],
+   "sim": [],
+   "stub": [],
+   "test": []
+  },
+  "same_direction": {
+   "prod": [],
+   "sim": [],
+   "stub": [],
+   "test": []
+  }
+ },
+ {
+  "comp": "Turbine::BrakeVariant1::CBrakeVariant1",
+  "dir": "Input",
+  "tag": "BrakeThermistorOK",
+  "type": "bool",
+  "opposite": {
+   "prod": [],
+   "sim": [
+    "Sim::Brake::CBrakeSim"
+   ],
+   "stub": [],
+   "test": []
+  },
+  "same_direction": {
+   "prod": [
+    "Turbine::Brake::CBrake"
+   ],
+   "sim": [],
+   "stub": [],
+   "test": []
+  }
+ },
+ {
+  "comp": "Turbine::BrakeVariant1::CBrakeVariant1",
+  "dir": "Input",
+  "tag": "BrakeThermistor1Ok",
+  "type": "bool",
+  "opposite": {
+   "prod": [],
+   "sim": [],
+   "stub": [],
+   "test": []
+  },
+  "same_direction": {
+   "prod": [],
+   "sim": [],
+   "stub": [],
+   "test": []
+  }
+ },
+ {
+  "comp": "Turbine::BrakeVariant1::CBrakeVariant1",
+  "dir": "Input",
+  "tag": "BrakeThermistor2Ok",
+  "type": "bool",
+  "opposite": {
+   "prod": [],
+   "sim": [],
+   "stub": [],
+   "test": []
+  },
+  "same_direction": {
+   "prod": [],
+   "sim": [],
+   "stub": [],
+   "test": []
+  }
+ },
+ {
+  "comp": "Turbine::BrakeVariant1::CBrakeVariant1",
+  "dir": "Input",
+  "tag": "BrakeWearIndicatorOK",
+  "type": "bool",
+  "opposite": {
+   "prod": [],
+   "sim": [],
+   "stub": [],
+   "test": []
+  },
+  "same_direction": {
+   "prod": [],
+   "sim": [],
+   "stub": [],
+   "test": []
+  }
+ },
+ {
+  "comp": "Turbine::BrakeVariant1::CBrakeVariant1",
+  "dir": "Input",
+  "tag": "BrakeWearIndicator1Ok",
+  "type": "bool",
+  "opposite": {
+   "prod": [],
+   "sim": [],
+   "stub": [],
+   "test": []
+  },
+  "same_direction": {
+   "prod": [],
+   "sim": [],
+   "stub": [],
+   "test": []
+  }
+ },
+ {
+  "comp": "Turbine::BrakeVariant1::CBrakeVariant1",
+  "dir": "Input",
+  "tag": "BrakeWearIndicator2Ok",
+  "type": "bool",
+  "opposite": {
+   "prod": [],
+   "sim": [],
+   "stub": [],
+   "test": []
+  },
+  "same_direction": {
+   "prod": [],
+   "sim": [],
+   "stub": [],
+   "test": []
+  }
+ },
+ {
+  "comp": "Turbine::BrakeVariant1::CBrakeVariant1",
+  "dir": "Input",
+  "tag": "BrakeApplyValve1Faulty",
+  "type": "bool",
+  "opposite": {
+   "prod": [],
+   "sim": [],
+   "stub": [],
+   "test": []
+  },
+  "same_direction": {
+   "prod": [],
+   "sim": [],
+   "stub": [],
+   "test": []
+  }
+ },
+ {
+  "comp": "Turbine::BrakeVariant1::CBrakeVariant1",
+  "dir": "Input",
+  "tag": "BrakeApplyValve2Faulty",
+  "type": "bool",
+  "opposite": {
+   "prod": [],
+   "sim": [],
+   "stub": [],
+   "test": []
+  },
+  "same_direction": {
+   "prod": [],
+   "sim": [],
+   "stub": [],
+   "test": []
+  }
+ },
+ {
+  "comp": "Turbine::BrakeVariant1::CBrakeVariant1",
+  "dir": "Input",
+  "tag": "BrakeDrainValveFaulty",
+  "type": "bool",
+  "opposite": {
+   "prod": [],
+   "sim": [],
+   "stub": [],
+   "test": []
+  },
+  "same_direction": {
+   "prod": [],
+   "sim": [],
+   "stub": [],
+   "test": []
+  }
+ },
+ {
+  "comp": "Turbine::BrakeVariant1::CBrakeVariant1",
+  "dir": "Input",
+  "tag": "SafetySystemBrakeAppliedEPitchActivate",
+  "type": "bool",
+  "opposite": {
+   "prod": [],
+   "sim": [],
+   "stub": [],
+   "test": []
+  },
+  "same_direction": {
+   "prod": [],
+   "sim": [],
+   "stub": [],
+   "test": []
+  }
+ },
+ {
+  "comp": "Turbine::BrakeVariant1::CBrakeVariant1",
+  "dir": "Input",
+  "tag": "SafetySystemBrakeApplyAllowed",
+  "type": "bool",
+  "opposite": {
+   "prod": [],
+   "sim": [],
+   "stub": [],
+   "test": []
+  },
+  "same_direction": {
+   "prod": [],
+   "sim": [],
+   "stub": [],
+   "test": []
+  }
+ },
+ {
+  "comp": "Turbine::BrakeVariant1::CBrakeVariant1",
+  "dir": "Input",
+  "tag": "SafetySystemBrakeApplyFailReason",
+  "type": "unsigned int",
+  "opposite": {
+   "prod": [
+    "Turbine::Sys8000MissingSignals::CSys8000MissingSignals"
+   ],
+   "sim": [
+    "Sim::BrakeVariant1::CBrakeVariant1SafetySystemSim"
+   ],
+   "stub": [],
+   "test": []
+  },
+  "same_direction": {
+   "prod": [],
+   "sim": [],
+   "stub": [],
+   "test": []
+  }
+ },
+ {
+  "comp": "Turbine::BrakeVariant1::CBrakeVariant1",
+  "dir": "Input",
+  "tag": "BrakeRotorSpeedTooHigh",
+  "type": "bool",
+  "opposite": {
+   "prod": [],
+   "sim": [],
+   "stub": [],
+   "test": []
+  },
+  "same_direction": {
+   "prod": [],
+   "sim": [],
+   "stub": [],
+   "test": []
+  }
+ },
+ {
+  "comp": "Turbine::BrakeVariant1::CBrakeVariant1",
+  "dir": "Input",
+  "tag": "SafetySystemBrakeReleaseAllowed",
+  "type": "bool",
+  "opposite": {
+   "prod": [],
+   "sim": [],
+   "stub": [],
+   "test": []
+  },
+  "same_direction": {
+   "prod": [],
+   "sim": [],
+   "stub": [],
+   "test": []
+  }
+ },
+ {
+  "comp": "Turbine::BrakeVariant1::CBrakeVariant1",
+  "dir": "Input",
+  "tag": "SafetySystemBrakeReleaseFailReason",
+  "type": "unsigned int",
+  "opposite": {
+   "prod": [],
+   "sim": [
+    "Sim::BrakeVariant1::CBrakeVariant1SafetySystemSim"
+   ],
+   "stub": [],
+   "test": []
+  },
+  "same_direction": {
+   "prod": [],
+   "sim": [],
+   "stub": [],
+   "test": []
+  }
+ },
+ {
+  "comp": "Turbine::BrakeVariant1::CBrakeVariant1",
+  "dir": "Input",
+  "tag": "RotorLockSystemPosition",
+  "type": "int",
+  "opposite": {
+   "prod": [],
+   "sim": [
+    "Sim::Hydraulics::RotorLock::Variant1Sim::CRotorLockVariant1Sim_dao"
+   ],
+   "stub": [],
+   "test": []
+  },
+  "same_direction": {
+   "prod": [
+    "Turbine::Hydraulics::RotorLock::Variant1::CRotorLockVariant1_dao",
+    "Turbine::Hydraulics::TurnerGear::Variant1::CTurnerGearVariant1_dao"
+   ],
+   "sim": [
+    "Sim::Hydraulics::TurnerGear::Variant1Sim::CTurnerGearVariant1Sim_dao"
+   ],
+   "stub": [],
+   "test": []
+  }
+ },
+ {
+  "comp": "Turbine::BrakeVariant1::CBrakeVariant1",
+  "dir": "Output",
+  "tag": "SafetySystemBrakeManualControlRequest",
+  "type": "bool",
+  "opposite": {
+   "prod": [],
+   "sim": [
+    "Sim::BrakeVariant1::CBrakeVariant1SafetySystemSim"
+   ],
+   "stub": [],
+   "test": []
+  },
+  "same_direction": {
+   "prod": [],
+   "sim": [],
+   "stub": [],
+   "test": []
+  }
+ },
+ {
+  "comp": "Turbine::BrakeVariant1::CBrakeVariant1",
+  "dir": "Output",
+  "tag": "SafetySystemBrakeApplyRequest",
+  "type": "bool",
+  "opposite": {
+   "prod": [],
+   "sim": [
+    "Sim::BrakeVariant1::CBrakeVariant1SafetySystemSim"
+   ],
+   "stub": [],
+   "test": []
+  },
+  "same_direction": {
+   "prod": [],
+   "sim": [],
+   "stub": [],
+   "test": []
+  }
+ },
+ {
+  "comp": "Turbine::BrakeVariant1::CBrakeVariant1",
+  "dir": "Output",
+  "tag": "SafetySystemBrakeApplyValve1ManualOpenRequest",
+  "type": "bool",
+  "opposite": {
+   "prod": [],
+   "sim": [
+    "Sim::BrakeVariant1::CBrakeVariant1SafetySystemSim"
+   ],
+   "stub": [],
+   "test": []
+  },
+  "same_direction": {
+   "prod": [],
+   "sim": [],
+   "stub": [],
+   "test": []
+  }
+ },
+ {
+  "comp": "Turbine::BrakeVariant1::CBrakeVariant1",
+  "dir": "Output",
+  "tag": "SafetySystemBrakeApplyValve2ManualOpenRequest",
+  "type": "bool",
+  "opposite": {
+   "prod": [],
+   "sim": [
+    "Sim::BrakeVariant1::CBrakeVariant1SafetySystemSim"
+   ],
+   "stub": [],
+   "test": []
+  },
+  "same_direction": {
+   "prod": [],
+   "sim": [],
+   "stub": [],
+   "test": []
+  }
+ },
+ {
+  "comp": "Turbine::BrakeVariant1::CBrakeVariant1",
+  "dir": "Output",
+  "tag": "SafetySystemBrakeDrainValveManualOpenRequest",
+  "type": "bool",
+  "opposite": {
+   "prod": [],
+   "sim": [
+    "Sim::BrakeVariant1::CBrakeVariant1SafetySystemSim"
+   ],
+   "stub": [],
+   "test": []
+  },
+  "same_direction": {
+   "prod": [],
+   "sim": [],
+   "stub": [],
+   "test": []
+  }
+ },
+ {
+  "comp": "Turbine::BrakeVariant1::CBrakeVariant1",
+  "dir": "Output",
+  "tag": "BrakeApplyValve1Open",
+  "type": "bool",
+  "opposite": {
+   "prod": [],
+   "sim": [
+    "Sim::BrakeVariant1::CBrakeVariant1SafetySystemSim",
+    "Sim::HydraulicStation::CHydraulicStationBrakeSimStub",
+    "Sim::HydraulicStationVariant4::CHydraulicStationVariant4BrakeSimStub",
+    "Sim::SafetySystem::SafetySim::CSafetySim"
+   ],
+   "stub": [],
+   "test": []
+  },
+  "same_direction": {
+   "prod": [],
+   "sim": [
+    "Sim::HydraulicStation::CHydraulicStationBrakeStub",
+    "Sim::HydraulicStationVariant4::CHydraulicStationVariant4BrakeStub"
+   ],
+   "stub": [],
+   "test": []
+  }
+ },
+ {
+  "comp": "Turbine::BrakeVariant1::CBrakeVariant1",
+  "dir": "Output",
+  "tag": "BrakeApplyValve2Open",
+  "type": "bool",
+  "opposite": {
+   "prod": [],
+   "sim": [
+    "Sim::BrakeVariant1::CBrakeVariant1SafetySystemSim",
+    "Sim::HydraulicStation::CHydraulicStationBrakeSimStub",
+    "Sim::HydraulicStationVariant4::CHydraulicStationVariant4BrakeSimStub",
+    "Sim::SafetySystem::SafetySim::CSafetySim"
+   ],
+   "stub": [],
+   "test": []
+  },
+  "same_direction": {
+   "prod": [],
+   "sim": [
+    "Sim::HydraulicStation::CHydraulicStationBrakeStub",
+    "Sim::HydraulicStationVariant4::CHydraulicStationVariant4BrakeStub"
+   ],
+   "stub": [],
+   "test": []
+  }
+ },
+ {
+  "comp": "Turbine::BrakeVariant1::CBrakeVariant1",
+  "dir": "Output",
+  "tag": "BrakeDrainValveOpen",
+  "type": "bool",
+  "opposite": {
+   "prod": [],
+   "sim": [
+    "Sim::Brake::CBrakeSim",
+    "Sim::BrakeVariant1::CBrakeVariant1SafetySystemSim",
+    "Sim::HydraulicStation::CHydraulicStationBrakeSimStub",
+    "Sim::HydraulicStationVariant4::CHydraulicStationVariant4BrakeSimStub",
+    "Sim::SafetySystem::SafetySim::CSafetySim"
+   ],
+   "stub": [],
+   "test": []
+  },
+  "same_direction": {
+   "prod": [
+    "Turbine::Brake::CBrake"
+   ],
+   "sim": [
+    "Sim::HydraulicStation::CHydraulicStationBrakeStub",
+    "Sim::HydraulicStationVariant4::CHydraulicStationVariant4BrakeStub"
+   ],
+   "stub": [],
+   "test": []
+  }
+ },
+ {
+  "comp": "Turbine::BrakeVariant1::CBrakeVariant1",
+  "dir": "Input",
+  "tag": "WindSpeedExpMean100s",
+  "type": "halo::si::speed",
+  "opposite": {
+   "prod": [
+    "Turbine::WIS::CWIS_dao"
+   ],
+   "sim": [
+    "Sim::BrakeVariant1::CBrakeVariant1TTFStub",
+    "Sim::WindMeasurement::CYawCommonWindMeasurementStub",
+    "Sim::Yaw::YawControlVariant1::CYawControlVariant1WindMeasurementSystemStub"
+   ],
+   "stub": [],
+   "test": []
+  },
+  "same_direction": {
+   "prod": [
+    "Turbine::AuxPower::Manager::CPowerModeHandler",
+    "Turbine::AuxPower::Manager::PowerSaveManager",
+    "Turbine::Brake::CBrake",
+    "Turbine::Hydraulics::TurnerGear::Variant1::CTurnerGearVariant1_dao",
+    "Turbine::Misc::AcousticMasking::Variant0::CAcousticMasking",
+    "Turbine::Misc::AcousticMasking::Variant1::CAcousticMaskingVariant1",
+    "Turbine::RSPS::CRSPS_dao",
+    "Turbine::Yaw::YawCommon::CYawMoveUnexpected"
+   ],
+   "sim": [],
+   "stub": [],
+   "test": [
+    "Turbine::TurbineTestFunctions2::BrakeTestFunction::CBrakeTestFunction",
+    "Turbine::TurbineTestFunctions2::DeIcingVariant1TestFunction::CDeIcingVariant1TestFunction",
+    "Turbine::TurbineTestFunctions2::TowerNaturalFrequencyTestFunction::CTowerNaturalFrequencyTestFunction",
+    "Turbine::TurbineTestFunctions2::TurbineTestFunctions2Common::TestFunctionScheduler"
+   ]
+  }
+ },
+ {
+  "comp": "Turbine::BrakeVariant1::CBrakeVariant1",
+  "dir": "Input",
+  "tag": "BrakeAccumulatorPress",
+  "type": "halo::si::pressure",
+  "opposite": {
+   "prod": [],
+   "sim": [
+    "Sim::BrakeVariant1::CBrakeVariant1Sim"
+   ],
+   "stub": [],
+   "test": []
+  },
+  "same_direction": {
+   "prod": [],
+   "sim": [],
+   "stub": [],
+   "test": [
+    "Turbine::TurbineTestFunctions2::BrakeTestFunction::CBrakeTestFunction"
+   ]
+  }
+ },
+ {
+  "comp": "Turbine::BrakeVariant1::CBrakeVariant1",
+  "dir": "Input",
+  "tag": "BrakePress",
+  "type": "halo::si::pressure",
+  "opposite": {
+   "prod": [],
+   "sim": [
+    "Sim::BrakeVariant1::CBrakeVariant1Sim",
+    "Sim::HydraulicStation::CHydraulicStationBrakeSimStub",
+    "Sim::HydraulicStationVariant4::CHydraulicStationVariant4BrakeSimStub"
+   ],
+   "stub": [],
+   "test": []
+  },
+  "same_direction": {
+   "prod": [],
+   "sim": [],
+   "stub": [],
+   "test": [
+    "Turbine::TurbineTestFunctions2::BrakeTestFunction::CBrakeTestFunction"
+   ]
+  }
+ },
+ {
+  "comp": "Turbine::BrakeVariant1::CBrakeVariant1",
+  "dir": "Input",
+  "tag": "BrakeTestInProgress",
+  "type": "bool",
+  "opposite": {
+   "prod": [],
+   "sim": [
+    "Sim::BrakeVariant1::CBrakeVariant1TTFStub"
+   ],
+   "stub": [],
+   "test": [
+    "Turbine::TurbineTestFunctions2::BrakeTestFunction::CBrakeTestFunction"
+   ]
+  },
+  "same_direction": {
+   "prod": [],
+   "sim": [],
+   "stub": [],
+   "test": []
+  }
+ },
+ {
+  "comp": "Turbine::BrakeVariant1::CBrakeVariant1",
+  "dir": "Input",
+  "tag": "SafetySystemBrakeApplied",
+  "type": "bool",
+  "opposite": {
+   "prod": [],
+   "sim": [
+    "Sim::Brake::CBrakeEmergencyStubSim",
+    "Sim::SafetySystem::SafetySim::CSafetySim"
+   ],
+   "stub": [],
+   "test": []
+  },
+  "same_direction": {
+   "prod": [
+    "Turbine::Brake::CBrake"
+   ],
+   "sim": [
+    "Sim::BrakeVariant1::CBrakeVariant1Sim",
+    "Sim::Hydraulics::RotorLock::Variant1Sim::CRotorLockVariant1Sim_dao",
+    "Sim::Hydraulics::TurnerGear::Variant1Sim::CTurnerGearVariant1Sim_dao"
+   ],
+   "stub": [],
+   "test": []
+  }
+ },
+ {
+  "comp": "Turbine::BrakeVariant1::CBrakeVariant1",
+  "dir": "Input",
+  "tag": "BrakeManualSwitchApplied",
+  "type": "bool",
+  "opposite": {
+   "prod": [],
+   "sim": [],
+   "stub": [],
+   "test": []
+  },
+  "same_direction": {
+   "prod": [],
+   "sim": [],
+   "stub": [],
+   "test": []
+  }
+ },
+ {
+  "comp": "Turbine::BrakeVariant1::CBrakeVariant1",
+  "dir": "Input",
+  "tag": "BrakeApplyValve1Opened",
+  "type": "bool",
+  "opposite": {
+   "prod": [],
+   "sim": [
+    "Sim::SafetySystem::SafetySim::CSafetySim"
+   ],
+   "stub": [],
+   "test": []
+  },
+  "same_direction": {
+   "prod": [],
+   "sim": [
+    "Sim::BrakeVariant1::CBrakeVariant1Sim"
+   ],
+   "stub": [],
+   "test": []
+  }
+ },
+ {
+  "comp": "Turbine::BrakeVariant1::CBrakeVariant1",
+  "dir": "Input",
+  "tag": "BrakeApplyValve2Opened",
+  "type": "bool",
+  "opposite": {
+   "prod": [],
+   "sim": [
+    "Sim::SafetySystem::SafetySim::CSafetySim"
+   ],
+   "stub": [],
+   "test": []
+  },
+  "same_direction": {
+   "prod": [],
+   "sim": [
+    "Sim::BrakeVariant1::CBrakeVariant1Sim"
+   ],
+   "stub": [],
+   "test": []
+  }
+ },
+ {
+  "comp": "Turbine::BrakeVariant1::CBrakeVariant1",
+  "dir": "Input",
+  "tag": "BrakeDrainValveOpened",
+  "type": "bool",
+  "opposite": {
+   "prod": [],
+   "sim": [
+    "Sim::SafetySystem::SafetySim::CSafetySim"
+   ],
+   "stub": [],
+   "test": []
+  },
+  "same_direction": {
+   "prod": [],
+   "sim": [
+    "Sim::BrakeVariant1::CBrakeVariant1Sim"
+   ],
+   "stub": [],
+   "test": []
+  }
+ },
+ {
+  "comp": "Turbine::BrakeVariant1::CBrakeVariant1",
+  "dir": "Input",
+  "tag": "ProductionControllerMainState",
+  "type": "Turbine::EProdCtrlMainState",
+  "opposite": {
+   "prod": [
+    "Turbine::ProdCtrl::PSC::CPSC_dao"
+   ],
+   "sim": [
+    "Sim::AuxPower::Manager::CPowerSupplyManagerProdCtrlStub",
+    "Sim::BrakeVariant1::CBrakeVariant1ProdCtrlMainStateStub",
+    "Sim::ConverterPanelAirCoolingVariant2::CConverterPanelAirCoolingVariant2ProdCtrlMainStateStub",
+    "Sim::GearLubrOilTempCtrlVariant1::CGearLubrOilTempCtrlVariant1ProdCtrlStub",
+    "Sim::GearboxLubricationVariant2::CGearboxLubricationVariant2ProdCtrlStub",
+    "Sim::GearboxVariant1::CGearboxVariant1ProdCtrlStub",
+    "Sim::GearboxVariant2::CGearboxVariant2ProdCtrlStub",
+    "Sim::NacelleTempCtrlVariant4::CNacelleTempCtrlVariant4ProdCtrlMainStateStub",
+    "Sim::SmokeDetectorVariant3::CSmokeDetectorVariant3PSCStub",
+    "Sim::SmokeDetectorVariant4::CSmokeDetectorVariant4PSCStub",
+    "Sim::SmokeDetectorVariant6::CSmokeDetectorVariant6PSCHVCBSimStub",
+    "Sim::SwitchGearVariant1::CSwitchGearVariant1ProdCtrlStub",
+    "Sim::WatchdogVariant1::CWatchdogVariant1ProdCtrlStub"
+   ],
+   "stub": [],
+   "test": []
+  },
+  "same_direction": {
+   "prod": [
+    "Turbine::AdaptivePitchAngleCorrection::CAdaptivePitchAngleCorrection_dao",
+    "Turbine::AuxPower::IdlePower::Variant0::CIdlePowerTestHandler",
+    "Turbine::AuxPower::IdlePower::Variant0::CIdlePowerVariant0",
+    "Turbine::AuxPower::Manager::CPowerModeHandler",
+    "Turbine::BladeLoadSensing::CBLS_SP_dao",
+    "Turbine::CFATD_dao",
+    "Turbine::ConverterPanelAirCoolingVariant2::CConverterPanelAirCoolingVariant2",
+    "Turbine::FireProtection::FireSuppression::Variant3::CFireSuppressionVariant3",
+    "Turbine::GID::CGID_dao",
+    "Turbine::GearLubrOilTempCtrlVariant1::CGearLubrOilTempCtrlVariant1",
+    "Turbine::GearboxLubricationVariant2::CGearboxLubricationVariant2",
+    "Turbine::GearboxVariant1::CGearboxVariant1",
+    "Turbine::GearboxVariant2::CGearboxVariant2",
+    "Turbine::GeneratorVariant1::CGeneratorVariant1",
+    "Turbine::HistoricalDataCollectionConfiguration::ContinuousData::CContinuousData",
+    "Turbine::HydraulicPressureCtrlVariant1::CHydraulicPressureCtrlVariant1",
+    "Turbine::HydraulicPressureCtrlVariant2::CHydraulicPressureCtrlVariant2",
+    "Turbine::NacelleTempCtrlVariant1::CNacelleTempCtrlVariant1",
+    "Turbine::NacelleTempCtrlVariant3::CNacelleTempCtrlVariant3",
+    "Turbine::NacelleTempCtrlVariant4::CNacelleTempCtrlVariant4",
+    "Turbine::OperationalStrategy::TurbineStateMonitoring::CTurbineAvailability",
+    "Turbine::PitchCtrl::BL::CBL_dao",
+    "Turbine::PitchCtrl::CPiRM_dao",
+    "Turbine::PitchCtrl::CPiSC_dao",
+    "Turbine::PitchCtrl::PFB::CPFB_dao",
+    "Turbine::PitchCtrl::PLM::CPLM_dao",
+    "Turbine::PitchCtrl::PiSP::CPiSP_dao",
+    "Turbine::PitchCtrl::PiSV::CPiSV_dao",
+    "Turbine::PitchCtrl::PiVM::CPiVM_dao",
+    "Turbine::PitchCtrl::PitchControlOverride::CPiCO_dao",
+    "Turbine::PitchPosCtrl::PiPC::CPiPC_dao",
+    "Turbine::ProdCtrl::CSSTD_dao",
+    "Turbine::ProdCtrl::FLC::CFLC_dao",
+    "Turbine::ProdCtrl::FLE::CFLE_dao",
+    "Turbine::ProdCtrl::LDO::CLDO_dao",
+    "Turbine::ProdCtrl::LSO::CLSO_dao",
+    "Turbine::ProdCtrl::MFunRM::CMFunRM_dao",
+    "Turbine::ProdCtrl::OTC::COTC_dao",
+    "Turbine::ProdCtrl::PLC::CPLC_dao",
+    "Turbine::ProdCtrl::PiRS::CPiRS_dao",
+    "Turbine::ProdCtrl::PoRS::CPoRS_dao",
+    "Turbine::ProdCtrl::SC::CSC_dao",
+    "Turbine::ProdCtrl::SP::CSP_dao",
+    "Turbine::ProdCtrl::SV::CSV_dao",
+    "Turbine::ProdCtrl::TL::CTL_dao",
+    "Turbine::ProdCtrl::WE::CWE_dao",
+    "Turbine::ProdCtrl::WFTC::CWFTC_dao",
+    "Turbine::ProductionManager::PowerReferenceManager::CPowerReferenceManager",
+    "Turbine::ProductionManager::ReactivePowerRefManager::CReactivePowerRefManager",
+    "Turbine::RSPS::CRSPS_dao",
+    "Turbine::Safety::SmokeDetection::Variant7::Standalone::SmokeDetectionVariant7_Standalone",
+    "Turbine::SmokeDetectorVariant3::CSmokeDetectorVariant3",
+    "Turbine::SmokeDetectorVariant4::CSmokeDetectorVariant4",
+    "Turbine::SmokeDetectorVariant5::CSmokeDetectorVariant5",
+    "Turbine::SmokeDetectorVariant6::CSmokeDetectorVariant6",
+    "Turbine::SwitchGearVariant1::CSwitchGearVariant1",
+    "Turbine::TransformerTempCtrlVariant4::CTransformerTempCtrlVariant4",
+    "Turbine::WIS::CWIS_dao",
+    "Turbine::WatchdogMaster::CWatchdogMaster",
+    "Turbine::WatchdogVariant1::CWatchdogVariant1"
+   ],
+   "sim": [],
+   "stub": [],
+   "test": [
+    "TestController::StateController::CTestController",
+    "Turbine::TurbineTestFunctions2::HelihoistTestFunction::CHelihoistTestFunction",
+    "Turbine::TurbineTestFunctions2::TurbineTestFunctions2Common::CTestFunctionBase<Turbine::TurbineTestFunctions2::BladeHeatingVariant2TestFunction::CBladeHeatingVariant2TestFunction>",
+    "Turbine::TurbineTestFunctions2::TurbineTestFunctions2Common::CTestFunctionBase<Turbine::TurbineTestFunctions2::DeIcingVariant1TestFunction::CDeIcingVariant1TestFunction>",
+    "Turbine::TurbineTestFunctions2::TurbineTestFunctions2Common::CTestFunctionBase<Turbine::TurbineTestFunctions2::HelihoistTestFunction::CHelihoistTestFunction>",
+    "Turbine::TurbineTestFunctions2::TurbineTestFunctions2Common::CTestFunctionBase<Turbine::TurbineTestFunctions2::RotorPositioningTestFunction::CRotorPositioningTestFunction>",
+    "Turbine::TurbineTestFunctions2::TurbineTestFunctions2Common::TestFunctionScheduler"
+   ]
+  }
+ },
+ {
+  "comp": "Turbine::BrakeVariant1::CBrakeVariant1",
+  "dir": "Output",
+  "tag": "BrakeApplyAllowed",
+  "type": "bool",
+  "opposite": {
+   "prod": [],
+   "sim": [],
+   "stub": [],
+   "test": [
+    "Turbine::TurbineTestFunctions2::BrakeTestFunction::CBrakeTestFunction"
+   ]
+  },
+  "same_direction": {
+   "prod": [],
+   "sim": [],
+   "stub": [],
+   "test": []
+  }
+ },
+ {
+  "comp": "Turbine::BrakeVariant1::CBrakeVariant1",
+  "dir": "Output",
+  "tag": "BrakeReleaseAllowed",
+  "type": "bool",
+  "opposite": {
+   "prod": [],
+   "sim": [],
+   "stub": [],
+   "test": []
+  },
+  "same_direction": {
+   "prod": [],
+   "sim": [],
+   "stub": [],
+   "test": []
+  }
+ },
+ {
+  "comp": "Turbine::BrakeVariant1::CBrakeVariant1",
+  "dir": "Output",
+  "tag": "Turbine/BrakeVariant1/ActivationCounter",
+  "type": "unsigned int",
+  "opposite": {
+   "prod": [],
+   "sim": [],
+   "stub": [],
+   "test": []
+  },
+  "same_direction": {
+   "prod": [],
+   "sim": [],
+   "stub": [],
+   "test": []
+  }
+ },
+ {
+  "comp": "Turbine::BrakeVariant1::CBrakeVariant1",
+  "dir": "Output",
+  "tag": "Turbine/BrakeVariant1/BrakeAccDrainingCounter",
+  "type": "unsigned int",
+  "opposite": {
+   "prod": [],
+   "sim": [],
+   "stub": [],
+   "test": []
+  },
+  "same_direction": {
+   "prod": [],
+   "sim": [],
+   "stub": [],
+   "test": []
+  }
+ },
+ {
+  "comp": "Turbine::BrakeVariant1::CBrakeVariant1",
+  "dir": "Output",
+  "tag": "Turbine/BrakeVariant1/TurbineControlBrakeApplied",
+  "type": "bool",
+  "opposite": {
+   "prod": [],
+   "sim": [],
+   "stub": [],
+   "test": []
+  },
+  "same_direction": {
+   "prod": [],
+   "sim": [],
+   "stub": [],
+   "test": []
+  }
+ },
+ {
+  "comp": "Turbine::BrakeVariant1::CBrakeVariant1",
+  "dir": "Output",
+  "tag": "Turbine/BrakeVariant1/BrakeAccumulatorPressTooHigh",
+  "type": "bool",
+  "opposite": {
+   "prod": [],
+   "sim": [],
+   "stub": [],
+   "test": []
+  },
+  "same_direction": {
+   "prod": [],
+   "sim": [],
+   "stub": [],
+   "test": []
+  }
+ },
+ {
+  "comp": "Turbine::BrakeVariant1::CBrakeVariant1",
+  "dir": "Output",
+  "tag": "RunningNumberOfSupplyValveActivations",
+  "type": "unsigned int",
+  "opposite": {
+   "prod": [],
+   "sim": [],
+   "stub": [],
+   "test": []
+  },
+  "same_direction": {
+   "prod": [],
+   "sim": [],
+   "stub": [],
+   "test": []
+  }
+ },
+ {
+  "comp": "Turbine::BrakeVariant1::CBrakeVariant1",
+  "dir": "Output",
+  "tag": "Turbine/BrakeVariant1/RunningNumberOfBrakeAccDrainingActivations",
+  "type": "unsigned int",
+  "opposite": {
+   "prod": [],
+   "sim": [],
+   "stub": [],
+   "test": []
+  },
+  "same_direction": {
+   "prod": [],
+   "sim": [],
+   "stub": [],
+   "test": []
+  }
+ },
+ {
+  "comp": "Turbine::BrakeVariant1::CBrakeVariant1",
+  "dir": "Output",
+  "tag": "Turbine/BrakeVariant1/AccDrainingActive",
+  "type": "bool",
+  "opposite": {
+   "prod": [],
+   "sim": [],
+   "stub": [],
+   "test": []
+  },
+  "same_direction": {
+   "prod": [],
+   "sim": [],
+   "stub": [],
+   "test": []
+  }
+ },
+ {
+  "comp": "Turbine::BrakeVariant1::CBrakeVariant1",
+  "dir": "Output",
+  "tag": "BrakeFeedbackApplied",
+  "type": "bool",
+  "opposite": {
+   "prod": [
+    "Turbine::Brake::CBrake",
+    "Turbine::Hydraulics::TurnerGear::Variant1::CTurnerGearVariant1_dao",
+    "Turbine::PitchCtrl::CPiRM_dao",
+    "Turbine::SafetySystem::Variant4::CSafetyApplicationVariant4",
+    "Turbine::SafetySystem::Variant4::CSafetyApplicationVariant6",
+    "Turbine::SafetySystem::Variant4::CSafetyApplicationVariant7"
+   ],
+   "sim": [],
+   "stub": [],
+   "test": [
+    "Turbine::TurbineTestFunctions2::BrakeTestVariant1TestFunction::CBrakeTestVariant1TestFunction"
+   ]
+  },
+  "same_direction": {
+   "prod": [],
+   "sim": [
+    "Sim::Brake::CBrakeSim"
+   ],
+   "stub": [],
+   "test": []
+  }
+ },
+ {
+  "comp": "Turbine::BrakeVariant1::CBrakeVariant1",
+  "dir": "Output",
+  "tag": "BrakeFeedbackReleased",
+  "type": "bool",
+  "opposite": {
+   "prod": [],
+   "sim": [],
+   "stub": [],
+   "test": []
+  },
+  "same_direction": {
+   "prod": [
+    "Turbine::Brake::CBrake"
+   ],
+   "sim": [],
+   "stub": [],
+   "test": []
+  }
+ },
+ {
+  "comp": "Turbine::BrakeVariant1::CBrakeVariant1",
+  "dir": "Output",
+  "tag": "Turbine/BrakeVariant1/BrakeExpectedState",
+  "type": "Turbine::BrakeVariant1::EBrakeState",
+  "opposite": {
+   "prod": [],
+   "sim": [],
+   "stub": [],
+   "test": []
+  },
+  "same_direction": {
+   "prod": [],
+   "sim": [],
+   "stub": [],
+   "test": []
+  }
+ },
+ {
+  "comp": "Turbine::BrakeVariant1::CBrakeVariant1",
+  "dir": "Output",
+  "tag": "BrakeState",
+  "type": "Turbine::BrakeVariant1::EBrakeState",
+  "opposite": {
+   "prod": [],
+   "sim": [],
+   "stub": [],
+   "test": []
+  },
+  "same_direction": {
+   "prod": [],
+   "sim": [],
+   "stub": [],
+   "test": []
+  }
+ },
+ {
+  "comp": "Turbine::BrakeVariant1::CBrakeVariant1",
+  "dir": "Output",
+  "tag": "Turbine/BrakeVariant1/BrakeApplyNotAllowedReason",
+  "type": "Turbine::BrakeVariant1::EBrakeApplyNotAllowedReason",
+  "opposite": {
+   "prod": [],
+   "sim": [],
+   "stub": [],
+   "test": []
+  },
+  "same_direction": {
+   "prod": [],
+   "sim": [],
+   "stub": [],
+   "test": []
+  }
+ },
+ {
+  "comp": "Turbine::BrakeVariant1::CBrakeVariant1",
+  "dir": "Output",
+  "tag": "Turbine/BrakeVariant1/BrakeReleaseNotAllowedReason",
+  "type": "Turbine::BrakeVariant1::EBrakeReleaseNotAllowedReason",
+  "opposite": {
+   "prod": [],
+   "sim": [],
+   "stub": [],
+   "test": []
+  },
+  "same_direction": {
+   "prod": [],
+   "sim": [],
+   "stub": [],
+   "test": []
+  }
+ },
+ {
+  "comp": "Turbine::BrakeVariant1::CBrakeVariant1",
+  "dir": "Output",
+  "tag": "Turbine/BrakeVariant1/BrakeOperationRequest",
+  "type": "Turbine::BrakeVariant1::EBrakeRequest",
+  "opposite": {
+   "prod": [],
+   "sim": [],
+   "stub": [],
+   "test": []
+  },
+  "same_direction": {
+   "prod": [],
+   "sim": [],
+   "stub": [],
+   "test": []
+  }
+ },
+ {
+  "comp": "Turbine::BrakeVariant1::CBrakeVariant1",
+  "dir": "Output",
+  "tag": "BrakeSupplyValveOpen",
+  "type": "bool",
+  "opposite": {
+   "prod": [],
+   "sim": [
+    "Sim::BrakeVariant1::CBrakeVariant1Sim"
+   ],
+   "stub": [],
+   "test": []
+  },
+  "same_direction": {
+   "prod": [],
+   "sim": [],
+   "stub": [],
+   "test": []
+  }
+ },
+ {
+  "comp": "Turbine::BrakeVariant1::CBrakeVariant1",
+  "dir": "Input",
+  "tag": "OperationManager/MainTurbineCommandOutput",
+  "type": "OperationManager::EMainCommandType",
+  "opposite": {
+   "prod": [
+    "OperationManagerImpl::COperationManager"
+   ],
+   "sim": [],
+   "stub": [],
+   "test": []
+  },
+  "same_direction": {
+   "prod": [
+    "Turbine::AuxPower::Manager::CPowerModeHandler",
+    "Turbine::GearboxVariant1::CGearboxVariant1",
+    "Turbine::GearboxVariant2::CGearboxVariant2",
+    "Turbine::HistoricalDataCollectionConfiguration::ContinuousData::CContinuousData",
+    "Turbine::OperationalStrategy::RoadrunnerAgent::CRoadrunnerAgent",
+    "Turbine::OptiStopVariant2::COptiStopVariant2",
+    "Turbine::PowerProduction::Switchgear::Variant5::SuperviseHVCBControlledReconnectPosition",
+    "Turbine::PowerProduction::Switchgear::Variant5::SupervisePendantbox",
+    "Turbine::PowerTrainLubricationVariant3::CPowerTrainLubricationVariant3",
+    "Turbine::Safety::ReadyToProtect::Variant0::CReadyToProtectVariant0",
+    "Turbine::SafetySystem::Variant4::CShutdownManager"
+   ],
+   "sim": [
+    "Sim::BrakeVariant1::CBrakeVariant1ProdCtrlMainStateStub",
+    "Sim::ConverterPanelAirCoolingVariant2::CConverterPanelAirCoolingVariant2ProdCtrlMainStateStub",
+    "Sim::NacelleTempCtrlVariant4::CNacelleTempCtrlVariant4ProdCtrlMainStateStub",
+    "Sim::WatchdogVariant1::CWatchdogVariant1ProdCtrlStub"
+   ],
+   "stub": [],
+   "test": [
+    "Turbine::TurbineTestFunctions2::TurbineTestFunctions2Common::CTestFunctionBase<Turbine::TurbineTestFunctions2::BladeHeatingVariant2TestFunction::CBladeHeatingVariant2TestFunction>",
+    "Turbine::TurbineTestFunctions2::TurbineTestFunctions2Common::CTestFunctionBase<Turbine::TurbineTestFunctions2::BladeLoadsCalibrationVariant2TestFunction::CBladeLoadsCalibrationVariant2TestFunction>",
+    "Turbine::TurbineTestFunctions2::TurbineTestFunctions2Common::CTestFunctionBase<Turbine::TurbineTestFunctions2::BrakeTestFunction::CBrakeTestFunction>",
+    "Turbine::TurbineTestFunctions2::TurbineTestFunctions2Common::CTestFunctionBase<Turbine::TurbineTestFunctions2::BrakeTestVariant1TestFunction::CBrakeTestVariant1TestFunction>",
+    "Turbine::TurbineTestFunctions2::TurbineTestFunctions2Common::CTestFunctionBase<Turbine::TurbineTestFunctions2::DeIcingVariant1TestFunction::CDeIcingVariant1TestFunction>",
+    "Turbine::TurbineTestFunctions2::TurbineTestFunctions2Common::CTestFunctionBase<Turbine::TurbineTestFunctions2::GeneratorSpeedControlTestFunction::CGeneratorSpeedControlTestFunction>",
+    "Turbine::TurbineTestFunctions2::TurbineTestFunctions2Common::CTestFunctionBase<Turbine::TurbineTestFunctions2::HelihoistTestFunction::CHelihoistTestFunction>",
+    "Turbine::TurbineTestFunctions2::TurbineTestFunctions2Common::CTestFunctionBase<Turbine::TurbineTestFunctions2::HydrSysStartupProcedureTestFunction::CHydrSysStartupProcedureTestFunction>",
+    "Turbine::TurbineTestFunctions2::TurbineTestFunctions2Common::CTestFunctionBase<Turbine::TurbineTestFunctions2::PitchAccumulatorsVariant1TestFunction::CPitchAccumulatorsVariant1TestFunction>",
+    "Turbine::TurbineTestFunctions2::TurbineTestFunctions2Common::CTestFunctionBase<Turbine::TurbineTestFunctions2::PitchAccumulatorsVariant2TestFunction::CPitchAccumulatorsVariant2TestFunction>",
+    "Turbine::TurbineTestFunctions2::TurbineTestFunctions2Common::CTestFunctionBase<Turbine::TurbineTestFunctions2::PitchAndBrakeTestFunction::CPitchAndBrakeTestFunction>",
+    "Turbine::TurbineTestFunctions2::TurbineTestFunctions2Common::CTestFunctionBase<Turbine::TurbineTestFunctions2::PitchCylinderLeakTestFunction::CPitchCylinderLeakTestFunction>",
+    "Turbine::TurbineTestFunctions2::TurbineTestFunctions2Common::CTestFunctionBase<Turbine::TurbineTestFunctions2::PitchPositionCalibrationTestFunction::CPitchPositionCalibrationTestFunction>",
+    "Turbine::TurbineTestFunctions2::TurbineTestFunctions2Common::CTestFunctionBase<Turbine::TurbineTestFunctions2::PitchPositionControlTestFunction::CPitchPositionControlTestFunction>",
+    "Turbine::TurbineTestFunctions2::TurbineTestFunctions2Common::CTestFunctionBase<Turbine::TurbineTestFunctions2::PitchValvesTestFunction::CPitchValvesTestFunction>",
+    "Turbine::TurbineTestFunctions2::TurbineTestFunctions2Common::CTestFunctionBase<Turbine::TurbineTestFunctions2::ProportionalValvesTestFunction::CProportionalValvesTestFunction>",
+    "Turbine::TurbineTestFunctions2::TurbineTestFunctions2Common::CTestFunctionBase<Turbine::TurbineTestFunctions2::RotorPositioningTestFunction::CRotorPositioningTestFunction>",
+    "Turbine::TurbineTestFunctions2::TurbineTestFunctions2Common::CTestFunctionBase<Turbine::TurbineTestFunctions2::SideSideTowerDampingTestFunction::CSideSideTowerDampingTestFunction>",
+    "Turbine::TurbineTestFunctions2::TurbineTestFunctions2Common::CTestFunctionBase<Turbine::TurbineTestFunctions2::TowerNaturalFrequencyTestFunction::CTowerNaturalFrequencyTestFunction>",
+    "Turbine::TurbineTestFunctions2::TurbineTestFunctions2Common::CTestFunctionBase<Turbine::TurbineTestFunctions2::TurbineShutdownTestFunction::CTurbineShutdownTestFunction>",
+    "Turbine::TurbineTestFunctions2::TurbineTestFunctions2Common::CTestFunctionBase<Turbine::TurbineTestFunctions2::YawAndReturnTestFunction::CYawAndReturnTestFunction>",
+    "Turbine::TurbineTestFunctions2::TurbineTestFunctions2Common::TurbineTestFunctions2_impl"
+   ]
+  }
+ },
+ {
+  "comp": "Turbine::BrakeVariant1::CBrakeVariant1",
+  "dir": "Input",
+  "tag": "OperationManager/MainTurbineState",
+  "type": "OperationManager::EMainStateType",
+  "opposite": {
+   "prod": [
+    "OperationManagerImpl::COperationManager"
+   ],
+   "sim": [],
+   "stub": [],
+   "test": []
+  },
+  "same_direction": {
+   "prod": [
+    "Turbine::AuxPower::Manager::CPowerSupplyManager",
+    "Turbine::AuxPower::Manager::PowerSaveManager",
+    "Turbine::AuxPower::Supply::Common::CServiceGenPowerBackup",
+    "Turbine::Conditioning::Air::Turbine::Common::CDehumidifier",
+    "Turbine::Conditioning::Air::Turbine::Common::CFan",
+    "Turbine::GID::CGID_dao",
+    "Turbine::GID::CTCV1_dao",
+    "Turbine::GearHydraulicWaterCooling::CGearHydraulicWaterCooling",
+    "Turbine::GearLubrOilTempCtrlVariant1::CGearLubrOilTempCtrlVariant1",
+    "Turbine::GearboxInlineFilter::CGearboxInlineFilter",
+    "Turbine::GearboxLubrication::CGearboxLubrication",
+    "Turbine::GearboxVariant1::CGearboxVariant1",
+    "Turbine::GearboxVariant2::CGearboxVariant2",
+    "Turbine::GearboxVariant5::CGearboxVariant5",
+    "Turbine::HistoricalDataCollectionConfiguration::ContinuousData::CContinuousData",
+    "Turbine::HistoricalDataCollectionConfiguration::ProductionAndHourCounters::CProductionAndHourCounters",
+    "Turbine::Hydraulics::LeakageDetection::PitchCylinder::Variant0::CPitchCylinderLeakageDetectionVariant0",
+    "Turbine::Hydraulics::PitchHydr::Variant2::PressureSensor",
+    "Turbine::OperationalStrategy::RoadrunnerAgent::CRoadrunnerAgent",
+    "Turbine::OperationalStrategy::TurbineStateMonitoring::CTurbineStateMonitoring",
+    "Turbine::OperationalStrategy::vmp_emulator::CVMPEmulator",
+    "Turbine::OverspeedGuardVariant1::COverspeedGuardVariant1",
+    "Turbine::OverspeedGuardVariant2::COverspeedGuardVariant2",
+    "Turbine::PitchBlock::CPitchBlock",
+    "Turbine::PowerProduction::Switchgear::Variant5::SuperviseHVCBControlledReconnectPosition",
+    "Turbine::PowerProduction::Switchgear::Variant5::SupervisePendantbox",
+    "Turbine::PowerTrainLubricationVariant3::CBackupReplenish",
+    "Turbine::PowerTrainLubricationVariant3::CPowerTrainLubricationVariant3",
+    "Turbine::ProductionManager::PowerReferenceManager::CPowerReferenceManager",
+    "Turbine::ProductionManager::ReactivePowerRefManager::CReactivePowerRefManager",
+    "Turbine::Safety::ReadyToProtect::Variant0::CReadyToProtectVariant0",
+    "Turbine::TestAndVerificationInterface::CTestAndVerificationInterface",
+    "Turbine::TurbineUpgrade::CTurbineUpgrade",
+    "Turbine::UserDefinedIOVariant1::UserDefinedDigitalOutput",
+    "Turbine::Yaw::YawPositionVariant3::CYawPositionVariant3_dao"
+   ],
+   "sim": [],
+   "stub": [],
+   "test": [
+    "TestController::StateController::CTestController",
+    "Turbine::TurbineTestFunctions2::PitchPositionCalibrationTestFunction::CPitchPositionCalibrationTestFunction",
+    "Turbine::TurbineTestFunctions2::TurbineTestFunctions2Common::CTestFunctionBase<Turbine::TurbineTestFunctions2::BladeHeatingVariant2TestFunction::CBladeHeatingVariant2TestFunction>",
+    "Turbine::TurbineTestFunctions2::TurbineTestFunctions2Common::CTestFunctionBase<Turbine::TurbineTestFunctions2::BladeLoadsCalibrationVariant2TestFunction::CBladeLoadsCalibrationVariant2TestFunction>",
+    "Turbine::TurbineTestFunctions2::TurbineTestFunctions2Common::CTestFunctionBase<Turbine::TurbineTestFunctions2::BrakeTestFunction::CBrakeTestFunction>",
+    "Turbine::TurbineTestFunctions2::TurbineTestFunctions2Common::CTestFunctionBase<Turbine::TurbineTestFunctions2::BrakeTestVariant1TestFunction::CBrakeTestVariant1TestFunction>",
+    "Turbine::TurbineTestFunctions2::TurbineTestFunctions2Common::CTestFunctionBase<Turbine::TurbineTestFunctions2::DeIcingVariant1TestFunction::CDeIcingVariant1TestFunction>",
+    "Turbine::TurbineTestFunctions2::TurbineTestFunctions2Common::CTestFunctionBase<Turbine::TurbineTestFunctions2::GeneratorSpeedControlTestFunction::CGeneratorSpeedControlTestFunction>",
+    "Turbine::TurbineTestFunctions2::TurbineTestFunctions2Common::CTestFunctionBase<Turbine::TurbineTestFunctions2::HelihoistTestFunction::CHelihoistTestFunction>",
+    "Turbine::TurbineTestFunctions2::TurbineTestFunctions2Common::CTestFunctionBase<Turbine::TurbineTestFunctions2::HydrSysStartupProcedureTestFunction::CHydrSysStartupProcedureTestFunction>",
+    "Turbine::TurbineTestFunctions2::TurbineTestFunctions2Common::CTestFunctionBase<Turbine::TurbineTestFunctions2::PitchAccumulatorsVariant1TestFunction::CPitchAccumulatorsVariant1TestFunction>",
+    "Turbine::TurbineTestFunctions2::TurbineTestFunctions2Common::CTestFunctionBase<Turbine::TurbineTestFunctions2::PitchAccumulatorsVariant2TestFunction::CPitchAccumulatorsVariant2TestFunction>",
+    "Turbine::TurbineTestFunctions2::TurbineTestFunctions2Common::CTestFunctionBase<Turbine::TurbineTestFunctions2::PitchAndBrakeTestFunction::CPitchAndBrakeTestFunction>",
+    "Turbine::TurbineTestFunctions2::TurbineTestFunctions2Common::CTestFunctionBase<Turbine::TurbineTestFunctions2::PitchCylinderLeakTestFunction::CPitchCylinderLeakTestFunction>",
+    "Turbine::TurbineTestFunctions2::TurbineTestFunctions2Common::CTestFunctionBase<Turbine::TurbineTestFunctions2::PitchPositionCalibrationTestFunction::CPitchPositionCalibrationTestFunction>",
+    "Turbine::TurbineTestFunctions2::TurbineTestFunctions2Common::CTestFunctionBase<Turbine::TurbineTestFunctions2::PitchPositionControlTestFunction::CPitchPositionControlTestFunction>",
+    "Turbine::TurbineTestFunctions2::TurbineTestFunctions2Common::CTestFunctionBase<Turbine::TurbineTestFunctions2::PitchValvesTestFunction::CPitchValvesTestFunction>",
+    "Turbine::TurbineTestFunctions2::TurbineTestFunctions2Common::CTestFunctionBase<Turbine::TurbineTestFunctions2::ProportionalValvesTestFunction::CProportionalValvesTestFunction>",
+    "Turbine::TurbineTestFunctions2::TurbineTestFunctions2Common::CTestFunctionBase<Turbine::TurbineTestFunctions2::RotorPositioningTestFunction::CRotorPositioningTestFunction>",
+    "Turbine::TurbineTestFunctions2::TurbineTestFunctions2Common::CTestFunctionBase<Turbine::TurbineTestFunctions2::SideSideTowerDampingTestFunction::CSideSideTowerDampingTestFunction>",
+    "Turbine::TurbineTestFunctions2::TurbineTestFunctions2Common::CTestFunctionBase<Turbine::TurbineTestFunctions2::TowerNaturalFrequencyTestFunction::CTowerNaturalFrequencyTestFunction>",
+    "Turbine::TurbineTestFunctions2::TurbineTestFunctions2Common::CTestFunctionBase<Turbine::TurbineTestFunctions2::TurbineShutdownTestFunction::CTurbineShutdownTestFunction>",
+    "Turbine::TurbineTestFunctions2::TurbineTestFunctions2Common::CTestFunctionBase<Turbine::TurbineTestFunctions2::YawAndReturnTestFunction::CYawAndReturnTestFunction>",
+    "Turbine::TurbineTestFunctions2::TurbineTestFunctions2Common::TurbineTestFunctions2_impl",
+    "Turbine::TurbineTestFunctions::CTurbineTestFunctions"
+   ]
+  }
+ },
+ {
+  "comp": "Turbine::BrakeVariant1::CBrakeApplyAllowedRotorSpeed",
+  "dir": "Input",
+  "tag": "GeneratorTachoSpeed",
+  "type": "halo::si::angular_velocity",
+  "opposite": {
+   "prod": [],
+   "sim": [
+    "Sim::ArcLightDetectorVariant1::CArcLightDetectorVariant1GeneratorTachoSpeedStub",
+    "Sim::BrakeVariant1::CBrakeVariant1DriveTrainSimStub",
+    "Sim::BrakeVariant::CBrakeDriveTrainStub",
+    "Sim::ConverterCtrl::CConverterCtrlForPCSim",
+    "Sim::DriveTrain::Converter::CConverterCtrl_EXT",
+    "Sim::GearboxInlineFilter::CGearboxInlineFilterGeneratorRPMStubSim",
+    "Sim::GearboxLubrication::CGearboxLubrGeneratorRPMStubSim",
+    "Sim::GearboxLubricationVariant1::CGearboxLubricationVariant1DriveTrainSimStub",
+    "Sim::GearboxLubricationVariant2::CGearboxLubricationVariant2DriveTrainSimStub",
+    "Sim::GeneratorLubrication::CGeneratorLubricationGeneratorStub",
+    "Sim::HubInSafeMode::CHubInSafeModeGeneratorTachoSpeedSimStub",
+    "Sim::HubInSafeModeVariant1::CHubInSafeModeVariant1GeneratorStub",
+    "Sim::HubPowerConnector::HubPowerConnectorGeneratorTachoStub",
+    "Sim::OverspeedGuardVariant2GeneratorRotorTachoStub::OverspeedGuardVariant2GeneratorRotorTachoStub",
+    "Sim::WatchdogMaster::CWatchdogMasterSurround",
+    "Sim::Yaw::YawControlVariant1::CYawControlVariant1DriveTrainSimStub"
+   ],
+   "stub": [],
+   "test": []
+  },
+  "same_direction": {
+   "prod": [
+    "Turbine::ArcLightDetectorVariant1::CArcDetectorErrorMonitor",
+    "Turbine::ArcLightDetectorVariant1::CArcLightDetectorVariant1",
+    "Turbine::Brake::CBrake",
+    "Turbine::GID::CGID_dao",
+    "Turbine::GearboxInlineFilter::CGearboxInlineFilter",
+    "Turbine::GearboxLubrication::CGearboxLubrication",
+    "Turbine::GearboxLubricationVariant1::CGearOilLevelCalculator",
+    "Turbine::GearboxLubricationVariant1::CGearboxLubricationVariant1",
+    "Turbine::GearboxLubricationVariant2::CGearboxLubricationVariant2",
+    "Turbine::GearboxVariant2::CGearboxVariant2",
+    "Turbine::GeneratorLubrication::CGeneratorLubrication",
+    "Turbine::GeneratorVariant1::CGeneratorVariant1",
+    "Turbine::HubInSafeMode::CHubInSafeMode",
+    "Turbine::HubInSafeModeVariant1::CHubInSafeModeVariant1",
+    "Turbine::Hydraulics::TurnerGear::Variant1::CTurnerGearVariant1_dao",
+    "Turbine::Misc::AcousticMasking::Variant0::CAcousticMasking",
+    "Turbine::Misc::AcousticMasking::Variant1::CAcousticMaskingVariant1",
+    "Turbine::OperationalStrategy::vmp_emulator::CVMPEmulator",
+    "Turbine::OptiStopVariant2::COptiStopVariant2",
+    "Turbine::OverspeedGuardVariant1::COverspeedGuardVariant1",
+    "Turbine::OverspeedGuardVariant2::COverspeedGuardVariant2",
+    "Turbine::PowerTrainLubricationVariant3::CPowerTrainLubricationVariant3",
+    "Turbine::Powertrain::NoiseControl::Variant0::CNoiseControlVariant0",
+    "Turbine::ProdCtrl::LDO::CLDO_dao",
+    "Turbine::ProdCtrl::PSC::CPSC_dao",
+    "Turbine::ProdCtrl::SP::CSPf_dao",
+    "Turbine::ProdCtrl::SV::CSV_dao",
+    "Turbine::RSPS::CRSPS_dao",
+    "Turbine::SafetySystem::Variant4::CSafetyApplicationVariant3",
+    "Turbine::SafetySystem::Variant4::CSafetyApplicationVariant4",
+    "Turbine::SafetySystem::Variant4::CSafetyApplicationVariant5",
+    "Turbine::SafetySystem::Variant4::CSafetyApplicationVariant6",
+    "Turbine::SafetySystem::Variant4::CSafetyApplicationVariant7",
+    "Turbine::Sys8000MissingSignals::CSys8000MissingSignals",
+    "Turbine::Transformer::CTransformer",
+    "Turbine::WIS::CWIS_dao",
+    "Turbine::WatchdogMaster::CWatchdogMaster",
+    "Turbine::Yaw::YawCommon::CYawMoveUnexpected"
+   ],
+   "sim": [
+    "Sim::FakeConverter::CFakeConverterSimulator",
+    "Sim::HubPowerConnector::HubPowerConnectorSim",
+    "Sim::PowerBackupVariant4::CPowerBackupVariant4Sim"
+   ],
+   "stub": [],
+   "test": [
+    "TestController::RotorAerodyn::CRotorAerodyn",
+    "TestController::StateController::CTestController",
+    "Turbine::TurbineTestFunctions2::BladeLoadsCalibrationVariant2TestFunction::CBladeLoadsCalibrationVariant2TestFunction",
+    "Turbine::TurbineTestFunctions2::ProportionalValvesTestFunction::CProportionalValvesTestFunction",
+    "Turbine::TurbineTestFunctions2::TowerNaturalFrequencyTestFunction::CTowerNaturalFrequencyTestFunction",
+    "Turbine::TurbineTestFunctions2::TurbineTestFunctions2Common::CTestFunctionBase<Turbine::TurbineTestFunctions2::BladeHeatingVariant2TestFunction::CBladeHeatingVariant2TestFunction>",
+    "Turbine::TurbineTestFunctions2::TurbineTestFunctions2Common::CTestFunctionBase<Turbine::TurbineTestFunctions2::DeIcingVariant1TestFunction::CDeIcingVariant1TestFunction>",
+    "Turbine::TurbineTestFunctions2::TurbineTestFunctions2Common::CTestFunctionBase<Turbine::TurbineTestFunctions2::HelihoistTestFunction::CHelihoistTestFunction>",
+    "Turbine::TurbineTestFunctions2::TurbineTestFunctions2Common::CTestFunctionBase<Turbine::TurbineTestFunctions2::RotorPositioningTestFunction::CRotorPositioningTestFunction>"
+   ]
+  }
+ },
+ {
+  "comp": "Turbine::BrakeVariant1::CBrakeApplyAllowedRotorSpeed",
+  "dir": "Output",
+  "tag": "Turbine/BrakeVariant1/RotorSpeedTooHigh",
+  "type": "bool",
+  "opposite": {
+   "prod": [],
+   "sim": [],
+   "stub": [],
+   "test": []
+  },
+  "same_direction": {
+   "prod": [],
+   "sim": [],
+   "stub": [],
+   "test": []
+  }
+ },
+ {
+  "comp": "Turbine::BrakeVariant1::CBrakeApplyAllowedRotorSpeed",
+  "dir": "Output",
+  "tag": "Turbine/BrakeVariant1/FilteredRotorSpeed",
+  "type": "halo::si::angular_velocity",
+  "opposite": {
+   "prod": [],
+   "sim": [],
+   "stub": [],
+   "test": []
+  },
+  "same_direction": {
+   "prod": [],
+   "sim": [],
+   "stub": [],
+   "test": []
+  }
+ },
+ {
+  "comp": "Turbine::BrakeVariant1::CBrakeApplyAllowedRotorSpeed",
+  "dir": "Output",
+  "tag": "Turbine/BrakeVariant1/BrakeApplyRotorSpeedMax",
+  "type": "halo::si::angular_velocity",
+  "opposite": {
+   "prod": [],
+   "sim": [],
+   "stub": [],
+   "test": []
+  },
+  "same_direction": {
+   "prod": [],
+   "sim": [],
+   "stub": [],
+   "test": []
+  }
+ },
+ {
+  "comp": "Turbine::Brake::CBrakeGateInputStub",
+  "dir": "Output",
+  "tag": "Turbine/Brake/ApplyBrakeGateCmd",
+  "type": "bool",
+  "opposite": {
+   "prod": [],
+   "sim": [],
+   "stub": [],
+   "test": []
+  },
+  "same_direction": {
+   "prod": [],
+   "sim": [],
+   "stub": [],
+   "test": []
+  }
+ },
+ {
+  "comp": "Turbine::Brake::CBrakeGateInputStub2",
+  "dir": "Output",
+  "tag": "Turbine/Brake/ApplyBrakeGateCmd2",
+  "type": "bool",
+  "opposite": {
+   "prod": [],
+   "sim": [],
+   "stub": [],
+   "test": []
+  },
+  "same_direction": {
+   "prod": [],
+   "sim": [],
+   "stub": [],
+   "test": []
+  }
+ },
+ {
+  "comp": "Turbine::Brake::CBrakePressureOKStub",
+  "dir": "Output",
+  "tag": "HydrNormalOperation",
+  "type": "bool",
+  "opposite": {
+   "prod": [
+    "Turbine::Brake::CBrake",
+    "Turbine::HydraulicStation::CHydraulicStation"
+   ],
+   "sim": [],
+   "stub": [],
+   "test": [
+    "Turbine::TurbineTestFunctions2::BrakeTestFunction::CBrakeTestFunction",
+    "Turbine::TurbineTestFunctions2::HydrSysStartupProcedureTestFunction::CHydrSysStartupProcedureTestFunction"
+   ]
+  },
+  "same_direction": {
+   "prod": [
+    "Turbine::HydraulicStation::CHydraulicStation",
+    "Turbine::HydraulicStationVariant4::PressureControl",
+    "Turbine::Hydraulics::HydrStation::Variant5::CHydrStationVariant5_dao"
+   ],
+   "sim": [
+    "Sim::HubInSafeModeVariant1::CHubInSafeModeVariant1HydraulicStub"
+   ],
+   "stub": [],
+   "test": []
+  }
+ },
+ {
+  "comp": "Turbine::Brake::CBrakePressureOKStub",
+  "dir": "Output",
+  "tag": "Sim/HydrPressCtrl/CalcOilPress",
+  "type": "halo::si::pressure",
+  "opposite": {
+   "prod": [],
+   "sim": [
+    "Sim::Brake::CBrakeSim"
+   ],
+   "stub": [],
+   "test": []
+  },
+  "same_direction": {
+   "prod": [],
+   "sim": [
+    "Sim::HydraulicStation::CHydraulicStationSim",
+    "Sim::HydraulicStationVariant4::CHydraulicStationVariant4Sim"
+   ],
+   "stub": [],
+   "test": []
+  }
+ }
+]

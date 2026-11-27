@@ -1,0 +1,37 @@
+// Signal groups: provided as ONE item (a C++ structure); the receiver fetches all members together.
+// The member signals are defined in Signals.kdl and keep their own contract attributes.
+
+signal-group "BrakeStatus" id="GRP-BRV1-0001" since="1.0.0" {
+    description "PROPOSAL (grouping inferred from signal names, not in attach.jsonl): brake state, expected state, feedback and operation request"
+    internalName "Turbine/BrakeVariant1/BrakeStatus"
+    signals "BrakeState" "BrakeExpectedState" "BrakeFeedbackApplied" "BrakeFeedbackReleased" "BrakeOperationRequest"
+    trace requirement="REQ-BRK-TBD" origin="proposal"
+}
+
+signal-group "BrakePermissions" id="GRP-BRV1-0002" since="1.0.0" {
+    description "PROPOSAL (grouping inferred from signal names, not in attach.jsonl): permission to apply / release the brake and the reasons when not allowed"
+    internalName "Turbine/BrakeVariant1/BrakePermissions"
+    signals "BrakeApplyAllowed" "BrakeReleaseAllowed" "BrakeApplyNotAllowedReason" "BrakeReleaseNotAllowedReason"
+    trace requirement="REQ-BRK-TBD" origin="proposal"
+}
+
+signal-group "BrakeValves" id="GRP-BRV1-0003" since="1.0.0" {
+    description "PROPOSAL (grouping inferred from signal names, not in attach.jsonl): state of the apply, drain and supply valves"
+    internalName "Turbine/BrakeVariant1/BrakeValves"
+    signals "BrakeApplyValve1Open" "BrakeApplyValve2Open" "BrakeDrainValveOpen" "BrakeSupplyValveOpen"
+    trace requirement="REQ-BRK-TBD" origin="proposal"
+}
+
+signal-group "SafetySystemRequests" id="GRP-BRV1-0004" since="1.0.0" {
+    description "PROPOSAL (grouping inferred from signal names, not in attach.jsonl): requests sent to the safety system (manual control, apply, manual valve opening)"
+    internalName "Turbine/BrakeVariant1/SafetySystemRequests"
+    signals "SafetySystemBrakeManualControlRequest" "SafetySystemBrakeApplyRequest" "SafetySystemBrakeApplyValve1ManualOpenRequest" "SafetySystemBrakeApplyValve2ManualOpenRequest" "SafetySystemBrakeDrainValveManualOpenRequest"
+    trace requirement="REQ-BRK-TBD" origin="proposal"
+}
+
+signal-group "BrakeDiagnostics" id="GRP-BRV1-0005" since="1.0.0" {
+    description "PROPOSAL (grouping inferred from signal names, not in attach.jsonl): activation counters and diagnostic flags"
+    internalName "Turbine/BrakeVariant1/BrakeDiagnostics"
+    signals "ActivationCounter" "BrakeAccDrainingCounter" "RunningNumberOfSupplyValveActivations" "RunningNumberOfBrakeAccDrainingActivations" "AccDrainingActive" "TurbineControlBrakeApplied" "BrakeAccumulatorPressTooHigh"
+    trace requirement="REQ-BRK-TBD" origin="proposal"
+}

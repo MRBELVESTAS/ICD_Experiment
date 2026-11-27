@@ -1,0 +1,143 @@
+Turbine::BrakeVariant1::IBrakeVariant1: 1.0.0 -> 1.0.0
+  MAJOR ATTR-DEFAULT       AccumulatorPressureHyst: 0.0 -> 2.0
+  MAJOR ATTR-DEFAULT       BrakeAccDrainingBrakeReleaseStableTime: 0.0 -> 60.0
+  MAJOR ATTR-DEFAULT       BrakeAccDrainingMaxActivationTime: 0.0 -> 360.0
+  MAJOR ATTR-DEFAULT       BrakeAccDrainingMaxCount: 0 -> 3
+  MAJOR ATTR-DEFAULT       BrakeAccDrainingMaxTime: 0.0 -> 30.0
+  MAJOR ATTR-DEFAULT       BrakeAccDrainingSlidingWindowBinTime: 0.0 -> 60.0
+  MAJOR ATTR-DEFAULT       BrakeAccumulatorFlowRequest: 0.0 -> 20.0
+  MAJOR ATTR-DEFAULT       BrakeAccumulatorPressureMaxLimitHyst: 0.0 -> 2.0
+  MAJOR ATTR-DEFAULT       BrakeAppliedToggleCount: 0 -> 5
+  MAJOR ATTR-DEFAULT       BrakeAppliedToggleCountTime: 0.0 -> 60.0
+  MAJOR ATTR-DEFAULT       BrakeApplyMaxTime: 0.0 -> 3600.0
+  MAJOR ATTR-DEFAULT       BrakeApplyPressStableTime: 0.0 -> 3.0
+  MAJOR ATTR-DEFAULT       BrakeFeedbackAppliedPressHyst: 0.0 -> 3.0
+  MAJOR ATTR-DEFAULT       BrakeFeedbackErrorStableTime: 0.0 -> 3.0
+  MAJOR ATTR-DEFAULT       BrakeFeedbackReleasedPress: 0.0 -> 1.7
+  MAJOR ATTR-DEFAULT       BrakeFeedbackReleasedPressHyst: 0.0 -> 0.2
+  MAJOR ATTR-DEFAULT       BrakeLeakageBrakeReleaseStableTime: 0.0 -> 60.0
+  MAJOR ATTR-DEFAULT       BrakeLeakageLevel1: 0 -> 50
+  MAJOR ATTR-DEFAULT       BrakeLeakageLevel1Hyst: 0 -> 1
+  MAJOR ATTR-DEFAULT       BrakeLeakageLevel2: 0 -> 60
+  MAJOR ATTR-DEFAULT       BrakeLeakageLevel2Hyst: 0 -> 30
+  MAJOR ATTR-DEFAULT       BrakeLeakageSlidingWindowBinTime: 0.0 -> 60.0
+  MAJOR ATTR-DEFAULT       BrakeLeakageSlidingWindowTime: 0.0 -> 3600.0
+  MAJOR ATTR-DEFAULT       BrakeManualModeReconnectTime: 0.0 -> 2.0
+  MAJOR ATTR-DEFAULT       BrakePressureHighHyst: 0.0 -> 3.0
+  MAJOR ATTR-DEFAULT       BrakePressureSupervisionTime: 0.0 -> 1.0
+  MAJOR ATTR-DEFAULT       BrakeReleasePressStableTime: 0.0 -> 8.0
+  MAJOR ATTR-DEFAULT       BrakeReleasedToggleCount: 0 -> 2
+  MAJOR ATTR-DEFAULT       BrakeReleasedToggleCountTime: 0.0 -> 60.0
+  MAJOR ATTR-DEFAULT       BrakeStateSettleTime: 0.0 -> 5.0
+  MAJOR ATTR-DEFAULT       BrakeSupplyValvePressHyst: 0.0 -> 1.0
+  MAJOR ATTR-DEFAULT       BrakeSupplyValvePressStableTime: 0.0 -> 1.0
+  MAJOR ATTR-DEFAULT       PressureSupervisionTime: 0.0 -> 1.0
+  MAJOR ATTR-DEFAULT       ThermalConditionStabilizeTime: 0.0 -> 3600.0
+  MAJOR ATTR-DEFAULT       ThermistorPressureLimit: 0.0 -> 3.0
+  MAJOR ATTR-SAMPLERATEHZ  SafetySystemBrakeApplyRequest: rate decreased 100 -> 10
+  MAJOR ATTR-SAMPLERATEHZ  SafetySystemBrakeApplyValve1ManualOpenRequest: rate decreased 100 -> 10
+  MAJOR ATTR-SAMPLERATEHZ  SafetySystemBrakeApplyValve2ManualOpenRequest: rate decreased 100 -> 10
+  MAJOR ATTR-SAMPLERATEHZ  SafetySystemBrakeDrainValveManualOpenRequest: rate decreased 100 -> 10
+  MAJOR ATTR-SAMPLERATEHZ  SafetySystemBrakeManualControlRequest: rate decreased 100 -> 10
+  MAJOR ATTR-SHUTDOWN-TYPE BrakeAccDrainingTooOften: 'none' -> 'pause-slow'
+  MAJOR ATTR-SHUTDOWN-TYPE BrakeAccumulatorPressLow: 'none' -> 'pause-slow'
+  MAJOR ATTR-SHUTDOWN-TYPE BrakeApplyError: 'none' -> 'pause-slow'
+  MAJOR ATTR-SHUTDOWN-TYPE BrakeApplyValve1CBActivated: 'none' -> 'pause-slow'
+  MAJOR ATTR-SHUTDOWN-TYPE BrakeApplyValve2CBActivated: 'none' -> 'pause-slow'
+  MAJOR ATTR-SHUTDOWN-TYPE BrakeDrainValveCBActivated: 'none' -> 'pause-slow'
+  MAJOR ATTR-SHUTDOWN-TYPE BrakeLeakageLevel1: 'none' -> 'pause-slow'
+  MAJOR ATTR-UNIT          BrakeAccumulatorFlowRequest: 'm3/s' -> 'L/min'
+  MAJOR ATTR-UUID          BrakeSignalFault: '1ef8dbb8-b0f2-45e3-bf21-1c8f1aa90c8a' -> 'a645d7d5-6dd8-4332-8bb3-bd0124e066df'
+  MAJOR ITEM-ADDED-REQUIRED BrakeVariant1OperationCommand: new mandatory required signal: every integrator must now supply it
+  MAJOR TYPE-CHANGED       BrakeApplyNotAllowedReason: {'kind': 'opaque-enum'} -> {'kind': 'enum', 'values': {'None': 0, 'SafetyRotorSpeedTooHigh': 1, 'ModeSelectorPositionWrong': 2, 'PitchAngleTooLow': 3, 'SignalFaultAwaitingShutdown': 4, 'AwaitingIdlePitchAngle': 5, 'BlockedBySafety': 6, 'TemperatureTooHigh': 7, 'RotorSpeedTooHigh': 8}}
+  MAJOR TYPE-CHANGED       BrakeReleaseNotAllowedReason: {'kind': 'opaque-enum'} -> {'kind': 'enum', 'values': {'None': 0, 'RotorLockInTransit': 1, 'BlockedBySafety': 2}}
+  MAJOR TYPE-CHANGED       BrakeRequest: {'kind': 'opaque-enum'} -> {'kind': 'enum', 'values': {'Release': 0, 'Apply': 1, 'Drain': 2, 'ManualRelease': 3, 'ManualApply': 4, 'ManualValveCtrl': 5}}
+  MAJOR TYPE-CHANGED       BrakeState: {'kind': 'opaque-enum'} -> {'kind': 'enum', 'values': {'InTransition': 0, 'Applied': 1, 'Released': 2}}
+  MAJOR TYPE-CHANGED       VolumeFlowRate: {'base': 'Real', 'kind': 'quantity', 'unit': 'm3/s'} -> {'kind': 'quantity', 'base': 'Real', 'unit': 'L/min'}
+  MINOR ATTR-MAX-AUTO-COUNT BrakeDrainingDurationError: 4 added
+  MINOR ATTR-MAX-AUTO-COUNT BrakeEmergencyPitchActivated: 0 added
+  MINOR ATTR-MAX-AUTO-COUNT BrakeHotHighBrakePressure: 4 added
+  MINOR ATTR-MAX-AUTO-COUNT BrakeHotLowBrakePressure: 4 added
+  MINOR ATTR-MAX-AUTO-COUNT BrakeWorn: 4 added
+  MINOR ATTR-MAX-AUTO-PERIOD BrakeDrainingDurationError: '1 hour' added
+  MINOR ATTR-MAX-AUTO-PERIOD BrakeEmergencyPitchActivated: '0 seconds' added
+  MINOR ATTR-MAX-AUTO-PERIOD BrakeHotHighBrakePressure: '1 hour' added
+  MINOR ATTR-MAX-AUTO-PERIOD BrakeHotLowBrakePressure: '1 hour' added
+  MINOR ATTR-MAX-AUTO-PERIOD BrakeWorn: '1 hour' added
+  MINOR ATTR-SAMPLERATEHZ  AccDrainingActive: rate increased 0 -> 10
+  MINOR ATTR-SAMPLERATEHZ  ActivationCounter: rate increased 0 -> 10
+  MINOR ATTR-SAMPLERATEHZ  BrakeAccDrainingCounter: rate increased 0 -> 10
+  MINOR ATTR-SAMPLERATEHZ  BrakeAccumulatorPressTooHigh: rate increased 0 -> 10
+  MINOR ATTR-SAMPLERATEHZ  BrakeApplyAllowed: rate increased 0 -> 10
+  MINOR ATTR-SAMPLERATEHZ  BrakeApplyNotAllowedReason: rate increased 0 -> 10
+  MINOR ATTR-SAMPLERATEHZ  BrakeExpectedState: rate increased 0 -> 10
+  MINOR ATTR-SAMPLERATEHZ  BrakeFeedbackApplied: rate increased 0 -> 10
+  MINOR ATTR-SAMPLERATEHZ  BrakeFeedbackReleased: rate increased 0 -> 10
+  MINOR ATTR-SAMPLERATEHZ  BrakeOperationRequest: rate increased 0 -> 10
+  MINOR ATTR-SAMPLERATEHZ  BrakeReleaseAllowed: rate increased 0 -> 10
+  MINOR ATTR-SAMPLERATEHZ  BrakeReleaseNotAllowedReason: rate increased 0 -> 10
+  MINOR ATTR-SAMPLERATEHZ  BrakeState: rate increased 0 -> 10
+  MINOR ATTR-SAMPLERATEHZ  RunningNumberOfBrakeAccDrainingActivations: rate increased 0 -> 10
+  MINOR ATTR-SAMPLERATEHZ  RunningNumberOfSupplyValveActivations: rate increased 0 -> 10
+  MINOR ATTR-SAMPLERATEHZ  TurbineControlBrakeApplied: rate increased 0 -> 10
+  MINOR ATTR-STABILIZE-PERIOD BrakeDrainingDurationError: '60 seconds' added
+  MINOR ATTR-STABILIZE-PERIOD BrakeEmergencyPitchActivated: '0 seconds' added
+  MINOR ATTR-STABILIZE-PERIOD BrakeHotHighBrakePressure: '60 seconds' added
+  MINOR ATTR-STABILIZE-PERIOD BrakeHotLowBrakePressure: '60 seconds' added
+  MINOR ATTR-STABILIZE-PERIOD BrakeWorn: '60 seconds' added
+  MINOR ITEM-ADDED         BrakeApplyErrorAcousticSignallingRequest: new provided signal
+  MINOR ITEM-ADDED         BrakeApplyTimeExceededAcousticSignallingRequest: new provided signal
+  MINOR ITEM-ADDED         BrakeApplyValve1FaultyAcousticSignallingRequest: new provided signal
+  MINOR ITEM-ADDED         BrakeApplyValve2FaultyAcousticSignallingRequest: new provided signal
+  MINOR ITEM-ADDED         BrakeApplyValvesCBAcousticSignallingRequest: new provided signal
+  MINOR ITEM-ADDED         BrakeCtrlReturnState: new provided signal
+  MINOR ITEM-ADDED         BrakeDrainValveFaultyAcousticSignallingRequest: new provided signal
+  MINOR ITEM-ADDED         BrakeHotAcousticSignallingRequest: new provided signal
+  MINOR ITEM-ADDED         BrakePressLowAcousticSignallingRequest: new provided signal
+  MINOR ITEM-ADDED         BrakeSafetySystemAlarmDetected: new provided signal
+  MINOR ITEM-ADDED         BrakeSupplyValveCtrlReturnState: new provided signal
+  MINOR ITEM-ADDED         BrakeWornAcousticSignallingRequest: new provided signal
+  MINOR ITEM-ADDED         HydrFlowMaxRequest: new provided signal
+  MINOR ITEM-ADDED         HydrFlowMinRequest: new provided signal
+  MINOR ITEM-ADDED         HydrPressMaxRequest: new provided signal
+  MINOR ITEM-ADDED         HydrPressMinRequest: new provided signal
+  MINOR ITEM-ADDED         HydrSupplyRequest: new provided signal
+  MINOR ITEM-ADDED         ModeSelectorLEDFlashingRequest: new provided signal
+  MINOR ITEM-ADDED         MotorModeAllowed: new provided signal
+  MINOR MANDATORY-TO-OPTIONAL BrakeApplyValve1CBOk: mandatory external input became optional
+  MINOR MANDATORY-TO-OPTIONAL BrakeApplyValve1Faulty: mandatory external input became optional
+  MINOR MANDATORY-TO-OPTIONAL BrakeApplyValve2CBOk: mandatory external input became optional
+  MINOR MANDATORY-TO-OPTIONAL BrakeApplyValve2Faulty: mandatory external input became optional
+  MINOR MANDATORY-TO-OPTIONAL BrakeDrainValveCBOk: mandatory external input became optional
+  MINOR MANDATORY-TO-OPTIONAL BrakeDrainValveFaulty: mandatory external input became optional
+  MINOR MANDATORY-TO-OPTIONAL BrakeRotorSpeedTooHigh: mandatory external input became optional
+  MINOR MANDATORY-TO-OPTIONAL BrakeThermistor1Ok: mandatory external input became optional
+  MINOR MANDATORY-TO-OPTIONAL BrakeThermistor2Ok: mandatory external input became optional
+  MINOR MANDATORY-TO-OPTIONAL BrakeThermistorOK: mandatory external input became optional
+  MINOR MANDATORY-TO-OPTIONAL BrakeWearIndicator1Ok: mandatory external input became optional
+  MINOR MANDATORY-TO-OPTIONAL BrakeWearIndicator2Ok: mandatory external input became optional
+  MINOR MANDATORY-TO-OPTIONAL BrakeWearIndicatorOK: mandatory external input became optional
+  MINOR MANDATORY-TO-OPTIONAL RotorLockSystemPosition: mandatory external input became optional
+  MINOR MANDATORY-TO-OPTIONAL SafetySystemBrakeAppliedEPitchActivate: mandatory external input became optional
+  MINOR MANDATORY-TO-OPTIONAL SafetySystemBrakeApplyAllowed: mandatory external input became optional
+  MINOR MANDATORY-TO-OPTIONAL SafetySystemBrakeApplyFailReason: mandatory external input became optional
+  MINOR MANDATORY-TO-OPTIONAL SafetySystemBrakeReleaseAllowed: mandatory external input became optional
+  MINOR MANDATORY-TO-OPTIONAL SafetySystemBrakeReleaseFailReason: mandatory external input became optional
+  NONE  ATTR-FEATURE       BrakeApplyError: None -> 'ApplyErrorWarningMode'
+  NONE  ATTR-FEATURE       BrakeApplyError1: None -> 'ApplyErrorAlarmMode'
+  NONE  ATTR-FEATURE       BrakeApplyValve1CBActivated: None -> 'ValveCBFeedback'
+  NONE  ATTR-FEATURE       BrakeApplyValve1Faulty: None -> 'ValveFaultSupervision'
+  NONE  ATTR-FEATURE       BrakeApplyValve1Open: None -> 'DirectValveControl'
+  NONE  ATTR-FEATURE       BrakeApplyValve2CBActivated: None -> 'ValveCBFeedback'
+  NONE  ATTR-FEATURE       BrakeApplyValve2Faulty: None -> 'ValveFaultSupervision'
+  NONE  ATTR-FEATURE       BrakeApplyValve2Open: None -> 'DirectValveControl'
+  NONE  ATTR-FEATURE       BrakeDrainValveCBActivated: None -> 'ValveCBFeedback'
+  NONE  ATTR-FEATURE       BrakeDrainValveFaulty: None -> 'ValveFaultSupervision'
+  NONE  ATTR-FEATURE       BrakeDrainValveOpen: None -> 'DirectValveControl'
+  NONE  ATTR-FEATURE       BrakeEmergencyPitchActivated: None -> 'EPitchBySafety'
+  NONE  ATTR-FEATURE       SafetySystemBrakeApplyRequest: None -> 'SafetyProtocolBrakeControl'
+  NONE  ATTR-FEATURE       SafetySystemBrakeApplyValve1ManualOpenRequest: None -> 'SafetyProtocolBrakeControl'
+  NONE  ATTR-FEATURE       SafetySystemBrakeApplyValve2ManualOpenRequest: None -> 'SafetyProtocolBrakeControl'
+  NONE  ATTR-FEATURE       SafetySystemBrakeDrainValveManualOpenRequest: None -> 'SafetyProtocolBrakeControl'
+  NONE  ATTR-FEATURE       SafetySystemBrakeManualControlRequest: None -> 'SafetyProtocolBrakeControl'
+required step: MAJOR (minimum next version 2.0), declared 1.0.0: INSUFFICIENT

@@ -1,0 +1,43 @@
+// Datatypes owned by Turbine::BrakeVariant1. Enumerators and their numbering are taken from the runtime public.h
+// (Source/BrakeVariant1/public.h); the legacy C++ names are kept in the comments.
+
+// Turbine::BrakeVariant1::EBrakeState. NOTE: docs/signals.md also lists "Undefined"; the runtime enum has only these three values (code wins).
+enum "BrakeState" since="1.0.0" {
+    value "InTransition" 0
+    value "Applied" 1
+    value "Released" 2
+}
+
+// Turbine::BrakeVariant1::EBrakeApplyNotAllowedReason
+enum "BrakeApplyNotAllowedReason" since="1.0.0" {
+    value "None" 0
+    value "SafetyRotorSpeedTooHigh" 1
+    value "ModeSelectorPositionWrong" 2
+    value "PitchAngleTooLow" 3
+    value "SignalFaultAwaitingShutdown" 4
+    value "AwaitingIdlePitchAngle" 5
+    value "BlockedBySafety" 6
+    value "TemperatureTooHigh" 7
+    value "RotorSpeedTooHigh" 8
+}
+
+// Turbine::BrakeVariant1::EBrakeReleaseNotAllowedReason
+enum "BrakeReleaseNotAllowedReason" since="1.0.0" {
+    value "None" 0
+    value "RotorLockInTransit" 1
+    value "BlockedBySafety" 2
+}
+
+// Turbine::BrakeVariant1::EBrakeRequest
+enum "BrakeRequest" since="1.0.0" {
+    value "Release" 0
+    value "Apply" 1
+    value "Drain" 2
+    value "ManualRelease" 3
+    value "ManualApply" 4
+    value "ManualValveCtrl" 5
+}
+
+// Foreign types used by the new ports (opaque: the owning subsystems define the numbering).
+datatype "AcousticSignallingRequest" cpp="EAcousticSignallingRequest" kind="opaque-enum"  // enumerators seen: eDeactivateSignalReq, eCautionSignalReq; docs: Deactivate, Caution, Startup
+datatype "OprState"                  cpp="SubOprCtrl::COprState"       kind="opaque-enum"  // Operation Manager return state; Initialised/Manual/Auto/Stopped seen

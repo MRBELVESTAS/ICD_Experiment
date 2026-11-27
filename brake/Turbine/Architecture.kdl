@@ -1,0 +1,7 @@
+// Root of the architecture hierarchy (Brake slice). The folder path below the model root is the namespace path.
+node "Turbine" kind="system" version="1.0.0" {
+    description "Wind turbine software architecture (ICD draft: Turbine::BrakeVariant1 slice reconstructed from attach.jsonl)"
+    include "Datatypes.kdl"
+    include "Variants.kdl"
+    include "BrakeVariant1/Architecture.kdl"
+}

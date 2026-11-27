@@ -1,0 +1,15 @@
+// Variant point of the brake. Source: runtime PMX HelperParameters.BrakeType (relation BrakeVariant1Installed: only "Variant 1" installs
+// BrakeVariant1; Variant 0/2/3 map to NotInstalled) and the conditional attach logic of CBrakeVariant1 (AttachOptional).
+// Features are runtime configuration switches (Px_ flags set by PMX relations from SafetyHardware / SafetyApplicationVariant / installed options).
+variant-point "Brake" {
+    feature "SafetyProtocolBrakeControl"  // Px_SafetyProtocolInterface && Px_BrakeApplyProtocolInterfaceUpdated: brake valves are commanded through safety-protocol requests
+    feature "DirectValveControl"  // NOT SafetyProtocolBrakeControl: the three valve outputs BrakeApplyValve1/2Open and BrakeDrainValveOpen are attached
+    feature "ValveFaultSupervision"  // Px_BrakeValveSupervisionEnabled: valve fault inputs and supervisions
+    feature "ValveCBFeedback"  // Px_BrakeValvesCBFeedbackInstalled: circuit-breaker feedback inputs and supervisions
+    feature "EPitchBySafety"  // Px_BrakeEPitchBySafetyEnabled: emergency pitch when the brake is applied too long
+    feature "ApplyErrorWarningMode"  // Px_BrakeApplyErrorSupervisionType == "WarningMode": brake apply error reported as warning (BrakeApplyError)
+    feature "ApplyErrorAlarmMode"  // Px_BrakeApplyErrorSupervisionType == "AlarmMode": brake apply error reported as alarm (BrakeApplyError1)
+    variant "Variant1" status="active" node="BrakeVariant1" {
+        has "SafetyProtocolBrakeControl" "DirectValveControl" "ValveFaultSupervision" "ValveCBFeedback" "EPitchBySafety" "ApplyErrorWarningMode" "ApplyErrorAlarmMode"
+    }
+}

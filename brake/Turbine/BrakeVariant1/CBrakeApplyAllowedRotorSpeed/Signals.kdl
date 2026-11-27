@@ -1,0 +1,39 @@
+// Signals provided by this component (owned by node Turbine::BrakeVariant1). Source: attach.jsonl
+// (tag, C++ type, call site) enriched from combined_datamodel.json where the tag matches exactly.
+// `// TODO` marks values without a source. Extended with runtime evidence by analysis/extend_icd.py.
+
+signal "RotorSpeedTooHigh" id="SIG-BRS-0001" since="1.0.0" {
+    description "True when FilteredRotorSpeed exceeds BrakeApplyRotorSpeedMax. Also handed to CBrakeVariant1 through the C++ interface IBrakeApplyAllowedRotorSpeed::RotorSpeedTooHigh() (only when Px_BrakeApplyRotorSpeedLimitationEnabled)."
+    internalName "Turbine/BrakeVariant1/RotorSpeedTooHigh"
+    type "Boolean"
+    unit "none"
+    timestamp #false
+    quality "good" "invalid"  // TODO: plain dao::output port; no status in the source, quality semantics unconfirmed
+    sampleRateHz 10  // runtime: DataModel [Rate]=100 ms (Brake_Seq) = 10 Hz; unit-test harness runs CBrakeVariant1Deployment at 100 ms (DFIG: Brake_50_seq 50 ms)
+    timeoutMs 0  // TODO: no timeout source
+    trace requirement="REQ-BRK-TBD" attach="application/phBrakeVariant1/Source/BrakeVariant1/BrakeApplyAllowedRotorSpeed.cpp:58:3" source="BrakeApplyAllowedRotorSpeed.cpp:58" test="BrakeVariant1Test.cpp:CBrakeApplyAllowedRotorSpeedTest"
+}
+
+signal "FilteredRotorSpeed" id="SIG-BRS-0002" since="1.0.0" {
+    description "Rotor speed: generator tacho speed filtered by a running mean (Px_RotorSpeedMeanTime) and divided by Px_GearRatio."
+    internalName "Turbine/BrakeVariant1/FilteredRotorSpeed"
+    type "AngularVelocity"
+    unit "rpm"
+    timestamp #false
+    quality "good" "invalid"  // TODO: plain dao::output port; no status in the source, quality semantics unconfirmed
+    sampleRateHz 10  // runtime: DataModel [Rate]=100 ms (Brake_Seq) = 10 Hz; unit-test harness runs CBrakeVariant1Deployment at 100 ms (DFIG: Brake_50_seq 50 ms)
+    timeoutMs 0  // TODO: no timeout source
+    trace requirement="REQ-BRK-TBD" attach="application/phBrakeVariant1/Source/BrakeVariant1/BrakeApplyAllowedRotorSpeed.cpp:59:3" source="BrakeApplyAllowedRotorSpeed.cpp:59" test="BrakeVariant1Test.cpp:CBrakeApplyAllowedRotorSpeedTest"
+}
+
+signal "BrakeApplyRotorSpeedMax" id="SIG-BRS-0003" since="1.0.0" {
+    description "Echo of parameter Px_BrakeApplyRotorSpeedMax, the rotor speed above which the brake must not be applied."
+    internalName "Turbine/BrakeVariant1/BrakeApplyRotorSpeedMax"
+    type "AngularVelocity"
+    unit "rpm"
+    timestamp #false
+    quality "good" "invalid"  // TODO: plain dao::output port; no status in the source, quality semantics unconfirmed
+    sampleRateHz 10  // runtime: DataModel [Rate]=100 ms (Brake_Seq) = 10 Hz; unit-test harness runs CBrakeVariant1Deployment at 100 ms (DFIG: Brake_50_seq 50 ms)
+    timeoutMs 0  // TODO: no timeout source
+    trace requirement="REQ-BRK-TBD" attach="application/phBrakeVariant1/Source/BrakeVariant1/BrakeApplyAllowedRotorSpeed.cpp:60:3" source="BrakeApplyAllowedRotorSpeed.cpp:60" test="BrakeVariant1Test.cpp:CBrakeApplyAllowedRotorSpeedTest"
+}

@@ -1,0 +1,38 @@
+// Parameters of this component (dao::parameter attach calls). Defaults, units and update conditions come from the runtime PMX
+// (Models/SubSys/BrakeVariant1/BrakeVariant1.pmx); where the PMX derives the value from a relation the default is a flagged placeholder.
+
+parameter "GearRatio" id="PAR-BRS-0001" since="1.0.0" {
+    description "Gear ratio between generator and rotor; FilteredRotorSpeed = filtered GeneratorTachoSpeed / GearRatio. Set per turbine type (PMX HelperParameters.GearRatioValue)."
+    internalName "Turbine/BrakeVariant1/GearRatioPx"
+    type "Real"
+    unit "none"
+    default 0.0  // no single default: PMX ConstValue is a formula over HelperParameters.GearRatioValue (per turbine type)
+    access "RestrictedWrite"  // PMX Writable=true; role restriction undecided (no role source anywhere) - kept conservative
+    persistent #true  // runtime: parameter-server parameter (parameters.ini in the unit-test suites)
+    activation "PMX UpdateCondition=Production"
+    trace requirement="REQ-BRK-TBD" attach="application/phBrakeVariant1/Source/BrakeVariant1/BrakeApplyAllowedRotorSpeed.cpp:47:3" pmx="BrakeVariant1.pmx#TargetParameters.GearRatioPx" test="BrakeVariant1Test.cpp:CBrakeApplyAllowedRotorSpeedTest"
+}
+
+parameter "BrakeApplyRotorSpeedMax" id="PAR-BRS-0002" since="1.0.0" {
+    description "Echo of parameter Px_BrakeApplyRotorSpeedMax, the rotor speed above which the brake must not be applied."
+    internalName "Turbine/BrakeVariant1/BrakeApplyRotorSpeedMaxPx"
+    type "AngularVelocity"
+    unit "rpm"
+    default 0.5  // runtime: PMX TargetParameters.BrakeApplyRotorSpeedMaxPx ConstValue=0.5 rounds per minute (rpm)
+    access "RestrictedWrite"  // PMX Writable=true; role restriction undecided (no role source anywhere) - kept conservative
+    persistent #true  // runtime: parameter-server parameter (parameters.ini in the unit-test suites)
+    activation "PMX UpdateCondition=Production"
+    trace requirement="REQ-BRK-TBD" attach="application/phBrakeVariant1/Source/BrakeVariant1/BrakeApplyAllowedRotorSpeed.cpp:48:3" pmx="BrakeVariant1.pmx#TargetParameters.BrakeApplyRotorSpeedMaxPx" test="BrakeVariant1Test.cpp:CBrakeApplyAllowedRotorSpeedTest"
+}
+
+parameter "RotorSpeedMeanTime" id="PAR-BRS-0003" since="1.0.0" {
+    description "Averaging time of the running-mean filter applied to the generator tacho speed (never below the scan time)."
+    internalName "Turbine/BrakeVariant1/RotorSpeedMeanTimePx"
+    type "Duration"
+    unit "s"
+    default 20.0  // runtime: PMX TargetParameters.RotorSpeedMeanTimePx ConstValue=20 second (s)
+    access "RestrictedWrite"  // PMX Writable=true; role restriction undecided (no role source anywhere) - kept conservative
+    persistent #true  // runtime: parameter-server parameter (parameters.ini in the unit-test suites)
+    activation "PMX UpdateCondition=Production"
+    trace requirement="REQ-BRK-TBD" attach="application/phBrakeVariant1/Source/BrakeVariant1/BrakeApplyAllowedRotorSpeed.cpp:49:3" pmx="BrakeVariant1.pmx#TargetParameters.RotorSpeedMeanTimePx"
+}

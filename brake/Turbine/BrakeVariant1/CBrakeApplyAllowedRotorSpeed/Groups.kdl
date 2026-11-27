@@ -1,0 +1,9 @@
+// Signal groups: provided as ONE item (a C++ structure); the receiver fetches all members together.
+// The member signals are defined in Signals.kdl and keep their own contract attributes.
+
+signal-group "RotorSpeedLimit" id="GRP-BRS-0001" since="1.0.0" {
+    description "PROPOSAL (grouping inferred from signal names, not in attach.jsonl): rotor-speed limitation result for the brake apply permission"
+    internalName "Turbine/BrakeVariant1/RotorSpeedLimit"
+    signals "RotorSpeedTooHigh" "FilteredRotorSpeed" "BrakeApplyRotorSpeedMax"
+    trace requirement="REQ-BRK-TBD" origin="proposal"
+}

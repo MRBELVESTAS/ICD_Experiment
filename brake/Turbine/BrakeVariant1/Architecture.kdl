@@ -1,0 +1,25 @@
+node "BrakeVariant1" kind="variant" version="1.0.0" {
+    description "Brake variant 1 (existing namespace Turbine::BrakeVariant1)"
+    component "CBrakeVariant1" {
+        implements "IBrakeVariant1"
+        folder "CBrakeVariant1"  // files of this component; the namespace stays Turbine::BrakeVariant1::CBrakeVariant1
+        cycleMs 100  // runtime: Brake_Seq / DataModel [Rate]=100 ms; unit-test harness runs the deployment at 100 ms (DFIG: Brake_50_seq 50 ms)
+    }
+    component "CBrakeApplyAllowedRotorSpeed" {
+        implements "IBrakeApplyAllowedRotorSpeed"
+        folder "CBrakeApplyAllowedRotorSpeed"  // files of this component; the namespace stays Turbine::BrakeVariant1::CBrakeApplyAllowedRotorSpeed
+        cycleMs 100  // runtime: app::Subcomponent, scanned by CBrakeVariant1 (rate = GetComponentBase()->getrate())
+    }
+    include "Datatypes.kdl"
+    include "CBrakeVariant1/Interface.kdl"
+    include "CBrakeVariant1/Signals.kdl"
+    include "CBrakeVariant1/Groups.kdl"
+    include "CBrakeVariant1/Parameters.kdl"
+    include "CBrakeVariant1/Commands.kdl"
+    include "CBrakeVariant1/Alarms.kdl"
+    include "CBrakeApplyAllowedRotorSpeed/Interface.kdl"
+    include "CBrakeApplyAllowedRotorSpeed/Signals.kdl"
+    include "CBrakeApplyAllowedRotorSpeed/Groups.kdl"
+    include "CBrakeApplyAllowedRotorSpeed/Parameters.kdl"
+    include "Versioning.kdl"
+}

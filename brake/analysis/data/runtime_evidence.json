@@ -1,0 +1,5909 @@
+{
+ "source": {
+  "public_tags": {
+   "BrakeCtrlReturnState": "BrakeCtrlReturnState",
+   "BrakeSupplyValveCtrlReturnState": "BrakeSupplyValveCtrlReturnState",
+   "Xx_BrakeCtrlState": "Turbine/BrakeVariant1/BrakeCtrlState",
+   "Xx_ActualBrakeState": "Turbine/BrakeVariant1/ActualBrakeState",
+   "Xx_BrakeSupplyValveState": "Turbine/BrakeVariant1/BrakeSupplyValveState",
+   "Xx_BrakeFeedbackState": "Turbine/BrakeVariant1/FeedbackState",
+   "Xx_BrakeExpectedCtrlState": "Turbine/BrakeVariant1/BrakeExpectedStateCtrlState",
+   "Xx_MonitorLowAccPress": "Turbine/BrakeVariant1/MonitorLowAccPress",
+   "Xx_ActivationCounter": "Turbine/BrakeVariant1/ActivationCounter",
+   "Xx_BrakeAccDrainingCounter": "Turbine/BrakeVariant1/BrakeAccDrainingCounter",
+   "Xx_TurbineControlBrakeApplied": "Turbine/BrakeVariant1/TurbineControlBrakeApplied",
+   "Xx_BrakeAccumulatorPressTooHigh": "Turbine/BrakeVariant1/BrakeAccumulatorPressTooHigh",
+   "Xx_BrakeState": "Turbine/BrakeVariant1/BrakeState",
+   "Xx_BrakeExpectedState": "Turbine/BrakeVariant1/BrakeExpectedState",
+   "Xx_BrakeOperationRequest": "Turbine/BrakeVariant1/BrakeOperationRequest",
+   "Xx_BrakeReleaseAllowed": "Turbine/BrakeVariant1/BrakeReleaseAllowed",
+   "Xx_BrakeApplyNotAllowedReason": "Turbine/BrakeVariant1/BrakeApplyNotAllowedReason",
+   "Xx_BrakeReleaseNotAllowedReason": "Turbine/BrakeVariant1/BrakeReleaseNotAllowedReason",
+   "Xx_RotorSpeedTooHigh": "Turbine/BrakeVariant1/RotorSpeedTooHigh",
+   "Xx_FilteredRotorSpeed": "Turbine/BrakeVariant1/FilteredRotorSpeed",
+   "Xx_BrakeApplyRotorSpeedMax": "Turbine/BrakeVariant1/BrakeApplyRotorSpeedMax",
+   "Xx_PitchBlockHydrPressMaxRequest": "HydrStation/BrakeVariant1/NormalOperation/PitchHydr/PressMax",
+   "Xx_PitchBlockHydrPressMinRequest": "HydrStation/BrakeVariant1/NormalOperation/PitchHydr/PressMin",
+   "Xx_HydrFlowMaxRequest": "HydrStation/BrakeVariant1/NormalOperation/PitchHydr/FlowMax",
+   "Xx_HydrFlowMinRequest": "HydrStation/BrakeVariant1/NormalOperation/PitchHydr/FlowMin",
+   "Xx_MotorModeAllowed": "Brake/MotorModeAllowed",
+   "Xx_BrakeAccDrainingActive": "Turbine/BrakeVariant1/AccDrainingActive",
+   "Xx_RunningNumberOfBrakeAccDrainingActivations": "Turbine/BrakeVariant1/RunningNumberOfBrakeAccDrainingActivations"
+  },
+  "enums": {
+   "EBrakeCtrlState": [
+    "eBrakeCtrlNormal",
+    "eBrakeCtrlNormalInactive",
+    "eBrakeCtrlNormalAccDraining",
+    "eBrakeCtrlNormalAccDrainingNotActive",
+    "eBrakeCtrlNormalAccDrainingActive",
+    "eBrakeCtrlManual",
+    "eBrakeCtrlManualReleased",
+    "eBrakeCtrlManualApplied",
+    "eBrakeCtrlManualValveCtrl"
+   ],
+   "EBrakeRequest": [
+    "eBrakeRelease",
+    "eBrakeApply",
+    "eBrakeDrain",
+    "eBrakeManualRelease",
+    "eBrakeManualApply",
+    "eBrakeManualValveCtrl"
+   ],
+   "EBrakeSupplyValveCtrlState": [
+    "eBrakeSupplyValveCtrlPendingInit",
+    "eBrakeSupplyValveCtrlInitialized",
+    "eBrakeSupplyValveCtrlNormal",
+    "eBrakeSupplyValveCtrlNormalClosed",
+    "eBrakeSupplyValveCtrlNormalOpened",
+    "eBrakeSupplyValveCtrlNormalInactive",
+    "eBrakeSupplyValveCtrlManual"
+   ],
+   "EMonitorLowAccPressState": [
+    "eMonitorLowAccPressPendingInit",
+    "eMonitorLowAccPressInitialized",
+    "eMonitorLowAccPressInactive",
+    "eMonitorLowAccPressReleased",
+    "eMonitorLowAccPressReleasedNormal",
+    "eMonitorLowAccPressReleasedLow",
+    "eMonitorLowAccPressApplied",
+    "eMonitorLowAccPressAppliedNormal",
+    "eMonitorLowAccPressAppliedLow"
+   ],
+   "EMonitorBrakeState": [
+    "eMonitorBrakePendingInit",
+    "eMonitorBrakeInitialized",
+    "eMonitorBrakeActive"
+   ],
+   "EBrakeState": [
+    "eBrakeStateInTransition",
+    "eBrakeStateApplied",
+    "eBrakeStateReleased"
+   ],
+   "EBrakeApplyNotAllowedReason": [
+    "eBrakeApplyAllowed",
+    "eSafetyRotorSpeedTooHigh",
+    "eModeSelectorPositionWrong",
+    "ePitchAngleTooLow",
+    "eSignalFaultAwaitingShutdown",
+    "eAwaitingIdlePitchAngle",
+    "eApplyBlockedBySafety",
+    "eBrakeTempTooHigh",
+    "eRotorSpeedTooHigh"
+   ],
+   "EBrakeReleaseNotAllowedReason": [
+    "eBrakeReleaseAllowed",
+    "eRotorLockInTransit",
+    "eReleaseBlockedBySafety"
+   ]
+  }
+ },
+ "ports": [
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "input",
+   "member": "Ix_BrakeApplyValve1CBOk",
+   "tag_symbol": "io::tag::Xx_BrakeApplyValve1CBOk",
+   "tag": null,
+   "cond": "BrakeValvesCBFeedbackInstalled",
+   "cls": "signals::SInputAndStatus",
+   "cpp_type": "bool",
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:20"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "input",
+   "member": "Ix_BrakeApplyValve2CBOk",
+   "tag_symbol": "io::tag::Xx_BrakeApplyValve2CBOk",
+   "tag": null,
+   "cond": "BrakeValvesCBFeedbackInstalled",
+   "cls": "signals::SInputAndStatus",
+   "cpp_type": "bool",
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:22"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "input",
+   "member": "Ix_BrakeDrainValveCBOk",
+   "tag_symbol": "io::tag::Xx_BrakeDrainValveCBOk",
+   "tag": null,
+   "cond": "BrakeValvesCBFeedbackInstalled",
+   "cls": "signals::SInputAndStatus",
+   "cpp_type": "bool",
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:24"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "input",
+   "member": "Ix_BrakeThermistorOK",
+   "tag_symbol": "io::tag::Xx_BrakeThermistorOK",
+   "tag": null,
+   "cond": "!BrakeThermistorTwoSignalsInstalled",
+   "cls": "signals::SInputAndStatus",
+   "cpp_type": "bool",
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:31"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "input",
+   "member": "Ix_BrakeThermistor1Ok",
+   "tag_symbol": "io::tag::Xx_BrakeThermistor1Ok",
+   "tag": null,
+   "cond": "BrakeThermistorTwoSignalsInstalled",
+   "cls": "signals::SInputAndStatus",
+   "cpp_type": "bool",
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:34"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "input",
+   "member": "Ix_BrakeThermistor2Ok",
+   "tag_symbol": "io::tag::Xx_BrakeThermistor2Ok",
+   "tag": null,
+   "cond": "BrakeThermistorTwoSignalsInstalled",
+   "cls": "signals::SInputAndStatus",
+   "cpp_type": "bool",
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:36"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "input",
+   "member": "Ix_BrakeWearIndicatorOK",
+   "tag_symbol": "io::tag::Xx_BrakeWearIndicatorOK",
+   "tag": null,
+   "cond": "!BrakeWearIndicatorTwoSignalsInstalled",
+   "cls": "signals::SInputAndStatus",
+   "cpp_type": "bool",
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:43"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "input",
+   "member": "Ix_BrakeWearIndicator1Ok",
+   "tag_symbol": "io::tag::Xx_BrakeWearIndicator1Ok",
+   "tag": null,
+   "cond": "BrakeWearIndicatorTwoSignalsInstalled",
+   "cls": "signals::SInputAndStatus",
+   "cpp_type": "bool",
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:46"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "input",
+   "member": "Ix_BrakeWearIndicator2Ok",
+   "tag_symbol": "io::tag::Xx_BrakeWearIndicator2Ok",
+   "tag": null,
+   "cond": "BrakeWearIndicatorTwoSignalsInstalled",
+   "cls": "signals::SInputAndStatus",
+   "cpp_type": "bool",
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:48"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "input",
+   "member": "Ix_BrakeApplyValve1Faulty",
+   "tag_symbol": "io::tag::Xx_BrakeApplyValve1Faulty",
+   "tag": null,
+   "cond": "BrakeValveSupervisionEnabled",
+   "cls": "signals::SInputAndStatus",
+   "cpp_type": "bool",
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:55"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "input",
+   "member": "Ix_BrakeApplyValve2Faulty",
+   "tag_symbol": "io::tag::Xx_BrakeApplyValve2Faulty",
+   "tag": null,
+   "cond": "BrakeValveSupervisionEnabled",
+   "cls": "signals::SInputAndStatus",
+   "cpp_type": "bool",
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:57"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "input",
+   "member": "Ix_BrakeDrainValveFaulty",
+   "tag_symbol": "io::tag::Xx_BrakeDrainValveFaulty",
+   "tag": null,
+   "cond": "BrakeValveSupervisionEnabled",
+   "cls": "signals::SInputAndStatus",
+   "cpp_type": "bool",
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:59"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "input",
+   "member": "Ix_SafetySystemBrakeAppliedEPitchActivate",
+   "tag_symbol": "io::tag::Xx_SafetySystemBrakeAppliedEPitchActivate",
+   "tag": null,
+   "cond": "BrakeEPitchBySafetyEnabled",
+   "cls": "dao::input",
+   "cpp_type": "bool",
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:69"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "input",
+   "member": "Ix_SafetySystemBrakeApplyAllowed",
+   "tag_symbol": "io::tag::Xx_SafetySystemBrakeApplyAllowed",
+   "tag": null,
+   "cond": "BrakeApplyAllowedInterfaceUpdated",
+   "cls": "dao::input",
+   "cpp_type": "bool",
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:76"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "input",
+   "member": "Ix_SafetySystemBrakeApplyFailReason",
+   "tag_symbol": "io::tag::Xx_SafetySystemBrakeApplyFailReason",
+   "tag": null,
+   "cond": "BrakeApplyAllowedInterfaceUpdated",
+   "cls": "dao::input",
+   "cpp_type": "unsigned int",
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:77"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "input",
+   "member": "Ix_BrakeRotorSpeedTooHigh",
+   "tag_symbol": "io::tag::Xx_BrakeRotorSpeedTooHigh",
+   "tag": null,
+   "cond": "!(BrakeApplyAllowedInterfaceUpdated)",
+   "cls": "dao::input",
+   "cpp_type": "bool",
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:79"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "input",
+   "member": "Ix_SafetySystemBrakeReleaseAllowed",
+   "tag_symbol": "io::tag::Xx_SafetySystemBrakeReleaseAllowed",
+   "tag": null,
+   "cond": "BrakeReleaseAllowedInterfaceUpdated",
+   "cls": "dao::input",
+   "cpp_type": "bool",
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:87"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "input",
+   "member": "Ix_SafetySystemBrakeReleaseFailReason",
+   "tag_symbol": "io::tag::Xx_SafetySystemBrakeReleaseFailReason",
+   "tag": null,
+   "cond": "BrakeReleaseAllowedInterfaceUpdated",
+   "cls": "dao::input",
+   "cpp_type": "unsigned int",
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:88"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "input",
+   "member": "Ix_RotorLockSystemPosition",
+   "tag_symbol": "io::tag::Xx_RotorLockSystemPosition",
+   "tag": null,
+   "cond": "RotorLockFeedbackSignalAvailable",
+   "cls": "signals::SInputAndStatus",
+   "cpp_type": "int",
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:106"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "output",
+   "member": "Ox_SafetySystemBrakeManualControlRequest",
+   "tag_symbol": "io::tag::Xx_SafetySystemBrakeManualControlRequest",
+   "tag": null,
+   "cond": "SafetyProtocolInterface && BrakeApplyProtocolInterfaceUpdated",
+   "cls": "dao::output",
+   "cpp_type": "bool",
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:110"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "output",
+   "member": "Ox_SafetySystemBrakeApplyRequest",
+   "tag_symbol": "io::tag::Xx_SafetySystemBrakeApplyRequest",
+   "tag": null,
+   "cond": "SafetyProtocolInterface && BrakeApplyProtocolInterfaceUpdated",
+   "cls": "dao::output",
+   "cpp_type": "bool",
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:111"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "output",
+   "member": "Ox_SafetySystemBrakeApplyValve1ManualOpenRequest",
+   "tag_symbol": "io::tag::Xx_SafetySystemBrakeApplyValve1ManualOpenRequest",
+   "tag": null,
+   "cond": "SafetyProtocolInterface && BrakeApplyProtocolInterfaceUpdated",
+   "cls": "dao::output",
+   "cpp_type": "bool",
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:112"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "output",
+   "member": "Ox_SafetySystemBrakeApplyValve2ManualOpenRequest",
+   "tag_symbol": "io::tag::Xx_SafetySystemBrakeApplyValve2ManualOpenRequest",
+   "tag": null,
+   "cond": "SafetyProtocolInterface && BrakeApplyProtocolInterfaceUpdated",
+   "cls": "dao::output",
+   "cpp_type": "bool",
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:114"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "output",
+   "member": "Ox_SafetySystemBrakeDrainValveManualOpenRequest",
+   "tag_symbol": "io::tag::Xx_SafetySystemBrakeDrainValveManualOpenRequest",
+   "tag": null,
+   "cond": "SafetyProtocolInterface && BrakeApplyProtocolInterfaceUpdated",
+   "cls": "dao::output",
+   "cpp_type": "bool",
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:116"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "output",
+   "member": "Ox_BrakeApplyValve1Open",
+   "tag_symbol": "io::tag::Xx_BrakeApplyValve1Open",
+   "tag": null,
+   "cond": "!(SafetyProtocolInterface && BrakeApplyProtocolInterfaceUpdated)",
+   "cls": "signals::SOutputAndStatus",
+   "cpp_type": "bool",
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:120"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "output",
+   "member": "Ox_BrakeApplyValve2Open",
+   "tag_symbol": "io::tag::Xx_BrakeApplyValve2Open",
+   "tag": null,
+   "cond": "!(SafetyProtocolInterface && BrakeApplyProtocolInterfaceUpdated)",
+   "cls": "signals::SOutputAndStatus",
+   "cpp_type": "bool",
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:122"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "output",
+   "member": "Ox_BrakeDrainValveOpen",
+   "tag_symbol": "io::tag::Xx_BrakeDrainValveOpen",
+   "tag": null,
+   "cond": "!(SafetyProtocolInterface && BrakeApplyProtocolInterfaceUpdated)",
+   "cls": "signals::SOutputAndStatus",
+   "cpp_type": "bool",
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:124"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "parameter",
+   "member": "Px_BrakeReleasePressureMinLimit",
+   "tag_symbol": "tag::Px_BrakeReleasePressureMinLimit",
+   "tag": null,
+   "cond": null,
+   "cls": "dao::parameter",
+   "cpp_type": "si::pressure",
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1827"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "parameter",
+   "member": "Px_BrakeAccDrainingPressLimit",
+   "tag_symbol": "tag::Px_BrakeAccDrainingPressLimit",
+   "tag": null,
+   "cond": null,
+   "cls": "dao::parameter",
+   "cpp_type": "si::pressure",
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1828"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "parameter",
+   "member": "Px_BrakeSupplyValvePressAppliedLimit",
+   "tag_symbol": "tag::Px_BrakeSupplyValvePressAppliedLimit",
+   "tag": null,
+   "cond": null,
+   "cls": "dao::parameter",
+   "cpp_type": "si::pressure",
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1829"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "parameter",
+   "member": "Px_BrakeSupplyValvePressReleasedLimit",
+   "tag_symbol": "tag::Px_BrakeSupplyValvePressReleasedLimit",
+   "tag": null,
+   "cond": null,
+   "cls": "dao::parameter",
+   "cpp_type": "si::pressure",
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1830"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "parameter",
+   "member": "Px_BrakeSupplyValvePressHyst",
+   "tag_symbol": "tag::Px_BrakeSupplyValvePressHyst",
+   "tag": null,
+   "cond": null,
+   "cls": "dao::parameter",
+   "cpp_type": "si::pressure",
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1831"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "parameter",
+   "member": "Px_AccumulatorPressureLimitBrakeReleased",
+   "tag_symbol": "tag::Px_AccumulatorPressureLimitBrakeReleased",
+   "tag": null,
+   "cond": null,
+   "cls": "dao::parameter",
+   "cpp_type": "si::pressure",
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1832"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "parameter",
+   "member": "Px_AccumulatorPressureLimitBrakeApplied",
+   "tag_symbol": "tag::Px_AccumulatorPressureLimitBrakeApplied",
+   "tag": null,
+   "cond": null,
+   "cls": "dao::parameter",
+   "cpp_type": "si::pressure",
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1833"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "parameter",
+   "member": "Px_AccumulatorPressureHyst",
+   "tag_symbol": "tag::Px_AccumulatorPressureHyst",
+   "tag": null,
+   "cond": null,
+   "cls": "dao::parameter",
+   "cpp_type": "si::pressure",
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1834"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "parameter",
+   "member": "Px_ThermistorPressureLimit",
+   "tag_symbol": "tag::Px_ThermistorPressureLimit",
+   "tag": null,
+   "cond": null,
+   "cls": "dao::parameter",
+   "cpp_type": "si::pressure",
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1835"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "parameter",
+   "member": "Px_BrakeAccumulatorPressureMaxLimit",
+   "tag_symbol": "tag::Px_BrakeAccumulatorPressureMaxLimit",
+   "tag": null,
+   "cond": null,
+   "cls": "dao::parameter",
+   "cpp_type": "si::pressure",
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1836"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "parameter",
+   "member": "Px_BrakeAccumulatorPressureMaxLimitHyst",
+   "tag_symbol": "tag::Px_BrakeAccumulatorPressureMaxLimitHyst",
+   "tag": null,
+   "cond": null,
+   "cls": "dao::parameter",
+   "cpp_type": "si::pressure",
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1837"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "parameter",
+   "member": "Px_BrakeAccumulatorFlowRequest",
+   "tag_symbol": "tag::Px_BrakeAccumulatorFlowRequest",
+   "tag": null,
+   "cond": null,
+   "cls": "dao::parameter",
+   "cpp_type": "si::volume_flow_rate",
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1838"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "parameter",
+   "member": "Px_BrakePressureHigh",
+   "tag_symbol": "tag::Px_BrakePressureHigh",
+   "tag": null,
+   "cond": null,
+   "cls": "dao::parameter",
+   "cpp_type": "si::pressure",
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1839"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "parameter",
+   "member": "Px_BrakePressureHighHyst",
+   "tag_symbol": "tag::Px_BrakePressureHighHyst",
+   "tag": null,
+   "cond": null,
+   "cls": "dao::parameter",
+   "cpp_type": "si::pressure",
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1840"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "parameter",
+   "member": "Px_BrakePressureSupervisionTime",
+   "tag_symbol": "tag::Px_BrakePressureSupervisionTime",
+   "tag": null,
+   "cond": null,
+   "cls": "dao::parameter",
+   "cpp_type": "si::time",
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1841"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "parameter",
+   "member": "Px_PressureSupervisionTime",
+   "tag_symbol": "tag::Px_PressureSupervisionTime",
+   "tag": null,
+   "cond": null,
+   "cls": "dao::parameter",
+   "cpp_type": "si::time",
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1842"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "parameter",
+   "member": "Px_BrakeStateSettleTime",
+   "tag_symbol": "tag::Px_BrakeStateSettleTime",
+   "tag": null,
+   "cond": null,
+   "cls": "dao::parameter",
+   "cpp_type": "si::time",
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1843"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "parameter",
+   "member": "Px_BrakeThermistorTwoSignalsInstalled",
+   "tag_symbol": "tag::Px_BrakeThermistorTwoSignalsInstalled",
+   "tag": null,
+   "cond": null,
+   "cls": "dao::parameter",
+   "cpp_type": "bool",
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1844"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "parameter",
+   "member": "Px_BrakeWearIndicatorTwoSignalsInstalled",
+   "tag_symbol": "tag::Px_BrakeWearIndicatorTwoSignalsInstalled",
+   "tag": null,
+   "cond": null,
+   "cls": "dao::parameter",
+   "cpp_type": "bool",
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1845"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "parameter",
+   "member": "Px_BrakeValvesCBFeedbackInstalled",
+   "tag_symbol": "tag::Px_BrakeValvesCBFeedbackInstalled",
+   "tag": null,
+   "cond": null,
+   "cls": "dao::parameter",
+   "cpp_type": "bool",
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1846"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "parameter",
+   "member": "Px_BrakeFeedbackAppliedPress",
+   "tag_symbol": "tag::Px_BrakeFeedbackAppliedPress",
+   "tag": null,
+   "cond": null,
+   "cls": "dao::parameter",
+   "cpp_type": "si::pressure",
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1847"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "parameter",
+   "member": "Px_BrakeFeedbackAppliedPressHyst",
+   "tag_symbol": "tag::Px_BrakeFeedbackAppliedPressHyst",
+   "tag": null,
+   "cond": null,
+   "cls": "dao::parameter",
+   "cpp_type": "si::pressure",
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1848"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "parameter",
+   "member": "Px_BrakeFeedbackReleasedPress",
+   "tag_symbol": "tag::Px_BrakeFeedbackReleasedPress",
+   "tag": null,
+   "cond": null,
+   "cls": "dao::parameter",
+   "cpp_type": "si::pressure",
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1849"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "parameter",
+   "member": "Px_BrakeFeedbackReleasedPressHyst",
+   "tag_symbol": "tag::Px_BrakeFeedbackReleasedPressHyst",
+   "tag": null,
+   "cond": null,
+   "cls": "dao::parameter",
+   "cpp_type": "si::pressure",
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1850"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "parameter",
+   "member": "Px_BrakeLeakageBrakeReleaseStableTime",
+   "tag_symbol": "tag::Px_BrakeLeakageBrakeReleaseStableTime",
+   "tag": null,
+   "cond": null,
+   "cls": "dao::parameter",
+   "cpp_type": "si::time",
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1851"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "parameter",
+   "member": "Px_BrakeLeakageSlidingWindowTime",
+   "tag_symbol": "tag::Px_BrakeLeakageSlidingWindowTime",
+   "tag": null,
+   "cond": null,
+   "cls": "dao::parameter",
+   "cpp_type": "si::time",
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1852"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "parameter",
+   "member": "Px_BrakeLeakageSlidingWindowBinTime",
+   "tag_symbol": "tag::Px_BrakeLeakageSlidingWindowBinTime",
+   "tag": null,
+   "cond": null,
+   "cls": "dao::parameter",
+   "cpp_type": "si::time",
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1853"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "parameter",
+   "member": "Px_BrakeLeakageLevel1",
+   "tag_symbol": "tag::Px_BrakeLeakageLevel1",
+   "tag": null,
+   "cond": null,
+   "cls": "dao::parameter",
+   "cpp_type": "unsigned int",
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1854"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "parameter",
+   "member": "Px_BrakeLeakageLevel1Hyst",
+   "tag_symbol": "tag::Px_BrakeLeakageLevel1Hyst",
+   "tag": null,
+   "cond": null,
+   "cls": "dao::parameter",
+   "cpp_type": "unsigned int",
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1855"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "parameter",
+   "member": "Px_BrakeLeakageLevel2",
+   "tag_symbol": "tag::Px_BrakeLeakageLevel2",
+   "tag": null,
+   "cond": null,
+   "cls": "dao::parameter",
+   "cpp_type": "unsigned int",
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1856"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "parameter",
+   "member": "Px_BrakeLeakageLevel2Hyst",
+   "tag_symbol": "tag::Px_BrakeLeakageLevel2Hyst",
+   "tag": null,
+   "cond": null,
+   "cls": "dao::parameter",
+   "cpp_type": "unsigned int",
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1857"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "parameter",
+   "member": "Px_BrakeValveSupervisionEnabled",
+   "tag_symbol": "tag::Px_BrakeValveSupervisionEnabled",
+   "tag": null,
+   "cond": null,
+   "cls": "dao::parameter",
+   "cpp_type": "bool",
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1858"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "parameter",
+   "member": "Px_BrakeReleasedToggleCount",
+   "tag_symbol": "tag::Px_BrakeReleasedToggleCount",
+   "tag": null,
+   "cond": null,
+   "cls": "dao::parameter",
+   "cpp_type": "unsigned int",
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1859"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "parameter",
+   "member": "Px_BrakeReleasedToggleCountTime",
+   "tag_symbol": "tag::Px_BrakeReleasedToggleCountTime",
+   "tag": null,
+   "cond": null,
+   "cls": "dao::parameter",
+   "cpp_type": "si::time",
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1860"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "parameter",
+   "member": "Px_BrakeAppliedToggleCount",
+   "tag_symbol": "tag::Px_BrakeAppliedToggleCount",
+   "tag": null,
+   "cond": null,
+   "cls": "dao::parameter",
+   "cpp_type": "unsigned int",
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1861"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "parameter",
+   "member": "Px_BrakeAppliedToggleCountTime",
+   "tag_symbol": "tag::Px_BrakeAppliedToggleCountTime",
+   "tag": null,
+   "cond": null,
+   "cls": "dao::parameter",
+   "cpp_type": "si::time",
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1862"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "parameter",
+   "member": "Px_BrakeReleasePressStableTime",
+   "tag_symbol": "tag::Px_BrakeReleasePressStableTime",
+   "tag": null,
+   "cond": null,
+   "cls": "dao::parameter",
+   "cpp_type": "si::time",
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1863"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "parameter",
+   "member": "Px_BrakeApplyPressStableTime",
+   "tag_symbol": "tag::Px_BrakeApplyPressStableTime",
+   "tag": null,
+   "cond": null,
+   "cls": "dao::parameter",
+   "cpp_type": "si::time",
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1864"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "parameter",
+   "member": "Px_BrakeFeedbackErrorStableTime",
+   "tag_symbol": "tag::Px_BrakeFeedbackErrorStableTime",
+   "tag": null,
+   "cond": null,
+   "cls": "dao::parameter",
+   "cpp_type": "si::time",
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1865"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "parameter",
+   "member": "Px_BrakeSupplyValvePressStableTime",
+   "tag_symbol": "tag::Px_BrakeSupplyValvePressStableTime",
+   "tag": null,
+   "cond": null,
+   "cls": "dao::parameter",
+   "cpp_type": "si::time",
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1866"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "parameter",
+   "member": "Px_BrakeAccDrainingSlidingWindowBinTime",
+   "tag_symbol": "tag::Px_BrakeAccDrainingSlidingWindowBinTime",
+   "tag": null,
+   "cond": null,
+   "cls": "dao::parameter",
+   "cpp_type": "si::time",
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1867"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "parameter",
+   "member": "Px_BrakeAccDrainingMaxActivationTime",
+   "tag_symbol": "tag::Px_BrakeAccDrainingMaxActivationTime",
+   "tag": null,
+   "cond": null,
+   "cls": "dao::parameter",
+   "cpp_type": "si::time",
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1868"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "parameter",
+   "member": "Px_BrakeAccDrainingBrakeReleaseStableTime",
+   "tag_symbol": "tag::Px_BrakeAccDrainingBrakeReleaseStableTime",
+   "tag": null,
+   "cond": null,
+   "cls": "dao::parameter",
+   "cpp_type": "si::time",
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1869"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "parameter",
+   "member": "Px_BrakeAccDrainingMaxCount",
+   "tag_symbol": "tag::Px_BrakeAccDrainingMaxCount",
+   "tag": null,
+   "cond": null,
+   "cls": "dao::parameter",
+   "cpp_type": "unsigned int",
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1870"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "parameter",
+   "member": "Px_BrakeAccDrainingMaxTime",
+   "tag_symbol": "tag::Px_BrakeAccDrainingMaxTime",
+   "tag": null,
+   "cond": null,
+   "cls": "dao::parameter",
+   "cpp_type": "si::time",
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1871"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "parameter",
+   "member": "Px_BrakeEPitchBySafetyEnabled",
+   "tag_symbol": "tag::Px_BrakeEPitchBySafetyEnabled",
+   "tag": null,
+   "cond": null,
+   "cls": "dao::parameter",
+   "cpp_type": "bool",
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1872"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "parameter",
+   "member": "Px_ThermalConditionStabilizeTime",
+   "tag_symbol": "tag::Px_ThermalConditionStabilizeTime",
+   "tag": null,
+   "cond": null,
+   "cls": "dao::parameter",
+   "cpp_type": "si::time",
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1873"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "parameter",
+   "member": "Px_BrakeApplyAllowedInterfaceUpdated",
+   "tag_symbol": "tag::Px_BrakeApplyAllowedInterfaceUpdated",
+   "tag": null,
+   "cond": null,
+   "cls": "dao::parameter",
+   "cpp_type": "bool",
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1874"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "parameter",
+   "member": "Px_BrakeReleaseAllowedInterfaceUpdated",
+   "tag_symbol": "tag::Px_BrakeReleaseAllowedInterfaceUpdated",
+   "tag": null,
+   "cond": null,
+   "cls": "dao::parameter",
+   "cpp_type": "bool",
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1875"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "parameter",
+   "member": "Px_BrakeApplyErrorSupervisionType",
+   "tag_symbol": "tag::Px_BrakeApplyErrorSupervisionType",
+   "tag": null,
+   "cond": null,
+   "cls": "dao::parameter",
+   "cpp_type": "halo::string",
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1876"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "parameter",
+   "member": "Px_BrakeApplyRotorSpeedLimitationEnabled",
+   "tag_symbol": "tag::Px_BrakeApplyRotorSpeedLimitationEnabled",
+   "tag": null,
+   "cond": null,
+   "cls": "dao::parameter",
+   "cpp_type": "bool",
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1877"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "parameter",
+   "member": "Px_SafetyProtocolInterface",
+   "tag_symbol": "tag::Px_SafetyProtocolInterface",
+   "tag": null,
+   "cond": null,
+   "cls": "dao::parameter",
+   "cpp_type": "bool",
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1878"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "parameter",
+   "member": "Px_BrakeApplyProtocolInterfaceUpdated",
+   "tag_symbol": "tag::Px_BrakeApplyProtocolInterfaceUpdated",
+   "tag": null,
+   "cond": null,
+   "cls": "dao::parameter",
+   "cpp_type": "bool",
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1879"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "parameter",
+   "member": "Px_BrakeApplyMaxTime",
+   "tag_symbol": "tag::Px_BrakeApplyMaxTime",
+   "tag": null,
+   "cond": null,
+   "cls": "dao::parameter",
+   "cpp_type": "si::time",
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1880"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "parameter",
+   "member": "Px_RotorLockFeedbackSignalAvailable",
+   "tag_symbol": "tag::Px_RotorLockFeedbackSignalAvailable",
+   "tag": null,
+   "cond": null,
+   "cls": "dao::parameter",
+   "cpp_type": "bool",
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1881"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "parameter",
+   "member": "Px_BrakeManualModeReconnectTime",
+   "tag_symbol": "tag::Px_BrakeManualModeReconnectTime",
+   "tag": null,
+   "cond": null,
+   "cls": "dao::parameter",
+   "cpp_type": "si::time",
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1882"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "input",
+   "member": "Ix_WindSpeedExpMean100s",
+   "tag_symbol": "Turbine::tag::Xx_WindSpeedExpMean100s",
+   "tag": null,
+   "cond": null,
+   "cls": "dao::input",
+   "cpp_type": "si::speed",
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1893"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "input",
+   "member": "Ix_BrakeAccumulatorPress",
+   "tag_symbol": "io::tag::Xx_BrakeAccumulatorPress",
+   "tag": null,
+   "cond": null,
+   "cls": "signals::SInputAndStatus",
+   "cpp_type": "si::pressure",
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1896"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "input",
+   "member": "Ix_BrakePress",
+   "tag_symbol": "io::tag::Xx_BrakePress",
+   "tag": null,
+   "cond": null,
+   "cls": "signals::SInputAndStatus",
+   "cpp_type": "si::pressure",
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1897"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "input",
+   "member": "Ix_BrakeTestInProgress",
+   "tag_symbol": "Turbine::tag::Xx_BrakeTestInProgress",
+   "tag": null,
+   "cond": null,
+   "cls": "dao::input",
+   "cpp_type": "bool",
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1900"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "input",
+   "member": "Ix_SafetySystemBrakeApplied",
+   "tag_symbol": "io::tag::Xx_SafetySystemBrakeApplied",
+   "tag": null,
+   "cond": null,
+   "cls": "dao::input",
+   "cpp_type": "bool",
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1901"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "input",
+   "member": "Ix_BrakeManualSwitchApplied",
+   "tag_symbol": "io::tag::Xx_BrakeManualSwitchApplied",
+   "tag": null,
+   "cond": null,
+   "cls": "dao::input",
+   "cpp_type": "bool",
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1902"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "input",
+   "member": "Ix_BrakeApplyValve1Opened",
+   "tag_symbol": "io::tag::Xx_BrakeApplyValve1Opened",
+   "tag": null,
+   "cond": null,
+   "cls": "dao::input",
+   "cpp_type": "bool",
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1903"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "input",
+   "member": "Ix_BrakeApplyValve2Opened",
+   "tag_symbol": "io::tag::Xx_BrakeApplyValve2Opened",
+   "tag": null,
+   "cond": null,
+   "cls": "dao::input",
+   "cpp_type": "bool",
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1904"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "input",
+   "member": "Ix_BrakeDrainValveOpened",
+   "tag_symbol": "io::tag::Xx_BrakeDrainValveOpened",
+   "tag": null,
+   "cond": null,
+   "cls": "dao::input",
+   "cpp_type": "bool",
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1905"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "input",
+   "member": "Ix_ProdCtrlMainState",
+   "tag_symbol": "Turbine::tag::Xx_ProductionControllerMainState",
+   "tag": null,
+   "cond": null,
+   "cls": "dao::input",
+   "cpp_type": "Turbine::EProdCtrlMainState",
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1906"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "output",
+   "member": "Ox_BrakeApplyAllowed",
+   "tag_symbol": "Turbine::tag::Xx_BrakeApplyAllowed",
+   "tag": null,
+   "cond": null,
+   "cls": "dao::output",
+   "cpp_type": "bool",
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1909"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "output",
+   "member": "Ox_BrakeReleaseAllowed",
+   "tag_symbol": "Turbine::tag::Xx_BrakeReleaseAllowed",
+   "tag": "Turbine/BrakeVariant1/BrakeReleaseAllowed",
+   "cond": null,
+   "cls": "dao::output",
+   "cpp_type": "bool",
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1910"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "output",
+   "member": "Ox_ActivationCounter",
+   "tag_symbol": "tag::Xx_ActivationCounter",
+   "tag": "Turbine/BrakeVariant1/ActivationCounter",
+   "cond": null,
+   "cls": "dao::output",
+   "cpp_type": "unsigned int",
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1911"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "output",
+   "member": "Ox_BrakeAccDrainingCounter",
+   "tag_symbol": "tag::Xx_BrakeAccDrainingCounter",
+   "tag": "Turbine/BrakeVariant1/BrakeAccDrainingCounter",
+   "cond": null,
+   "cls": "dao::output",
+   "cpp_type": "unsigned int",
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1912"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "output",
+   "member": "Ox_TurbineControlBrakeApplied",
+   "tag_symbol": "tag::Xx_TurbineControlBrakeApplied",
+   "tag": "Turbine/BrakeVariant1/TurbineControlBrakeApplied",
+   "cond": null,
+   "cls": "dao::output",
+   "cpp_type": "bool",
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1913"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "output",
+   "member": "Ox_BrakeAccumulatorPressTooHigh",
+   "tag_symbol": "tag::Xx_BrakeAccumulatorPressTooHigh",
+   "tag": "Turbine/BrakeVariant1/BrakeAccumulatorPressTooHigh",
+   "cond": null,
+   "cls": "dao::output",
+   "cpp_type": "bool",
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1914"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "output",
+   "member": "Ox_RunningNumberOfSupplyValveActivations",
+   "tag_symbol": "Turbine::tag::Xx_RunningNumberOfSupplyValveActivations",
+   "tag": null,
+   "cond": null,
+   "cls": "dao::output",
+   "cpp_type": "unsigned int",
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1915"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "output",
+   "member": "Ox_RunningNumberOfBrakeAccDrainingActivations",
+   "tag_symbol": "tag::Xx_RunningNumberOfBrakeAccDrainingActivations",
+   "tag": "Turbine/BrakeVariant1/RunningNumberOfBrakeAccDrainingActivations",
+   "cond": null,
+   "cls": "dao::output",
+   "cpp_type": "unsigned int",
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1916"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "output",
+   "member": "Ox_BrakeAccDrainingActive",
+   "tag_symbol": "tag::Xx_BrakeAccDrainingActive",
+   "tag": "Turbine/BrakeVariant1/AccDrainingActive",
+   "cond": null,
+   "cls": "dao::output",
+   "cpp_type": "bool",
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1917"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "output",
+   "member": "Ox_BrakeFeedbackApplied",
+   "tag_symbol": "Turbine::tag::Xx_BrakeFeedbackApplied",
+   "tag": null,
+   "cond": null,
+   "cls": "signals::SOutputAndStatusDerived",
+   "cpp_type": "bool",
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1918"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "output",
+   "member": "Ox_BrakeFeedbackReleased",
+   "tag_symbol": "Turbine::tag::Xx_BrakeFeedbackReleased",
+   "tag": null,
+   "cond": null,
+   "cls": "signals::SOutputAndStatusDerived",
+   "cpp_type": "bool",
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1919"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "output",
+   "member": "Ox_BrakeExpectedState",
+   "tag_symbol": "tag::Xx_BrakeExpectedState",
+   "tag": "Turbine/BrakeVariant1/BrakeExpectedState",
+   "cond": null,
+   "cls": "dao::output",
+   "cpp_type": "EBrakeState",
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1920"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "output",
+   "member": "Ox_BrakeState",
+   "tag_symbol": "Turbine::tag::Xx_BrakeState",
+   "tag": "Turbine/BrakeVariant1/BrakeState",
+   "cond": null,
+   "cls": "signals::SOutputAndStatusDerived",
+   "cpp_type": "EBrakeState",
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1921"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "output",
+   "member": "Ox_BrakeApplyNotAllowedReason",
+   "tag_symbol": "tag::Xx_BrakeApplyNotAllowedReason",
+   "tag": "Turbine/BrakeVariant1/BrakeApplyNotAllowedReason",
+   "cond": null,
+   "cls": "dao::output",
+   "cpp_type": "EBrakeApplyNotAllowedReason",
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1923"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "output",
+   "member": "Ox_BrakeReleaseNotAllowedReason",
+   "tag_symbol": "tag::Xx_BrakeReleaseNotAllowedReason",
+   "tag": "Turbine/BrakeVariant1/BrakeReleaseNotAllowedReason",
+   "cond": null,
+   "cls": "dao::output",
+   "cpp_type": "EBrakeReleaseNotAllowedReason",
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1924"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "output",
+   "member": "Ox_BrakeOperationRequest",
+   "tag_symbol": "tag::Xx_BrakeOperationRequest",
+   "tag": "Turbine/BrakeVariant1/BrakeOperationRequest",
+   "cond": null,
+   "cls": "dao::output",
+   "cpp_type": "EBrakeRequest",
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1925"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "output",
+   "member": "Ox_BrakeSupplyValveOpen",
+   "tag_symbol": "io::tag::Xx_BrakeSupplyValveOpen",
+   "tag": null,
+   "cond": null,
+   "cls": "signals::SOutputAndStatus",
+   "cpp_type": "bool",
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1928"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "input",
+   "member": "Ix_MainTurbineCmd",
+   "tag_symbol": "OperationManager::tag::Xx_MainTurbineCommandOutput",
+   "tag": null,
+   "cond": null,
+   "cls": "dao::input",
+   "cpp_type": "OperationManager::EMainCommandType",
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1932"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "input",
+   "member": "Ix_MainTurbineState",
+   "tag_symbol": "OperationManager::tag::Xx_MainTurbineState",
+   "tag": null,
+   "cond": null,
+   "cls": "dao::input",
+   "cpp_type": "OperationManager::EMainStateType",
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1933"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "supervision",
+   "member": "Sx_BrakeEmergencyPitchActivated",
+   "tag_symbol": "tag::Sx_BrakeEmergencyPitchActivated",
+   "tag": null,
+   "cond": "BrakeEPitchBySafetyEnabled",
+   "cls": null,
+   "cpp_type": null,
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:70"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "supervision",
+   "member": "Sx_BrakeApplyValve1CBActivated",
+   "tag_symbol": "tag::Sx_BrakeApplyValve1CBActivated",
+   "tag": null,
+   "cond": null,
+   "cls": null,
+   "cpp_type": null,
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1982"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "supervision",
+   "member": "Sx_BrakeApplyValve2CBActivated",
+   "tag_symbol": "tag::Sx_BrakeApplyValve2CBActivated",
+   "tag": null,
+   "cond": null,
+   "cls": null,
+   "cpp_type": null,
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1983"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "supervision",
+   "member": "Sx_BrakeDrainValveCBActivated",
+   "tag_symbol": "tag::Sx_BrakeDrainValveCBActivated",
+   "tag": null,
+   "cond": null,
+   "cls": null,
+   "cpp_type": null,
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1984"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "supervision",
+   "member": "Sx_BrakeAccumulatorPressLow",
+   "tag_symbol": "tag::Sx_BrakeAccumulatorPressLow",
+   "tag": null,
+   "cond": null,
+   "cls": null,
+   "cpp_type": null,
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1985"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "supervision",
+   "member": "Sx_BrakeAccumulatorPressLowManInNacelle",
+   "tag_symbol": "tag::Sx_BrakeAccumulatorPressLowManInNacelle",
+   "tag": null,
+   "cond": null,
+   "cls": null,
+   "cpp_type": null,
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1987"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "supervision",
+   "member": "Sx_BrakeHotLowBrakePressure",
+   "tag_symbol": "tag::Sx_BrakeHotLowBrakePressure",
+   "tag": null,
+   "cond": null,
+   "cls": null,
+   "cpp_type": null,
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1989"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "supervision",
+   "member": "Sx_BrakeHotHighBrakePressure",
+   "tag_symbol": "tag::Sx_BrakeHotHighBrakePressure",
+   "tag": null,
+   "cond": null,
+   "cls": null,
+   "cpp_type": null,
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1991"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "supervision",
+   "member": "Sx_BrakeWorn",
+   "tag_symbol": "tag::Sx_BrakeWorn",
+   "tag": null,
+   "cond": null,
+   "cls": null,
+   "cpp_type": null,
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1993"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "supervision",
+   "member": "Sx_BrakeAccumulatorPressTooHigh",
+   "tag_symbol": "tag::Sx_BrakeAccumulatorPressTooHigh",
+   "tag": null,
+   "cond": null,
+   "cls": null,
+   "cpp_type": null,
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1994"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "supervision",
+   "member": "Sx_BrakePressureTooHigh",
+   "tag_symbol": "tag::Sx_BrakePressureTooHigh",
+   "tag": null,
+   "cond": null,
+   "cls": null,
+   "cpp_type": null,
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1996"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "supervision",
+   "member": "Sx_BrakeAppliedInProductionState",
+   "tag_symbol": "tag::Sx_BrakeAppliedInProductionState",
+   "tag": null,
+   "cond": null,
+   "cls": null,
+   "cpp_type": null,
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1998"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "supervision",
+   "member": "Sx_BrakeLeakageLevel1",
+   "tag_symbol": "tag::Sx_BrakeLeakageLevel1",
+   "tag": null,
+   "cond": null,
+   "cls": null,
+   "cpp_type": null,
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1999"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "supervision",
+   "member": "Sx_BrakeLeakageLevel2",
+   "tag_symbol": "tag::Sx_BrakeLeakageLevel2",
+   "tag": null,
+   "cond": null,
+   "cls": null,
+   "cpp_type": null,
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:2000"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "supervision",
+   "member": "Sx_BrakeApplyValve1Faulty",
+   "tag_symbol": "tag::Sx_BrakeApplyValve1Faulty",
+   "tag": null,
+   "cond": null,
+   "cls": null,
+   "cpp_type": null,
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:2001"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "supervision",
+   "member": "Sx_BrakeApplyValve2Faulty",
+   "tag_symbol": "tag::Sx_BrakeApplyValve2Faulty",
+   "tag": null,
+   "cond": null,
+   "cls": null,
+   "cpp_type": null,
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:2002"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "supervision",
+   "member": "Sx_BrakeDrainValveFaulty",
+   "tag_symbol": "tag::Sx_BrakeDrainValveFaulty",
+   "tag": null,
+   "cond": null,
+   "cls": null,
+   "cpp_type": null,
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:2003"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "supervision",
+   "member": "Sx_BrakeReleaseError",
+   "tag_symbol": "tag::Sx_BrakeReleaseError",
+   "tag": null,
+   "cond": null,
+   "cls": null,
+   "cpp_type": null,
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:2004"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "supervision",
+   "member": "Sx_BrakeApplyError",
+   "tag_symbol": "tag::Sx_BrakeApplyError",
+   "tag": null,
+   "cond": null,
+   "cls": null,
+   "cpp_type": null,
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:2006"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "supervision",
+   "member": "Sx_BrakeApplyError1",
+   "tag_symbol": "tag::Sx_BrakeApplyError1",
+   "tag": null,
+   "cond": null,
+   "cls": null,
+   "cpp_type": null,
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:2008"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "supervision",
+   "member": "Sx_BrakeDrainingDurationError",
+   "tag_symbol": "tag::Sx_BrakeDrainingDurationError",
+   "tag": null,
+   "cond": null,
+   "cls": null,
+   "cpp_type": null,
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:2010"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "supervision",
+   "member": "Sx_BrakeAccDrainingTooOften",
+   "tag_symbol": "tag::Sx_BrakeAccDrainingTooOften",
+   "tag": null,
+   "cond": null,
+   "cls": null,
+   "cpp_type": null,
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:2011"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "supervision",
+   "member": "Sx_BrakeAppliedTooLongTime",
+   "tag_symbol": "tag::Sx_BrakeAppliedTooLongTime",
+   "tag": null,
+   "cond": null,
+   "cls": null,
+   "cpp_type": null,
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:2013"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "gate",
+   "member": "Ox_BrakeSafetySystemAlarmDetected",
+   "tag_symbol": "tag::Xx_BrakeSafetySystemAlarmDetected",
+   "tag": null,
+   "cond": "BrakeEPitchBySafetyEnabled",
+   "cls": "gate::COutput",
+   "cpp_type": "bool",
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:66",
+   "gate": "Gx_SafetySystemAlarmDetected"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "gate",
+   "member": "Ox_BrakeApplyErrorAcousticSignallingRequest",
+   "tag_symbol": "tag::Xx_BrakeApplyErrorAcousticSignallingRequest",
+   "tag": null,
+   "cond": null,
+   "cls": "gate::COutput",
+   "cpp_type": "EAcousticSignallingRequest",
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1936",
+   "gate": "Gx_AcousticSignallingRequest"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "gate",
+   "member": "Ox_BrakePressLowAcousticSignallingRequest",
+   "tag_symbol": "tag::Xx_BrakePressLowAcousticSignallingRequest",
+   "tag": null,
+   "cond": null,
+   "cls": "gate::COutput",
+   "cpp_type": "EAcousticSignallingRequest",
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1939",
+   "gate": "Gx_AcousticSignallingRequest"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "gate",
+   "member": "Ox_BrakeHotAcousticSignallingRequest",
+   "tag_symbol": "tag::Xx_BrakeHotAcousticSignallingRequest",
+   "tag": null,
+   "cond": null,
+   "cls": "gate::COutput",
+   "cpp_type": "EAcousticSignallingRequest",
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1942",
+   "gate": "Gx_AcousticSignallingRequest"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "gate",
+   "member": "Ox_BrakeWornAcousticSignallingRequest",
+   "tag_symbol": "tag::Xx_BrakeWornAcousticSignallingRequest",
+   "tag": null,
+   "cond": null,
+   "cls": "gate::COutput",
+   "cpp_type": "EAcousticSignallingRequest",
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1945",
+   "gate": "Gx_AcousticSignallingRequest"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "gate",
+   "member": "Ox_BrakeApplyValvesCBAcousticSignallingRequest",
+   "tag_symbol": "tag::Xx_BrakeApplyValvesCBAcousticSignallingRequest",
+   "tag": null,
+   "cond": null,
+   "cls": "gate::COutput",
+   "cpp_type": "EAcousticSignallingRequest",
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1948",
+   "gate": "Gx_AcousticSignallingRequest"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "gate",
+   "member": "Ox_BrakeApplyValve1FaultyAcousticSignallingRequest",
+   "tag_symbol": "tag::Xx_BrakeApplyValve1FaultyAcousticSignallingRequest",
+   "tag": null,
+   "cond": null,
+   "cls": "gate::COutput",
+   "cpp_type": "EAcousticSignallingRequest",
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1951",
+   "gate": "Gx_AcousticSignallingRequest"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "gate",
+   "member": "Ox_BrakeApplyValve2FaultyAcousticSignallingRequest",
+   "tag_symbol": "tag::Xx_BrakeApplyValve2FaultyAcousticSignallingRequest",
+   "tag": null,
+   "cond": null,
+   "cls": "gate::COutput",
+   "cpp_type": "EAcousticSignallingRequest",
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1954",
+   "gate": "Gx_AcousticSignallingRequest"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "gate",
+   "member": "Ox_BrakeDrainValveFaultyAcousticSignallingRequest",
+   "tag_symbol": "tag::Xx_BrakeDrainValveFaultyAcousticSignallingRequest",
+   "tag": null,
+   "cond": null,
+   "cls": "gate::COutput",
+   "cpp_type": "EAcousticSignallingRequest",
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1957",
+   "gate": "Gx_AcousticSignallingRequest"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "gate",
+   "member": "Ox_BrakeApplyTimeExceededAcousticSignallingRequest",
+   "tag_symbol": "tag::Xx_BrakeApplyTimeExceededAcousticSignallingRequest",
+   "tag": null,
+   "cond": null,
+   "cls": "gate::COutput",
+   "cpp_type": "EAcousticSignallingRequest",
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1960",
+   "gate": "Gx_AcousticSignallingRequest"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "gate",
+   "member": "Ox_ModeSelectorLEDFlashingRequest",
+   "tag_symbol": "tag::Xx_BrakeModeSelectorLEDFlashingRequest",
+   "tag": null,
+   "cond": null,
+   "cls": "gate::COutput",
+   "cpp_type": "bool",
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1965",
+   "gate": "Gx_ModeSelectorLEDFlashingRequest"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "gate",
+   "member": "Ox_HydrSupplyRequest",
+   "tag_symbol": "tag::Xx_HydrSupplyRequest",
+   "tag": null,
+   "cond": null,
+   "cls": "gate::COutput",
+   "cpp_type": "bool",
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1968",
+   "gate": "Gx_HydrSupplyRequest"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "gate",
+   "member": "Ox_HydrPressMaxRequest",
+   "tag_symbol": "tag::Xx_PitchBlockHydrPressMaxRequest",
+   "tag": "HydrStation/BrakeVariant1/NormalOperation/PitchHydr/PressMax",
+   "cond": null,
+   "cls": "gate::COutput",
+   "cpp_type": "si::pressure",
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1970",
+   "gate": "Gx_HydrPressMaxRequest"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "gate",
+   "member": "Ox_HydrPressMinRequest",
+   "tag_symbol": "tag::Xx_PitchBlockHydrPressMinRequest",
+   "tag": "HydrStation/BrakeVariant1/NormalOperation/PitchHydr/PressMin",
+   "cond": null,
+   "cls": "gate::COutput",
+   "cpp_type": "si::pressure",
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1972",
+   "gate": "Gx_HydrPressMinRequest"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "gate",
+   "member": "Ox_HydrFlowMaxRequest",
+   "tag_symbol": "tag::Xx_HydrFlowMaxRequest",
+   "tag": "HydrStation/BrakeVariant1/NormalOperation/PitchHydr/FlowMax",
+   "cond": null,
+   "cls": "gate::COutput",
+   "cpp_type": "si::volume_flow_rate",
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1974",
+   "gate": "Gx_HydrFlowMaxRequest"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "gate",
+   "member": "Ox_HydrFlowMinRequest",
+   "tag_symbol": "tag::Xx_HydrFlowMinRequest",
+   "tag": "HydrStation/BrakeVariant1/NormalOperation/PitchHydr/FlowMin",
+   "cond": null,
+   "cls": "gate::COutput",
+   "cpp_type": "si::volume_flow_rate",
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1976",
+   "gate": "Gx_HydrFlowMinRequest"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "gate",
+   "member": "Ox_MotorModeAllowed",
+   "tag_symbol": "tag::Xx_MotorModeAllowed",
+   "tag": "Brake/MotorModeAllowed",
+   "cond": null,
+   "cls": "gate::COutput",
+   "cpp_type": "bool",
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1978",
+   "gate": "Gx_MotorModeAllowed"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "command",
+   "member": "ManualApplyBrakeCmd",
+   "tag_symbol": "tag::Cx_BrakeApplyBrake",
+   "tag": null,
+   "cond": null,
+   "cls": null,
+   "cpp_type": null,
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1761",
+   "source": "tag::Cix_BrakeManualCtrl"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "command",
+   "member": "ManualReleaseBrakeCmd",
+   "tag_symbol": "tag::Cx_BrakeReleaseBrake",
+   "tag": null,
+   "cond": null,
+   "cls": null,
+   "cpp_type": null,
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1762",
+   "source": "tag::Cix_BrakeManualCtrl"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "command",
+   "member": "ManualCloseSupplyValveCmd",
+   "tag_symbol": "tag::Cx_CloseBrakeSupplyValve",
+   "tag": null,
+   "cond": null,
+   "cls": null,
+   "cpp_type": null,
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1763",
+   "source": "tag::Cix_BrakeManualCtrl"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "command",
+   "member": "ManualOpenSupplyValveCmd",
+   "tag_symbol": "tag::Cx_OpenBrakeSupplyValve",
+   "tag": null,
+   "cond": null,
+   "cls": null,
+   "cpp_type": null,
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1764",
+   "source": "tag::Cix_BrakeManualCtrl"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "command",
+   "member": "ManualCloseApplyValve1Cmd",
+   "tag_symbol": "tag::Cx_CloseBrakeApplyValve1",
+   "tag": null,
+   "cond": null,
+   "cls": null,
+   "cpp_type": null,
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1766",
+   "source": "tag::Cix_BrakeManualCtrl"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "command",
+   "member": "ManualOpenApplyValve1Cmd",
+   "tag_symbol": "tag::Cx_OpenBrakeApplyValve1",
+   "tag": null,
+   "cond": null,
+   "cls": null,
+   "cpp_type": null,
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1767",
+   "source": "tag::Cix_BrakeManualCtrl"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "command",
+   "member": "ManualCloseApplyValve2Cmd",
+   "tag_symbol": "tag::Cx_CloseBrakeApplyValve2",
+   "tag": null,
+   "cond": null,
+   "cls": null,
+   "cpp_type": null,
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1768",
+   "source": "tag::Cix_BrakeManualCtrl"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "command",
+   "member": "ManualOpenApplyValve2Cmd",
+   "tag_symbol": "tag::Cx_OpenBrakeApplyValve2",
+   "tag": null,
+   "cond": null,
+   "cls": null,
+   "cpp_type": null,
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1769",
+   "source": "tag::Cix_BrakeManualCtrl"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "command",
+   "member": "ManualCloseDrainValveCmd",
+   "tag_symbol": "tag::Cx_CloseBrakeDrainValve",
+   "tag": null,
+   "cond": null,
+   "cls": null,
+   "cpp_type": null,
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1770",
+   "source": "tag::Cix_BrakeManualCtrl"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "command",
+   "member": "ManualOpenDrainValveCmd",
+   "tag_symbol": "tag::Cx_OpenBrakeDrainValve",
+   "tag": null,
+   "cond": null,
+   "cls": null,
+   "cpp_type": null,
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1771",
+   "source": "tag::Cix_BrakeManualCtrl"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "command",
+   "member": "StartAccTestValveControlCmd",
+   "tag_symbol": "tag::Cx_StartAccTestValveControl",
+   "tag": null,
+   "cond": null,
+   "cls": null,
+   "cpp_type": null,
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1774",
+   "source": "tag::Cix_BrakeManualCtrl"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "command",
+   "member": "PerformAccTestValveControlCmd",
+   "tag_symbol": "tag::Cx_PerformAccTestValveControl",
+   "tag": null,
+   "cond": null,
+   "cls": null,
+   "cpp_type": null,
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1776",
+   "source": "tag::Cix_BrakeManualCtrl"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "command",
+   "member": "StartSupplyValveTestValveControlCmd",
+   "tag_symbol": "tag::Cx_StartSupplyValveTestValveControl",
+   "tag": null,
+   "cond": null,
+   "cls": null,
+   "cpp_type": null,
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1778",
+   "source": "tag::Cix_BrakeManualCtrl"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "command",
+   "member": "StartApplyValve1TestValveControlCmd",
+   "tag_symbol": "tag::Cx_StartApplyValve1TestValveControl",
+   "tag": null,
+   "cond": null,
+   "cls": null,
+   "cpp_type": null,
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1780",
+   "source": "tag::Cix_BrakeManualCtrl"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "command",
+   "member": "StartApplyValve2TestValveControlCmd",
+   "tag_symbol": "tag::Cx_StartApplyValve2TestValveControl",
+   "tag": null,
+   "cond": null,
+   "cls": null,
+   "cpp_type": null,
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1782",
+   "source": "tag::Cix_BrakeManualCtrl"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "command",
+   "member": "StartDrainValveTestValveControlCmd",
+   "tag_symbol": "tag::Cx_StartDrainValveTestValveControl",
+   "tag": null,
+   "cond": null,
+   "cls": null,
+   "cpp_type": null,
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1784",
+   "source": "tag::Cix_BrakeManualCtrl"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "command",
+   "member": "PerformDrainValveTestValveControlCmd",
+   "tag_symbol": "tag::Cx_PerformDrainValveTestValveControl",
+   "tag": null,
+   "cond": null,
+   "cls": null,
+   "cpp_type": null,
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1786",
+   "source": "tag::Cix_BrakeManualCtrl"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "command",
+   "member": "StartRebuildPressureValveControlCmd",
+   "tag_symbol": "tag::Cx_StartRebuildPressureValveControl",
+   "tag": null,
+   "cond": null,
+   "cls": null,
+   "cpp_type": null,
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1788",
+   "source": "tag::Cix_BrakeManualCtrl"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "external-command",
+   "member": "m_ManBrakeApplyCommand",
+   "tag_symbol": "BrakeCommand::Cix_ExtCmd",
+   "tag": null,
+   "cond": null,
+   "cls": null,
+   "cpp_type": null,
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1792",
+   "group": "BrakeCommand",
+   "on": "ManualApplyBrakeCmd"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "external-command",
+   "member": "m_ManBrakeSupplyValveCommand",
+   "tag_symbol": "SupplyValveCommand::PGx_SupplyValveCommand",
+   "tag": null,
+   "cond": null,
+   "cls": null,
+   "cpp_type": null,
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1797",
+   "group": "SupplyValveCommand",
+   "on": "ManualOpenSupplyValveCmd"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "external-command",
+   "member": "m_ManBrakeApplyValve1Command",
+   "tag_symbol": "ApplyValve1Command::Cix_ExtCmd",
+   "tag": null,
+   "cond": null,
+   "cls": null,
+   "cpp_type": null,
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1802",
+   "group": "ApplyValve1Command",
+   "on": "ManualOpenApplyValve1Cmd"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "external-command",
+   "member": "m_ManBrakeApplyValve2Command",
+   "tag_symbol": "ApplyValve2Command::PGx_ApplyValve2Command",
+   "tag": null,
+   "cond": null,
+   "cls": null,
+   "cpp_type": null,
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1808",
+   "group": "ApplyValve2Command",
+   "on": "ManualOpenApplyValve2Cmd"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "external-command",
+   "member": "m_ManBrakeDrainValveCommand",
+   "tag_symbol": "DrainValveCommand::Cix_ExtCmd",
+   "tag": null,
+   "cond": null,
+   "cls": null,
+   "cpp_type": null,
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1813",
+   "group": "DrainValveCommand",
+   "on": "ManualOpenDrainValveCmd"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "oprstate",
+   "member": "m_BrakeCtrlReturnState",
+   "tag_symbol": "tag::BrakeCtrlReturnState",
+   "tag": "BrakeCtrlReturnState",
+   "cond": null,
+   "cls": null,
+   "cpp_type": null,
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1823"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "oprstate",
+   "member": "m_BrakeSupplyValveCtrlReturnState",
+   "tag_symbol": "tag::BrakeSupplyValveCtrlReturnState",
+   "tag": "BrakeSupplyValveCtrlReturnState",
+   "cond": null,
+   "cls": null,
+   "cpp_type": null,
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1824"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "oprcmd",
+   "member": "m_OprCmd",
+   "tag_symbol": "tag::SubSystemName",
+   "tag": null,
+   "cond": null,
+   "cls": null,
+   "cpp_type": null,
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1820"
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "kind": "subcomponent",
+   "member": "m_BrakeApplyAllowedRotorSpeed",
+   "tag_symbol": "CBrakeApplyAllowedRotorSpeed",
+   "tag": null,
+   "cond": "BrakeApplyRotorSpeedLimitationEnabled",
+   "cls": null,
+   "cpp_type": null,
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:102"
+  },
+  {
+   "comp": "CBrakeApplyAllowedRotorSpeed",
+   "kind": "parameter",
+   "member": "Px_GearRatio",
+   "tag_symbol": "tag::Px_GearRatio",
+   "tag": null,
+   "cond": null,
+   "cls": "dao::parameter",
+   "cpp_type": "float",
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeApplyAllowedRotorSpeed.cpp:47"
+  },
+  {
+   "comp": "CBrakeApplyAllowedRotorSpeed",
+   "kind": "parameter",
+   "member": "Px_BrakeApplyRotorSpeedMax",
+   "tag_symbol": "tag::Px_BrakeApplyRotorSpeedMax",
+   "tag": null,
+   "cond": null,
+   "cls": "dao::parameter",
+   "cpp_type": "si::angular_velocity",
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeApplyAllowedRotorSpeed.cpp:48"
+  },
+  {
+   "comp": "CBrakeApplyAllowedRotorSpeed",
+   "kind": "parameter",
+   "member": "Px_RotorSpeedMeanTime",
+   "tag_symbol": "tag::Px_RotorSpeedMeanTime",
+   "tag": null,
+   "cond": null,
+   "cls": "dao::parameter",
+   "cpp_type": "si::time",
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeApplyAllowedRotorSpeed.cpp:49"
+  },
+  {
+   "comp": "CBrakeApplyAllowedRotorSpeed",
+   "kind": "input",
+   "member": "Ix_GeneratorTachoSpeed",
+   "tag_symbol": "io::tag::Xx_GeneratorTachoSpeed",
+   "tag": null,
+   "cond": null,
+   "cls": "signals::SInputAndStatus",
+   "cpp_type": "si::angular_velocity",
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeApplyAllowedRotorSpeed.cpp:55"
+  },
+  {
+   "comp": "CBrakeApplyAllowedRotorSpeed",
+   "kind": "output",
+   "member": "Ox_RotorSpeedTooHigh",
+   "tag_symbol": "tag::Xx_RotorSpeedTooHigh",
+   "tag": "Turbine/BrakeVariant1/RotorSpeedTooHigh",
+   "cond": null,
+   "cls": "dao::output",
+   "cpp_type": "bool",
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeApplyAllowedRotorSpeed.cpp:58"
+  },
+  {
+   "comp": "CBrakeApplyAllowedRotorSpeed",
+   "kind": "output",
+   "member": "Ox_FilteredRotorSpeed",
+   "tag_symbol": "tag::Xx_FilteredRotorSpeed",
+   "tag": "Turbine/BrakeVariant1/FilteredRotorSpeed",
+   "cond": null,
+   "cls": "dao::output",
+   "cpp_type": "si::angular_velocity",
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeApplyAllowedRotorSpeed.cpp:59"
+  },
+  {
+   "comp": "CBrakeApplyAllowedRotorSpeed",
+   "kind": "output",
+   "member": "Ox_BrakeApplyRotorSpeedMax",
+   "tag_symbol": "tag::Xx_BrakeApplyRotorSpeedMax",
+   "tag": "Turbine/BrakeVariant1/BrakeApplyRotorSpeedMax",
+   "cond": null,
+   "cls": "dao::output",
+   "cpp_type": "si::angular_velocity",
+   "loc": "currentRepo/phBrakeVariant1/Source/BrakeVariant1/BrakeApplyAllowedRotorSpeed.cpp:60"
+  }
+ ],
+ "pmx": {
+  "parameters": {
+   "AccumulatorPressureLimitBrakeReleasedPx": {
+    "type": "Float",
+    "const": null,
+    "si_type": "pressure",
+    "si_unit": "bar (bar)",
+    "update": "Production",
+    "writable": "true",
+    "visible": "true",
+    "note": null
+   },
+   "AccumulatorPressureHystPx": {
+    "type": "Float",
+    "const": "2",
+    "si_type": "pressure",
+    "si_unit": "bar (bar)",
+    "update": "Production",
+    "writable": "true",
+    "visible": "true",
+    "note": null
+   },
+   "ThermistorPressureLimitPx": {
+    "type": "Float",
+    "const": "3",
+    "si_type": "pressure",
+    "si_unit": "bar (bar)",
+    "update": "Production",
+    "writable": "true",
+    "visible": "true",
+    "note": null
+   },
+   "BrakeAccumulatorPressureMaxLimitPx": {
+    "type": "Float",
+    "const": null,
+    "si_type": "pressure",
+    "si_unit": "bar (bar)",
+    "update": "Production",
+    "writable": "true",
+    "visible": "true",
+    "note": null
+   },
+   "BrakeAccumulatorPressureMaxLimitHystPx": {
+    "type": "Float",
+    "const": "2",
+    "si_type": "pressure",
+    "si_unit": "bar (bar)",
+    "update": "Production",
+    "writable": "true",
+    "visible": "true",
+    "note": null
+   },
+   "BrakePressureHighPx": {
+    "type": "Float",
+    "const": null,
+    "si_type": "pressure",
+    "si_unit": "bar (bar)",
+    "update": "Production",
+    "writable": "true",
+    "visible": "true",
+    "note": null
+   },
+   "BrakePressureHighHystPx": {
+    "type": "Float",
+    "const": "3",
+    "si_type": "pressure",
+    "si_unit": "bar (bar)",
+    "update": "Production",
+    "writable": "true",
+    "visible": "true",
+    "note": null
+   },
+   "PressureSupervisionTimePx": {
+    "type": "Float",
+    "const": "1",
+    "si_type": "time",
+    "si_unit": "second (s)",
+    "update": "Production",
+    "writable": "true",
+    "visible": "true",
+    "note": null
+   },
+   "AccumulatorPressureLimitBrakeAppliedPx": {
+    "type": "Float",
+    "const": null,
+    "si_type": "pressure",
+    "si_unit": "bar (bar)",
+    "update": "Production",
+    "writable": "true",
+    "visible": "true",
+    "note": null
+   },
+   "BrakeReleasePressureMinLimitPx": {
+    "type": "Float",
+    "const": null,
+    "si_type": "pressure",
+    "si_unit": "bar (bar)",
+    "update": "Production",
+    "writable": "true",
+    "visible": "true",
+    "note": null
+   },
+   "BrakeSupplyValvePressAppliedLimitPx": {
+    "type": "Float",
+    "const": null,
+    "si_type": "pressure",
+    "si_unit": "bar (bar)",
+    "update": "Production",
+    "writable": "true",
+    "visible": "true",
+    "note": null
+   },
+   "BrakeSupplyValvePressReleasedLimitPx": {
+    "type": "Float",
+    "const": null,
+    "si_type": "pressure",
+    "si_unit": "bar (bar)",
+    "update": "Production",
+    "writable": "true",
+    "visible": "true",
+    "note": null
+   },
+   "BrakeSupplyValvePressHystPx": {
+    "type": "Float",
+    "const": "1",
+    "si_type": "pressure",
+    "si_unit": "bar (bar)",
+    "update": "Production",
+    "writable": "true",
+    "visible": "true",
+    "note": null
+   },
+   "BrakeFeedbackAppliedPressHystPx": {
+    "type": "Float",
+    "const": "3.0",
+    "si_type": "pressure",
+    "si_unit": "bar (bar)",
+    "update": "Production",
+    "writable": "true",
+    "visible": "true",
+    "note": null
+   },
+   "BrakeFeedbackAppliedPressPx": {
+    "type": "Float",
+    "const": null,
+    "si_type": "pressure",
+    "si_unit": "bar (bar)",
+    "update": "Production",
+    "writable": "true",
+    "visible": "true",
+    "note": null
+   },
+   "BrakeFeedbackReleasedPressPx": {
+    "type": "Float",
+    "const": "1.7",
+    "si_type": "pressure",
+    "si_unit": "bar (bar)",
+    "update": "Production",
+    "writable": "true",
+    "visible": "true",
+    "note": null
+   },
+   "BrakeFeedbackReleasedPressHystPx": {
+    "type": "Float",
+    "const": "0.2",
+    "si_type": "pressure",
+    "si_unit": "bar (bar)",
+    "update": "Production",
+    "writable": "true",
+    "visible": "true",
+    "note": null
+   },
+   "BrakeThermistorTwoSignalsInstalledPx": {
+    "type": "Boolean",
+    "const": null,
+    "si_type": null,
+    "si_unit": null,
+    "update": "Upgrade",
+    "writable": "true",
+    "visible": "true",
+    "note": null
+   },
+   "BrakeWearIndicatorTwoSignalsInstalledPx": {
+    "type": "Boolean",
+    "const": null,
+    "si_type": null,
+    "si_unit": null,
+    "update": "Upgrade",
+    "writable": "true",
+    "visible": "true",
+    "note": null
+   },
+   "BrakeValvesCBFeedbackInstalledPx": {
+    "type": "Boolean",
+    "const": null,
+    "si_type": null,
+    "si_unit": null,
+    "update": "Upgrade",
+    "writable": "true",
+    "visible": "true",
+    "note": null
+   },
+   "BrakeAccDrainingPressLimitPx": {
+    "type": "Float",
+    "const": null,
+    "si_type": "pressure",
+    "si_unit": "bar (bar)",
+    "update": "Production",
+    "writable": "true",
+    "visible": "true",
+    "note": null
+   },
+   "BrakeLeakageSlidingWindowTimePx": {
+    "type": "Float",
+    "const": "3600",
+    "si_type": "time",
+    "si_unit": "second (s)",
+    "update": "Production",
+    "writable": "true",
+    "visible": "true",
+    "note": null
+   },
+   "BrakeLeakageLevel1Px": {
+    "type": "Integer",
+    "const": "50",
+    "si_type": null,
+    "si_unit": null,
+    "update": "Production",
+    "writable": "true",
+    "visible": "true",
+    "note": null
+   },
+   "BrakeLeakageLevel2Px": {
+    "type": "Integer",
+    "const": "60",
+    "si_type": null,
+    "si_unit": null,
+    "update": "Production",
+    "writable": "true",
+    "visible": "true",
+    "note": null
+   },
+   "BrakeValveSupervisionEnabledPx": {
+    "type": "Boolean",
+    "const": null,
+    "si_type": null,
+    "si_unit": null,
+    "update": "Upgrade",
+    "writable": "true",
+    "visible": "true",
+    "note": null
+   },
+   "BrakeReleasedToggleCountPx": {
+    "type": "Integer",
+    "const": "2",
+    "si_type": null,
+    "si_unit": null,
+    "update": "Production",
+    "writable": "true",
+    "visible": "true",
+    "note": null
+   },
+   "BrakeReleasedToggleCountTimePx": {
+    "type": "Float",
+    "const": "60",
+    "si_type": "time",
+    "si_unit": "second (s)",
+    "update": "Production",
+    "writable": "true",
+    "visible": "true",
+    "note": null
+   },
+   "BrakeAppliedToggleCountPx": {
+    "type": "Integer",
+    "const": "5",
+    "si_type": null,
+    "si_unit": null,
+    "update": "Production",
+    "writable": "true",
+    "visible": "true",
+    "note": null
+   },
+   "BrakeAppliedToggleCountTimePx": {
+    "type": "Float",
+    "const": "60",
+    "si_type": "time",
+    "si_unit": "second (s)",
+    "update": "Production",
+    "writable": "true",
+    "visible": "true",
+    "note": null
+   },
+   "BrakeLeakageLevel1HystPx": {
+    "type": "Integer",
+    "const": "1",
+    "si_type": null,
+    "si_unit": null,
+    "update": "Production",
+    "writable": "true",
+    "visible": "true",
+    "note": null
+   },
+   "BrakeLeakageLevel2HystPx": {
+    "type": "Integer",
+    "const": "30",
+    "si_type": null,
+    "si_unit": null,
+    "update": "Production",
+    "writable": "true",
+    "visible": "true",
+    "note": null
+   },
+   "BrakeLeakageBrakeReleaseStableTimePx": {
+    "type": "Float",
+    "const": "60",
+    "si_type": "time",
+    "si_unit": "second (s)",
+    "update": "Production",
+    "writable": "true",
+    "visible": "true",
+    "note": null
+   },
+   "BrakeLeakageSlidingWindowBinTimePx": {
+    "type": "Float",
+    "const": "60",
+    "si_type": "time",
+    "si_unit": "second (s)",
+    "update": "Production",
+    "writable": "true",
+    "visible": "true",
+    "note": null
+   },
+   "BrakeApplyPressStableTimePx": {
+    "type": "Float",
+    "const": "3",
+    "si_type": "time",
+    "si_unit": "second (s)",
+    "update": "Production",
+    "writable": "true",
+    "visible": "true",
+    "note": null
+   },
+   "BrakeReleasePressStableTimePx": {
+    "type": "Float",
+    "const": "8",
+    "si_type": "time",
+    "si_unit": "second (s)",
+    "update": "Production",
+    "writable": "true",
+    "visible": "true",
+    "note": null
+   },
+   "BrakeFeedbackErrorStableTimePx": {
+    "type": "Float",
+    "const": "3",
+    "si_type": "time",
+    "si_unit": "second (s)",
+    "update": "Production",
+    "writable": "true",
+    "visible": "true",
+    "note": null
+   },
+   "BrakeSupplyValvePressStableTimePx": {
+    "type": "Float",
+    "const": "1",
+    "si_type": "time",
+    "si_unit": "second (s)",
+    "update": "Production",
+    "writable": "true",
+    "visible": "true",
+    "note": null
+   },
+   "BrakeAccDrainingMaxActivationTimePx": {
+    "type": "Float",
+    "const": "360",
+    "si_type": "time",
+    "si_unit": "second (s)",
+    "update": "Production",
+    "writable": "true",
+    "visible": "true",
+    "note": null
+   },
+   "BrakeAccDrainingMaxCountPx": {
+    "type": "Integer",
+    "const": "3",
+    "si_type": null,
+    "si_unit": null,
+    "update": "Production",
+    "writable": "true",
+    "visible": "true",
+    "note": null
+   },
+   "BrakeAccDrainingSlidingWindowBinTimePx": {
+    "type": "Float",
+    "const": "60",
+    "si_type": "time",
+    "si_unit": "second (s)",
+    "update": "Production",
+    "writable": "true",
+    "visible": "true",
+    "note": null
+   },
+   "BrakeAccDrainingMaxTimePx": {
+    "type": "Float",
+    "const": "30",
+    "si_type": "time",
+    "si_unit": "second (s)",
+    "update": "Production",
+    "writable": "true",
+    "visible": "true",
+    "note": null
+   },
+   "BrakeAccDrainingBrakeReleaseStableTimePx": {
+    "type": "Float",
+    "const": "60",
+    "si_type": "time",
+    "si_unit": "second (s)",
+    "update": "Production",
+    "writable": "true",
+    "visible": "true",
+    "note": null
+   },
+   "BrakePressureSupervisionTimePx": {
+    "type": "Float",
+    "const": "1",
+    "si_type": "time",
+    "si_unit": "second (s)",
+    "update": "Production",
+    "writable": "true",
+    "visible": "true",
+    "note": null
+   },
+   "ThermalConditionStabilizeTimePx": {
+    "type": "Float",
+    "const": "1",
+    "si_type": "time",
+    "si_unit": "hour (h)",
+    "update": "Production",
+    "writable": "true",
+    "visible": "true",
+    "note": null
+   },
+   "BrakeEPitchBySafetyEnabledPx": {
+    "type": "Boolean",
+    "const": null,
+    "si_type": null,
+    "si_unit": null,
+    "update": "Production",
+    "writable": "true",
+    "visible": "true",
+    "note": null
+   },
+   "BrakeApplyAllowedInterfaceUpdatedPx": {
+    "type": "Boolean",
+    "const": null,
+    "si_type": null,
+    "si_unit": null,
+    "update": "Production",
+    "writable": "true",
+    "visible": "true",
+    "note": null
+   },
+   "SignalFaultDelayPx": {
+    "type": "Float",
+    "const": "30",
+    "si_type": "time",
+    "si_unit": "second (s)",
+    "update": "Production",
+    "writable": "true",
+    "visible": "true",
+    "note": null
+   },
+   "BrakeApplyErrorSupervisionTypePx": {
+    "type": "SupervisionType",
+    "const": null,
+    "si_type": null,
+    "si_unit": null,
+    "update": "Production",
+    "writable": "true",
+    "visible": "true",
+    "note": null
+   },
+   "BrakeStateSettleTimePx": {
+    "type": "Float",
+    "const": "5",
+    "si_type": "time",
+    "si_unit": "second (s)",
+    "update": "Production",
+    "writable": "true",
+    "visible": "true",
+    "note": null
+   },
+   "GearRatioPx": {
+    "type": "Float",
+    "const": "={P,\"a67cbb4c-465c-4af4-a8e9-84d275674001\",[Turbine.BrakeVariant1.HelperParameters.GearRatioValue]}",
+    "si_type": null,
+    "si_unit": null,
+    "update": "Production",
+    "writable": "true",
+    "visible": "true",
+    "note": null
+   },
+   "BrakeApplyRotorSpeedLimitationEnabledPx": {
+    "type": "Boolean",
+    "const": "false",
+    "si_type": null,
+    "si_unit": null,
+    "update": "Upgrade",
+    "writable": "true",
+    "visible": "true",
+    "note": "TODO: create relation table for this parameter based on the helper"
+   },
+   "RotorSpeedMeanTimePx": {
+    "type": "Float",
+    "const": "20",
+    "si_type": "time",
+    "si_unit": "second (s)",
+    "update": "Production",
+    "writable": "true",
+    "visible": "true",
+    "note": null
+   },
+   "BrakeApplyRotorSpeedMaxPx": {
+    "type": "Float",
+    "const": "0.5",
+    "si_type": "angular_velocity",
+    "si_unit": "rounds per minute (rpm)",
+    "update": "Production",
+    "writable": "true",
+    "visible": "true",
+    "note": null
+   },
+   "BrakeReleaseAllowedInterfaceUpdatedPx": {
+    "type": "Boolean",
+    "const": null,
+    "si_type": null,
+    "si_unit": null,
+    "update": "Upgrade",
+    "writable": "true",
+    "visible": "true",
+    "note": null
+   },
+   "SafetyProtocolInterfacePx": {
+    "type": "Boolean",
+    "const": null,
+    "si_type": null,
+    "si_unit": null,
+    "update": "Upgrade",
+    "writable": "true",
+    "visible": "true",
+    "note": null
+   },
+   "BrakeApplyProtocolInterfaceUpdatedPx": {
+    "type": "Boolean",
+    "const": null,
+    "si_type": null,
+    "si_unit": null,
+    "update": "Upgrade",
+    "writable": "true",
+    "visible": "true",
+    "note": null
+   },
+   "BrakeAccumulatorFlowRequestPx": {
+    "type": "Float",
+    "const": "20",
+    "si_type": "volume_flow_rate",
+    "si_unit": "liter per minute (L/min)",
+    "update": "Production",
+    "writable": "true",
+    "visible": "true",
+    "note": null
+   },
+   "BrakeApplyMaxTimePx": {
+    "type": "Float",
+    "const": "60",
+    "si_type": "time",
+    "si_unit": "minute (min)",
+    "update": "Production",
+    "writable": "true",
+    "visible": "true",
+    "note": null
+   },
+   "RotorLockFeedbackSignalAvailablePx": {
+    "type": "Boolean",
+    "const": null,
+    "si_type": null,
+    "si_unit": null,
+    "update": "Upgrade",
+    "writable": "true",
+    "visible": "true",
+    "note": null
+   },
+   "BrakeManualModeReconnectTimePx": {
+    "type": "Float",
+    "const": "2.0",
+    "si_type": "time",
+    "si_unit": "second (s)",
+    "update": "Idle",
+    "writable": "true",
+    "visible": "true",
+    "note": null
+   }
+  },
+  "relations": [
+   {
+    "name": "BrakeVariant1Installed",
+    "columns": [
+     "BrakeType",
+     "BrakeVariant1Installed"
+    ],
+    "rows": [
+     [
+      "={\"Variant 0\"},{\"Variant 3\"}",
+      "{\"NotInstalled\"}"
+     ],
+     [
+      "{\"Variant 1\"}",
+      "{\"Installed\"}"
+     ],
+     [
+      "{\"Variant 2\"}",
+      "{\"NotInstalled\"}"
+     ]
+    ]
+   },
+   {
+    "name": "TurbineType",
+    "columns": [
+     "Platform",
+     "TurbineType",
+     "NominalFrequency",
+     "BrakeReleasePressureMinLimitPx",
+     "BrakeSupplyValvePressAppliedLimitPx",
+     "BrakeSupplyValvePressReleasedLimitPx",
+     "AccumulatorPressureLimitBrakeReleasedPx",
+     "AccumulatorPressureLimitBrakeAppliedPx",
+     "BrakeAccumulatorPressureMaxLimitPx",
+     "BrakePressureHighPx",
+     "BrakeFeedbackAppliedPressPx",
+     "BrakeAccDrainingPressLimitPx"
+    ],
+    "rows": [
+     [
+      "{\"V112_3MW\"}",
+      "={\"V105\"},{\"V112\"},{\"V117\"},{\"V126\"},{\"V136\"}",
+      "=*",
+      "70",
+      "80",
+      "88",
+      "80",
+      "71.5",
+      "100",
+      "90",
+      "71",
+      "89"
+     ],
+     [
+      "{\"8MW\"}",
+      "={\"V164\"},{\"V174\"}",
+      "=*",
+      "130",
+      "148",
+      "188",
+      "170",
+      "140",
+      "200",
+      "165",
+      "140",
+      "189"
+     ],
+     [
+      "{\"2MW\"}",
+      "={\"V90\"},{\"V100\"},{\"V110\"}",
+      "=*",
+      "60",
+      "68",
+      "73",
+      "68",
+      "60",
+      "95",
+      "77",
+      "60",
+      "74"
+     ],
+     [
+      "{\"2MW\"}",
+      "{\"V80\"}",
+      "=*",
+      "=*",
+      "=*",
+      "=*",
+      "=*",
+      "=*",
+      "=*",
+      "=*",
+      "=*",
+      "=*"
+     ],
+     [
+      "{\"V90_3MW\"}",
+      "=*",
+      "=*",
+      "=*",
+      "=*",
+      "=*",
+      "=*",
+      "=*",
+      "=*",
+      "=*",
+      "=*",
+      "=*"
+     ],
+     [
+      "{\"2MW\"}",
+      "={\"V116\"},{\"V120\"}",
+      "{\"50Hz\"}",
+      "45",
+      "54",
+      "62",
+      "53",
+      "45",
+      "70",
+      "65",
+      "45",
+      "60"
+     ],
+     [
+      "{\"2MW\"}",
+      "={\"V116\"},{\"V120\"}",
+      "{\"60Hz\"}",
+      "65",
+      "74",
+      "82",
+      "75",
+      "68",
+      "100",
+      "85",
+      "65",
+      "85"
+     ],
+     [
+      "{\"V112_3MW\"}",
+      "={\"V150\"},{\"V155\"},{\"V163\"},{\"V166\"}",
+      "=*",
+      "99",
+      "105",
+      "120",
+      "108",
+      "100",
+      "127",
+      "122",
+      "100",
+      "119"
+     ],
+     [
+      "{\"EnVentus\"}",
+      "={\"V150\"},{\"V162\"},{\"V172\"}",
+      "=*",
+      "72",
+      "78",
+      "98",
+      "93",
+      "71",
+      "120",
+      "90",
+      "63",
+      "90"
+     ],
+     [
+      "{\"BlueMarlin\"}",
+      "{\"V236\"}",
+      "=*",
+      "72",
+      "77",
+      "102",
+      "96",
+      "72",
+      "120",
+      "100",
+      "72",
+      "115"
+     ]
+    ]
+   },
+   {
+    "name": "BrakeThermistorTwoSignalsInstalled",
+    "columns": [
+     "BrakeThermistorTwoSignalsInstalled",
+     "BrakeThermistorTwoSignalsInstalledPx"
+    ],
+    "rows": [
+     [
+      "{\"Installed\"}",
+      "true"
+     ],
+     [
+      "{\"NotInstalled\"}",
+      "false"
+     ]
+    ]
+   },
+   {
+    "name": "BrakeWearIndicatorTwoSignalsInstalled",
+    "columns": [
+     "BrakeWearIndicatorConnection",
+     "BrakeWearIndicatorTwoSignalsInstalledPx"
+    ],
+    "rows": [
+     [
+      "={\"NotConnected\"},{\"OneSignalConnected\"}",
+      "false"
+     ],
+     [
+      "{\"TwoSignalsConnected\"}",
+      "true"
+     ]
+    ]
+   },
+   {
+    "name": "BrakeValvesCBFeedbackInstalled",
+    "columns": [
+     "BrakeValvesCBFeedbackInstalled",
+     "BrakeValvesCBFeedbackInstalledPx"
+    ],
+    "rows": [
+     [
+      "{\"Installed\"}",
+      "true"
+     ],
+     [
+      "{\"NotInstalled\"}",
+      "false"
+     ]
+    ]
+   },
+   {
+    "name": "BrakeValveSupervisionEnabled",
+    "columns": [
+     "SafetyHardware",
+     "BrakeValveSupervisionEnabledPx"
+    ],
+    "rows": [
+     [
+      "{\"Variant 6\"}",
+      "true"
+     ],
+     [
+      "={\"Variant 3\"},{\"Variant 4\"},{\"Variant 5\"}",
+      "false"
+     ]
+    ]
+   },
+   {
+    "name": "BrakeApplyAllowedInterfaceUpdated",
+    "columns": [
+     "SafetyHardware",
+     "BrakeApplyAllowedInterfaceUpdatedPx"
+    ],
+    "rows": [
+     [
+      "{\"Variant 6\"}",
+      "true"
+     ],
+     [
+      "={\"Variant 3\"},{\"Variant 4\"},{\"Variant 5\"}",
+      "false"
+     ]
+    ]
+   },
+   {
+    "name": "BrakeEPitchBySafetyEnabled",
+    "columns": [
+     "BrakeEPitchBySafetyEnabled",
+     "BrakeEPitchBySafetyEnabledPx"
+    ],
+    "rows": [
+     [
+      "{\"Enabled\"}",
+      "true"
+     ],
+     [
+      "{\"Disabled\"}",
+      "false"
+     ]
+    ]
+   },
+   {
+    "name": "BrakeApplyErrorSupervisionTypeRecommendation",
+    "columns": [
+     "SafetyHardware",
+     "BrakeApplyErrorSupervisionTypePx"
+    ],
+    "rows": [
+     [
+      "{\"Variant 6\"}",
+      "{\"AlarmMode\"}"
+     ],
+     [
+      "={\"Variant 3\"},{\"Variant 4\"},{\"Variant 5\"}",
+      "{\"WarningMode\"}"
+     ]
+    ]
+   },
+   {
+    "name": "BrakeReleaseAllowedInterfaceUpdated",
+    "columns": [
+     "SafetyHardware",
+     "BrakeReleaseAllowedInterfaceUpdatedPx"
+    ],
+    "rows": [
+     [
+      "{\"Variant 6\"}",
+      "false"
+     ],
+     [
+      "={\"Variant 3\"},{\"Variant 4\"},{\"Variant 5\"}",
+      "false"
+     ]
+    ]
+   },
+   {
+    "name": "SafetyProtocolInterface",
+    "columns": [
+     "SafetyHardware",
+     "SafetyApplicationVariant",
+     "SafetyProtocolInterfacePx"
+    ],
+    "rows": [
+     [
+      "={\"Variant 3\"},{\"Variant 4\"}",
+      "=*",
+      "false"
+     ],
+     [
+      "{\"Variant 5\"}",
+      "=*",
+      "true"
+     ],
+     [
+      "{\"Variant 6\"}",
+      "={\"Variant 2\"},{\"Variant 3\"},{\"Variant 4\"},{\"Variant 5\"},{\"Variant 6\"},{\"Variant 7\"}",
+      "true"
+     ]
+    ]
+   },
+   {
+    "name": "BrakeApplyProtocolInterfaceUpdated",
+    "columns": [
+     "SafetyHardware",
+     "SafetyApplicationVariant",
+     "BrakeApplyProtocolInterfaceUpdatedPx"
+    ],
+    "rows": [
+     [
+      "={\"Variant 3\"},{\"Variant 4\"},{\"Variant 5\"}",
+      "=*",
+      "false"
+     ],
+     [
+      "{\"Variant 6\"}",
+      "={\"Variant 2\"},{\"Variant 3\"},{\"Variant 5\"},{\"Variant 7\"}",
+      "false"
+     ],
+     [
+      "{\"Variant 6\"}",
+      "={\"Variant 4\"},{\"Variant 6\"}",
+      "true"
+     ]
+    ]
+   },
+   {
+    "name": "RotorLockSignalRecommendation",
+    "columns": [
+     "RotorLockType",
+     "RotorLockFeedbackSignalAvailablePx"
+    ],
+    "rows": [
+     [
+      "{\"Variant 1\"}",
+      "true"
+     ],
+     [
+      "=* without {\"Variant 1\"}",
+      "false"
+     ]
+    ]
+   }
+  ],
+  "helper_parameters": [
+   {
+    "name": "BrakeType",
+    "type": "VariantType"
+   },
+   {
+    "name": "TurbineType",
+    "type": "TurbineTypeType"
+   },
+   {
+    "name": "BrakeThermistorTwoSignalsInstalled",
+    "type": "InstalledNotInstalledType"
+   },
+   {
+    "name": "BrakeValvesCBFeedbackInstalled",
+    "type": "InstalledNotInstalledType"
+   },
+   {
+    "name": "BrakeWearIndicatorConnection",
+    "type": "BrakeWearIndicatorConnectionType"
+   },
+   {
+    "name": "Platform",
+    "type": "PlatformType"
+   },
+   {
+    "name": "SafetyHardware",
+    "type": "VariantType"
+   },
+   {
+    "name": "NominalFrequency",
+    "type": "NominalFrequencyType"
+   },
+   {
+    "name": "BrakeEPitchBySafetyEnabled",
+    "type": "EnabledDisabledType"
+   },
+   {
+    "name": "GearRatioValue",
+    "type": "Float"
+   },
+   {
+    "name": "SafetyApplicationVariant",
+    "type": "VariantType"
+   },
+   {
+    "name": "RotorLockType",
+    "type": "VariantType"
+   }
+  ]
+ },
+ "datamodel_yml": {
+  "alarms": {
+   "BrakeAccDrainingTooOften": {
+    "uuid": "7a23b90b-83de-49c5-65bf-27a213d49142",
+    "vmp-global-id": 5949,
+    "description": "The warning indicates that brake accumulator is drained too often.\n\nThe warning is reported if the number of brake accumulator draining is above the parameter BrakeAccDrainingMaxCount, during the time interval given by the parameter BrakeAccDrainingMaxActivationTime.\n\nThe warning can be acknowledged when the number of activation goes below the limit.\n",
+    "signals": null,
+    "parameters": [
+     "BrakeAccDrainingMaxCount",
+     "BrakeAccDrainingMaxActivationTime"
+    ],
+    "initial-type": "warning",
+    "ack-type-required": "remote",
+    "warning-timeout": "0 second",
+    "max-auto-count": 0,
+    "max-auto-period": "1 year",
+    "stabilize-period": "1 year",
+    "status": "approved",
+    "author": "jakch",
+    "summary": "Approved without inspection, but passed the test.",
+    "iec-category": "forced-outage",
+    "iec-optional-category": "brake-error",
+    "trigger-time-trace": true,
+    "paneltext": "BrakeAccDrainingTooOfte:___",
+    "logtext": "Brake Accumulator Draining Too Often",
+    "shutdown-type": "pause-slow",
+    "engineering-system": "PTR_Brk",
+    "file": "BrakeAccDrainingTooOftenSx.yml"
+   },
+   "BrakeAccumulatorPressLowManInNacelle": {
+    "uuid": "485060b2-69a8-4b99-9e4b-26d48fc1142f",
+    "vmp-global-id": 2876,
+    "description": "The alarm indicates that the Brake Accumulator Pressure drops below a certain limit, when there is personnel in the nacelle.\n\nThe alarm is raised if the Brake Accumulator Pressure (IO.BrakeAccumulatorPress) drops below the minimum pressure specified by the parameter\nAccumulatorPressureLimitBrakeReleased (used when the brake is released) or AccumulatorPressureLimitBrakeApplied (used when the brake is applied),\nfor more than the time interval given by the parameter PressureSupervisionTime.\n\nThe alarm is only monitored if no brake test is in progress (BrakeTestInProgress is false), and there is personnel in the nacelle (OperationManager.PointOfOperation is LocalNacelle).\n \nThe alarm is auto acknowledged, if the Brake Accumulator Pressure is above the AccumulatorPressureLimitBrakeReleased + AccumulatorPressureHyst (used when the brake is released) or\nAccumulatorPressureLimitBrakeApplied + AccumulatorPressureHyst (used when the brake is applied).   \n",
+    "signals": [
+     "IO.BrakeAccumulatorPress",
+     "BrakeTestInProgress",
+     "OperationManager.PointOfOperation"
+    ],
+    "parameters": [
+     "AccumulatorPressureLimitBrakeReleased",
+     "AccumulatorPressureLimitBrakeApplied",
+     "AccumulatorPressureHyst",
+     "PressureSupervisionTime"
+    ],
+    "initial-type": "alarm",
+    "ack-type-required": "auto",
+    "warning-timeout": "0 second",
+    "max-auto-count": 0,
+    "max-auto-period": "1 hour",
+    "stabilize-period": "60 second",
+    "iec-category": "forced-outage",
+    "iec-optional-category": "other-error",
+    "trigger-time-trace": true,
+    "paneltext": "BrakeAccPressLowManInNac___bar",
+    "logtext": "Brake Accumulator Pressure Low - Man in Nacelle",
+    "shutdown-type": "pause-slow",
+    "engineering-system": "HUB_Brk",
+    "file": "BrakeAccumulatorPressLowManInNacelleSx.yml"
+   },
+   "BrakeAccumulatorPressLow": {
+    "uuid": "13009889-b6dd-4b0a-973c-27f6b53e27f1",
+    "vmp-global-id": 2875,
+    "description": "The warning indicates that the Brake Accumulator Pressure drops below a certain limit.\n\nThe warning is raised if the Brake Accumulator Pressure (IO.BrakeAccumulatorPress) drops below the minimum pressure specified by the parameter\nAccumulatorPressureLimitBrakeReleased (used when the brake is released) or AccumulatorPressureLimitBrakeApplied (used when the brake is applied),\nfor more than the time interval given by the parameter PressureSupervisionTime.\n\nThe warning is only monitored if no brake test is in progress (BrakeTestInProgress is false).\n \nThe warning is auto acknowledged, if the Brake Accumulator Pressure is above the AccumulatorPressureLimitBrakeReleased + AccumulatorPressureHyst (used when the brake is released) or\nAccumulatorPressureLimitBrakeApplied + AccumulatorPressureHyst (used when the brake is applied).                \n",
+    "signals": [
+     "IO.BrakeAccumulatorPress",
+     "BrakeTestInProgress"
+    ],
+    "parameters": [
+     "AccumulatorPressureLimitBrakeReleased",
+     "AccumulatorPressureLimitBrakeApplied",
+     "AccumulatorPressureHyst",
+     "PressureSupervisionTime"
+    ],
+    "initial-type": "warning",
+    "ack-type-required": "auto",
+    "warning-timeout": "0 second",
+    "max-auto-count": 0,
+    "max-auto-period": "1 hour",
+    "stabilize-period": "60 second",
+    "iec-category": "forced-outage",
+    "iec-optional-category": "hydraulic-error",
+    "trigger-time-trace": true,
+    "paneltext": "BrakeAccumulatorPressLow___bar",
+    "logtext": "Brake Accumulator Pressure Low",
+    "shutdown-type": "pause-slow",
+    "engineering-system": "HUB_Brk",
+    "file": "BrakeAccumulatorPressLowSx.yml"
+   },
+   "BrakeAccumulatorPressSignalFault": {
+    "is-a": "SignalFaultPauseSlow",
+    "uuid": "2d2778dd-f789-47e2-b602-54b4d3337de8",
+    "vmp-global-id": 10105,
+    "description": "The failing signal is BrakeAccumulatorPress.\n",
+    "signals": [
+     "IO.BrakeAccumulatorPress"
+    ],
+    "parameters": [
+     "SignalFaultDelay"
+    ],
+    "paneltext": "BrakeAccumulatorPress",
+    "logtext": "BrakeAccumulatorPressSignalFault",
+    "engineering-system": "PTR_Brk",
+    "file": "BrakeAccumulatorPressSignalFaultSx.yml"
+   },
+   "BrakeAccumulatorPressTooHigh": {
+    "uuid": "c26e9bf5-2a67-4172-9a5a-01eea994b352",
+    "vmp-global-id": 6508,
+    "description": "This alarm is raised when the accumulator pressure is above a specified limit.\n\nThis alarm is raised if the following condition are met:\nIO.BrakeAccumulatorPress is above BrakeAccumulatorPressureMaxLimit within ThermalConditionStabilizeTime.\n\nThe alarm can be acknowledged when IO.BrakeAccumulatorPress is below BrakeAccumulatorPressureMaxLimit - BrakeAccumulatorPressureMaxLimitHyst.\n",
+    "signals": [
+     "IO.BrakeAccumulatorPress"
+    ],
+    "parameters": [
+     "BrakeAccumulatorPressureMaxLimit",
+     "ThermalConditionStabilizeTime",
+     "BrakeAccumulatorPressureMaxLimitHyst"
+    ],
+    "initial-type": "alarm",
+    "ack-type-required": "auto",
+    "warning-timeout": "0 second",
+    "max-auto-count": 4,
+    "max-auto-period": "1 day",
+    "stabilize-period": "10 second",
+    "iec-category": "forced-outage",
+    "iec-optional-category": "other-error",
+    "trigger-time-trace": true,
+    "paneltext": "BrakeAccPressTooHigh___bar",
+    "logtext": "BrakeVariant1 - BrakeAccumulatorPressTooHigh",
+    "shutdown-type": "stop-slow",
+    "engineering-system": "HUB_Brk",
+    "file": "BrakeAccumulatorPressTooHighSx.yml"
+   },
+   "BrakeAppliedInProductionState": {
+    "is-a": "Turbine.BrakeAppliedInProductionState",
+    "uuid": "90d4345f-7545-4a31-be7c-7c226981f883",
+    "description": "This alarm is raised if the brake is applied when the turbine is in or entering production.\n\nThe alarm is raised if the brake is applied either by the turbine control system or the safety system (IO.SafetySystemBrakeApplied),\nwhen the turbine is in or entering production (OperationManager.MainTurbineCommandOutput is production).\n\nThe alarm can be acknowledged if the brake is released or the OperationManager.MainTurbineCommandOutput is not production.\n",
+    "signals": [
+     "IO.SafetySystemBrakeApplied",
+     "OperationManager.MainTurbineCommandOutput"
+    ],
+    "trigger-time-trace": true,
+    "paneltext": "BrakeAppliedInProduction",
+    "engineering-system": "CHW",
+    "file": "BrakeAppliedInProductionStateSx.yml"
+   },
+   "BrakeAppliedTooLongTime": {
+    "uuid": "83634906-aefc-45cd-9a8d-09a9457adfbc",
+    "vmp-global-id": 10325,
+    "description": "This alarm is triggered when the brake has been applied for too long.\n\nFor turbines without a feedback signal from the rotor lock (RotorLockFeedbackSignalAvailable is false): This supervision will be reported when the brake has been applied for more than BrakeApplyMaxTime. This supervision is auto acknowledged when the brake is released.\n\nFor turbines with a feedback signal from the rotor lock (RotorLockFeedbackSignalAvailable is true): If the rotor lock is engaged while the brake is applied, this supervision will not be reported. However, if the rotor lock is disengaged, and the brake remain applied for enough time, this alarm will be reported.\n",
+    "signals": [
+     "BrakeApplyTimeExceededAcousticSignallingRequest"
+    ],
+    "parameters": [
+     "BrakeApplyMaxTime",
+     "RotorLockFeedbackSignalAvailable"
+    ],
+    "initial-type": "alarm",
+    "ack-type-required": "auto",
+    "warning-timeout": "0 second",
+    "max-auto-count": 0,
+    "max-auto-period": "0 second",
+    "stabilize-period": "0 second",
+    "iec-category": "forced-outage",
+    "iec-optional-category": "brake-error",
+    "trigger-time-trace": true,
+    "paneltext": "BrakeAppliedTooLongTime",
+    "logtext": "Brake Applied Too Long Time",
+    "shutdown-type": "pause-slow",
+    "engineering-system": "TCS_Hydr",
+    "file": "BrakeAppliedTooLongTimeSx.yml"
+   },
+   "BrakeApplyError1": {
+    "uuid": "c53caa5a-867d-4ff1-a413-c6ac11d27d76",
+    "vmp-global-id": 6666,
+    "description": "This alarm is reported when the brake cannot be applied\n\nThe alarm is reported when the brake has been ordered to be applied, but it is detected that it is not applied.\nThe brake is regarded as not applied when it has not been applied for BrakeFeedbackErrorStableTime, or it has left\nthe applied state BrakeAppliedToggleCount times within the last BrakeAppliedToggleCountTime.\n\nThe supervision is active when the brake has been ordered to be applied for BrakeApplyPressStableTime.\n\nThe alarm can be  acknowledged when the brake is applied and has left the the applied state\nless than BrakeAppliedToggleCount within the last BrakeAppliedToggleCountTime\n",
+    "parameters": [
+     "BrakeApplyPressStableTime",
+     "BrakeFeedbackErrorStableTime",
+     "BrakeAppliedToggleCount",
+     "BrakeAppliedToggleCountTime"
+    ],
+    "initial-type": "alarm",
+    "ack-type-required": "auto",
+    "warning-timeout": "0 second",
+    "max-auto-count": 2,
+    "max-auto-period": "1 hour",
+    "stabilize-period": "10 second",
+    "iec-category": "forced-outage",
+    "iec-optional-category": "brake-error",
+    "trigger-time-trace": true,
+    "paneltext": "Brake apply error",
+    "logtext": "BrakeVariant1 - Brake Apply Error1",
+    "shutdown-type": "stop-slow",
+    "engineering-system": "PTR_Brk",
+    "file": "BrakeApplyError1Sx.yml"
+   },
+   "BrakeApplyError": {
+    "uuid": "10f01275-5555-4739-a540-e6d621ce1ba1",
+    "vmp-global-id": 5715,
+    "description": "This warning is reported when the brake cannot be applied\n\nThe warning is reported when the brake has been ordered to be applied, but it is detected that it is not applied.\nThe brake is regarded as not applied when it has not been applied for BrakeFeedbackErrorStableTime, or it has left\nthe applied state BrakeAppliedToggleCount times within the last BrakeAppliedToggleCountTime.\n\nThe supervision is active when the brake has been ordered to be applied for BrakeApplyPressStableTime.\n\nThe warning can be  acknowledged when the brake is applied and has left the the applied state\nless than BrakeAppliedToggleCount within the last BrakeAppliedToggleCountTime\n",
+    "parameters": [
+     "BrakeApplyPressStableTime",
+     "BrakeFeedbackErrorStableTime",
+     "BrakeAppliedToggleCount",
+     "BrakeAppliedToggleCountTime"
+    ],
+    "initial-type": "warning",
+    "ack-type-required": "auto",
+    "warning-timeout": "0 second",
+    "max-auto-count": 2,
+    "max-auto-period": "1 hour",
+    "stabilize-period": "10 second",
+    "iec-category": "forced-outage",
+    "iec-optional-category": "brake-error",
+    "trigger-time-trace": true,
+    "paneltext": "Brake apply error",
+    "logtext": "BreakVariant1 - Brake Apply Error",
+    "shutdown-type": "pause-slow",
+    "engineering-system": "PTR_Brk",
+    "file": "BrakeApplyErrorSx.yml"
+   },
+   "BrakeApplyValve1CBActivated": {
+    "uuid": "bb274a33-a191-440b-b806-6476866ff75e",
+    "vmp-global-id": 2872,
+    "description": "The warning indicates that the circuit breaker to the brake apply valve 1 is opened.\n\nThe warning is raised when the circuit breaker to the brake apply valve 1 is opened (IO.BrakeApplyValve1CBOk = false), due to an error on this valve.\nThe brake can still be applied when this warning is raised.\n\nThe warning is auto acknowledged when the connection is re-established / the circuit breaker is closed (IO.BrakeApplyValve1CBOk = true).\n",
+    "signals": [
+     "IO.BrakeApplyValve1CBOk"
+    ],
+    "initial-type": "warning",
+    "ack-type-required": "auto",
+    "warning-timeout": "0 second",
+    "max-auto-count": 0,
+    "max-auto-period": "1 hour",
+    "stabilize-period": "60 second",
+    "iec-category": "forced-outage",
+    "iec-optional-category": "brake-error",
+    "trigger-time-trace": true,
+    "paneltext": "BrakeApplyValve1CBActivated",
+    "logtext": "Brake Apply Valve 1 CB Activated",
+    "shutdown-type": "pause-slow",
+    "engineering-system": "PTR_Brk",
+    "file": "BrakeApplyValve1CBActivatedSx.yml"
+   },
+   "BrakeApplyValve1Faulty": {
+    "uuid": "1351dd0d-e6a9-412e-9ad0-5b832ab3732b",
+    "vmp-global-id": 5695,
+    "description": "The alarm is reported if the safety system detects a faulty brake apply valve 1\n\nThe alarm is reported when IO.BrakeApplyValve1Faulty is true\n\nThe alarm is automatically acknowledged when IO.BrakeApplyValve1Faulty is false\n",
+    "signals": [
+     "IO.BrakeApplyValve1Faulty"
+    ],
+    "parameters": null,
+    "initial-type": "alarm",
+    "ack-type-required": "auto",
+    "warning-timeout": "0 second",
+    "max-auto-count": 3,
+    "max-auto-period": "1 hour",
+    "stabilize-period": "60 second",
+    "iec-category": "forced-outage",
+    "iec-optional-category": "brake-error",
+    "trigger-time-trace": true,
+    "paneltext": "BrakeApplyValve1Faulty",
+    "logtext": "BrakeVariant1 - Brake Apply Valve 1 Faulty",
+    "shutdown-type": "pause-slow",
+    "engineering-system": "HUB_Brk",
+    "file": "BrakeApplyValve1FaultySx.yml"
+   },
+   "BrakeApplyValve2CBActivated": {
+    "uuid": "95ec3e50-055e-40bb-a910-f95c10659d00",
+    "vmp-global-id": 2873,
+    "description": "The warning indicates that the circuit breaker to the brake apply valve 2 is opened.\n\nThe warning is raised when the circuit breaker to the brake apply valve 2 is opened (IO.BrakeApplyValve2CBOk = false), due to an error on this valve.\nThe brake can still be applied when this warning is raised.\n\nThe warning is auto acknowledged when the connection is re-established / the circuit breaker is closed (IO.BrakeApplyValve2CBOk = true).\n",
+    "signals": [
+     "IO.BrakeApplyValve2CBOk"
+    ],
+    "initial-type": "warning",
+    "ack-type-required": "auto",
+    "warning-timeout": "0 second",
+    "max-auto-count": 0,
+    "max-auto-period": "1 hour",
+    "stabilize-period": "60 second",
+    "iec-category": "forced-outage",
+    "iec-optional-category": "brake-error",
+    "trigger-time-trace": true,
+    "paneltext": "BrakeApplyValve2CBActivated",
+    "logtext": "Brake Apply Valve 2 CB Activated",
+    "shutdown-type": "pause-slow",
+    "engineering-system": "PTR_Brk",
+    "file": "BrakeApplyValve2CBActivatedSx.yml"
+   },
+   "BrakeApplyValve2Faulty": {
+    "uuid": "ebe9c237-7fbd-4139-b391-b0fa74a0773c",
+    "vmp-global-id": 5696,
+    "description": "The alarm is reported if the safety system detects a faulty brake apply valve 2\n\nThe alarm is reported when IO.BrakeApplyValve2Faulty is true\n\nThe alarm is automatically acknowledged when IO.BrakeApplyValve2Faulty is false\n",
+    "signals": [
+     "IO.BrakeApplyValve2Faulty"
+    ],
+    "parameters": null,
+    "initial-type": "alarm",
+    "ack-type-required": "auto",
+    "warning-timeout": "0 second",
+    "max-auto-count": 3,
+    "max-auto-period": "1 hour",
+    "stabilize-period": "60 second",
+    "iec-category": "forced-outage",
+    "iec-optional-category": "brake-error",
+    "trigger-time-trace": true,
+    "paneltext": "BrakeApplyValve2Faulty",
+    "logtext": "BrakeVariant1 - Brake Apply Valve 2 Faulty",
+    "shutdown-type": "pause-slow",
+    "engineering-system": "HUB_Brk",
+    "file": "BrakeApplyValve2FaultySx.yml"
+   },
+   "BrakeDrainValveCBActivated": {
+    "uuid": "cd86031a-e5a4-4691-a48d-a4fbc09c8778",
+    "vmp-global-id": 2874,
+    "description": "The warning indicates that the circuit breaker to the brake drain valve is opened.\n\nThe warning is raised when the circuit breaker to the brake drain valve is opened (IO.BrakeDrainValveCBOk = false), due to an error on this valve.\nIf the circuit breaker to the brake drain valve is opened the brake can not be released.\n\nThe warning is auto acknowledged when the connection is re-established / the circuit breaker is closed (IO.BrakeDrainValveCBOk = true).\n",
+    "signals": [
+     "IO.BrakeDrainValveCBOk"
+    ],
+    "initial-type": "warning",
+    "ack-type-required": "auto",
+    "warning-timeout": "0 second",
+    "max-auto-count": 0,
+    "max-auto-period": "1 hour",
+    "stabilize-period": "60 second",
+    "iec-category": "forced-outage",
+    "iec-optional-category": "brake-error",
+    "trigger-time-trace": true,
+    "paneltext": "BrakeDrainValveCBActivated",
+    "logtext": "Brake Apply Valve 3 CB Activated",
+    "shutdown-type": "pause-slow",
+    "engineering-system": "PTR_Brk",
+    "file": "BrakeDrainValveCBActivatedSx.yml"
+   },
+   "BrakeDrainValveFaulty": {
+    "uuid": "a90406a9-43d6-4b3f-b442-75b73964c5a3",
+    "vmp-global-id": 5697,
+    "description": "The alarm is reported if the safety system detects a faulty brake drain valve\n\nThe alarm is reported when IO.BrakeDrainValveFaulty is true\n\nThe alarm is automatically acknowledged when IO.BrakeDrainValveFaulty is false\n",
+    "signals": [
+     "IO.BrakeDrainValveFaulty"
+    ],
+    "parameters": null,
+    "initial-type": "alarm",
+    "ack-type-required": "auto",
+    "warning-timeout": "0 second",
+    "max-auto-count": 3,
+    "max-auto-period": "1 hour",
+    "stabilize-period": "60 second",
+    "iec-category": "forced-outage",
+    "iec-optional-category": "brake-error",
+    "trigger-time-trace": true,
+    "paneltext": "BrakeDrainValveFaulty",
+    "logtext": "BrakeVariant1 - Brake Drain Valve Faulty",
+    "shutdown-type": "pause-slow",
+    "engineering-system": "HUB_Brk",
+    "file": "BrakeDrainValveFaultySx.yml"
+   },
+   "BrakeDrainingDurationError": {
+    "uuid": "2ba103d7-ab74-4967-933b-5077fec919f4",
+    "vmp-global-id": 5948,
+    "description": "This alarm is raised if the brake accumulator draining is active for too long time.\n\nThe alarm is raised if the brake accumulator draining is active for time longer than parameter BrakeAccDrainingMaxTime.\n\nThe alarm can be acknowledged when brake accumulator draining is not active.\n",
+    "signals": null,
+    "parameters": [
+     "BrakeAccDrainingMaxTime"
+    ],
+    "initial-type": "alarm",
+    "ack-type-required": "remote",
+    "warning-timeout": "0 second",
+    "max-auto-count": 4,
+    "max-auto-period": "1 hour",
+    "stabilize-period": "60 second",
+    "author": "JAKCH",
+    "status": "approved",
+    "iec-category": "forced-outage",
+    "iec-optional-category": "brake-error",
+    "trigger-time-trace": true,
+    "paneltext": "BrakeDrainingDurationError",
+    "logtext": "Brake Accumulator Draining Duration Error",
+    "shutdown-type": "stop-slow",
+    "engineering-system": "HUB_Brk",
+    "file": "BrakeDrainingDurationErrorSx.yml"
+   },
+   "BrakeEmergencyPitchActivated": {
+    "uuid": "1ce60fea-a7ed-4f17-80e8-00c8e56ef96b",
+    "vmp-global-id": 6507,
+    "description": "This alarm is raised if the safety system has activated the emergency pitch because the brake has been applied for too long time.\n\nThe alarm is raised if the following conditions are met:\n1. The safety system supports the feature that activates the the E-Pitch when the break is applied for too long (BrakeEPitchBySafetyEnabled is true)\n2. The safety system has detected that the brake has been activated for too long time and therefore has activated the emergency pitch (IO.SafetySystemBrakeAppliedEPitchActivate is true).\n\nThe alarm can be acknowledged when the brake is released or has not been activated for too long (IO.SafetySystemBrakeAppliedEPitchActivate is false).\n",
+    "signals": [
+     "IO.SafetySystemBrakeAppliedEPitchActivate"
+    ],
+    "parameters": [
+     "BrakeEPitchBySafetyEnabled"
+    ],
+    "initial-type": "alarm",
+    "ack-type-required": "remote",
+    "warning-timeout": "0 second",
+    "max-auto-count": 0,
+    "max-auto-period": "0 second",
+    "stabilize-period": "0 second",
+    "iec-category": "forced-outage",
+    "iec-optional-category": "other-error",
+    "trigger-time-trace": true,
+    "paneltext": "BrakeApplyTmo-ManPitchDisabled",
+    "logtext": "BrakeVariant1 - BrakeEmergencyPitchActivated",
+    "shutdown-type": "stop-slow",
+    "engineering-system": "PTR_Brk",
+    "file": "BrakeEmergencyPitchActivatedSx.yml"
+   },
+   "BrakeHotHighBrakePressure": {
+    "uuid": "b2bf79c7-6be5-4a42-8cbd-38698bdf8db7",
+    "vmp-global-id": 2878,
+    "description": "The alarm indicates that the brake temperature is too high when the brake pressure is above a certain limit.\n  \nThe alarm is raised if the brake temperature is too high (IO.BrakeThermistorOK is false) and the brake pressure (IO.BrakePress) is above the limit given by the parameter ThermistorPressureLimit.\n\nThe alarm can be acknowledged if the brake temperature is normal (IO.BrakeThermistorOK is true).                \n",
+    "signals": [
+     "IO.BrakeThermistorOK",
+     "IO.BrakePress"
+    ],
+    "parameters": [
+     "ThermistorPressureLimit"
+    ],
+    "initial-type": "alarm",
+    "ack-type-required": "remote",
+    "warning-timeout": "0 second",
+    "max-auto-count": 4,
+    "max-auto-period": "1 hour",
+    "stabilize-period": "60 second",
+    "iec-category": "forced-outage",
+    "iec-optional-category": "other-error",
+    "trigger-time-trace": true,
+    "paneltext": "BrakeHotHighBrakePress___bar",
+    "logtext": "Brake Hot - High Brake Pressure",
+    "shutdown-type": "stop-slow",
+    "engineering-system": "HUB_Brk",
+    "file": "BrakeHotHighBrakePressureSx.yml"
+   },
+   "BrakeHotLowBrakePressure": {
+    "uuid": "7adeb90b-e3da-49c5-99bf-27f803d49442",
+    "vmp-global-id": 2877,
+    "description": "The alarm indicates that the brake temperature is too high when the brake pressure is below a certain limit.\n  \nThe alarm is raised if the brake temperature is too high (IO.BrakeThermistorOK is false) and the brake pressure (IO.BrakePress) is below or equal to the limit given by the parameter ThermistorPressureLimit.\n\nThe alarm can be acknowledged if the brake temperature is normal (IO.BrakeThermistorOK is true).              \n",
+    "signals": [
+     "IO.BrakeThermistorOK",
+     "IO.BrakePress"
+    ],
+    "parameters": [
+     "ThermistorPressureLimit"
+    ],
+    "initial-type": "alarm",
+    "ack-type-required": "remote",
+    "warning-timeout": "0 second",
+    "max-auto-count": 4,
+    "max-auto-period": "1 hour",
+    "stabilize-period": "60 second",
+    "iec-category": "forced-outage",
+    "iec-optional-category": "other-error",
+    "trigger-time-trace": true,
+    "paneltext": "BrakeHotLowBrakePressure___bar",
+    "logtext": "Brake Hot - Low Brake Pressure",
+    "shutdown-type": "stop-slow",
+    "engineering-system": "HUB_Brk",
+    "file": "BrakeHotLowBrakePressureSx.yml"
+   },
+   "BrakeLeakageLevel1": {
+    "uuid": "7fb7d5d1-f35f-4838-8de0-36fcd928fe5b",
+    "vmp-global-id": 5376,
+    "description": "The warning indicates that there is a hydraulic leakage on the brake system.\n\nThe warning is reported if the Brake supply valve (IO.BrakeSupplyValveOpen) is opened more times than parameter BrakeLeakageLevel1, during the time interval given by the parameter BrakeLeakageSlidingWindowTime.\n\nThe warning is automatically acknowledged when the number of supply valve (IO.BrakeSupplyValveOpen) openings  becomes less than (BrakeLeakageLevel1 - BrakeLeakageLevel1Hyst)\n",
+    "signals": [
+     "IO.BrakeSupplyValveOpen"
+    ],
+    "parameters": [
+     "BrakeLeakageSlidingWindowTime",
+     "BrakeLeakageLevel1",
+     "BrakeLeakageLevel1Hyst"
+    ],
+    "initial-type": "warning",
+    "ack-type-required": "auto",
+    "warning-timeout": "0 second",
+    "max-auto-count": 4,
+    "max-auto-period": "1 hour",
+    "stabilize-period": "60 second",
+    "iec-category": "forced-outage",
+    "iec-optional-category": "brake-error",
+    "trigger-time-trace": true,
+    "paneltext": "Brake hydraulic leakage",
+    "logtext": "BrakeLeakageLevel1",
+    "shutdown-type": "pause-slow",
+    "engineering-system": "HUB_Brk",
+    "file": "BrakeLeakageLevel1Sx.yml"
+   },
+   "BrakeLeakageLevel2": {
+    "uuid": "ef3ba1d1-a2b2-4283-8ebc-1dd33504aca8",
+    "vmp-global-id": 5377,
+    "description": "The alarm indicates that the hydraulic leakage on the brake system is to high.\n\nThe alarm is reported if the brake supply valve (IO.BrakeSupplyValveOpen) is opened more times than parameter BrakeLeakageLevel2, during the time interval given by the parameter BrakeLeakageSlidingWindowTime.\n\nThe alarm is automatically acknowledged when the number of supply valve (IO.BrakeSupplyValveOpen) openings  becomes less than (BrakeLeakageLevel2 - BrakeLeakageLevel2Hyst)\n",
+    "signals": [
+     "IO.BrakeSupplyValveOpen"
+    ],
+    "parameters": [
+     "BrakeLeakageSlidingWindowTime",
+     "BrakeLeakageLevel2",
+     "BrakeLeakageLevel2Hyst"
+    ],
+    "initial-type": "alarm",
+    "ack-type-required": "auto",
+    "warning-timeout": "0 second",
+    "max-auto-count": 5,
+    "max-auto-period": "1 hour",
+    "stabilize-period": "60 second",
+    "iec-category": "forced-outage",
+    "iec-optional-category": "brake-error",
+    "trigger-time-trace": true,
+    "paneltext": "Brake hydraulic leakage high",
+    "logtext": "BrakeLeakageLevel2",
+    "shutdown-type": "pause-slow",
+    "engineering-system": "HUB_Brk",
+    "file": "BrakeLeakageLevel2Sx.yml"
+   },
+   "BrakePressSignalFault": {
+    "is-a": "SignalFaultPauseSlow",
+    "uuid": "437f9d8d-1db9-467f-8cf5-4287bcd58b5d",
+    "vmp-global-id": 10106,
+    "description": "The failing signal is BrakePress.\n",
+    "signals": [
+     "IO.BrakePress"
+    ],
+    "parameters": [
+     "SignalFaultDelay"
+    ],
+    "paneltext": "BrakePress",
+    "logtext": "BrakePressSignalFault",
+    "engineering-system": "PTR_Brk",
+    "file": "BrakePressSignalFaultSx.yml"
+   },
+   "BrakePressureTooHigh": {
+    "uuid": "9726fb07-0ec8-497b-ae9d-96407e244b84",
+    "vmp-global-id": 3096,
+    "description": "The warning indicates that the Brake Pressure exceeds a certain limit.\n\nThe warning is raised if the Brake Pressure (IO.BrakePress) exceeds the limit given by the parameter BrakePressureHigh, for more than the time interval given by the parameter PressureSupervisionTime.\n\nThe warning is automatically acknowledged when the Brake Pressure (IO.BrakePress) becomes less than BrakePressureHigh - BrakePressureHighHyst.\n",
+    "signals": [
+     "IO.BrakePress"
+    ],
+    "parameters": [
+     "BrakePressureHigh",
+     "BrakePressureHighHyst",
+     "PressureSupervisionTime"
+    ],
+    "initial-type": "warning",
+    "ack-type-required": "auto",
+    "warning-timeout": "7 hour",
+    "max-auto-count": 4,
+    "max-auto-period": "1 hour",
+    "stabilize-period": "60 second",
+    "iec-category": "forced-outage",
+    "iec-optional-category": "brake-error",
+    "trigger-time-trace": true,
+    "paneltext": "BrakePressureTooHigh___bar",
+    "logtext": "Brake Pressure Too High",
+    "shutdown-type": "pause-slow",
+    "engineering-system": "HUB_Brk",
+    "file": "BrakePressureTooHighSx.yml"
+   },
+   "BrakeReleaseError": {
+    "uuid": "fb363a06-d602-4b67-9ec9-567c475714eb",
+    "vmp-global-id": 5714,
+    "description": "This alarm is reported when the brake cannot be released\n\nThe alarm is reported when the brake has been ordered to be released, but it is detected that it is not released.\nThe brake is regarded as not released when it has not been released for BrakeFeedbackErrorStableTime, or it has left\nthe released state BrakeReleasedToggleCount times within the last BrakeReleasedToggleCountTime.\n\nThe supervision is active when the brake has been ordered to be released for BrakeReleasePressStableTime.\n\nThe alarm can be  acknowledged when the brake is released and has left the the released state\nless than BrakeReleasedToggleCount within the last BrakeReleasedToggleCountTime\n",
+    "parameters": [
+     "BrakeReleasePressStableTime",
+     "BrakeFeedbackErrorStableTime",
+     "BrakeReleasedToggleCount",
+     "BrakeReleasedToggleCountTime"
+    ],
+    "initial-type": "alarm",
+    "ack-type-required": "auto",
+    "warning-timeout": "0 second",
+    "max-auto-count": 2,
+    "max-auto-period": "1 hour",
+    "stabilize-period": "10 second",
+    "iec-category": "forced-outage",
+    "iec-optional-category": "brake-error",
+    "trigger-time-trace": true,
+    "paneltext": "Brake release error",
+    "logtext": "BreakVariant1 - Brake Release Error",
+    "shutdown-type": "stop-slow",
+    "engineering-system": "PTR_Brk",
+    "file": "BrakeReleaseErrorSx.yml"
+   },
+   "BrakeSignalFault": {
+    "is-a": "Turbine.BrakeSignalFault",
+    "uuid": "a645d7d5-6dd8-4332-8bb3-bd0124e066df",
+    "description": "This supervision is raised if the status of one of the following signals is invalid:\n    - IO.BrakeApplyValve1Open\n    - IO.BrakeApplyValve2Open\n    - IO.BrakeThermistorOK\n",
+    "signals": [
+     "IO.BrakeApplyValve1Open",
+     "IO.BrakeApplyValve2Open",
+     "IO.BrakeThermistorOK"
+    ],
+    "file": "BrakeSignalFaultSx.yml"
+   },
+   "BrakeWorn": {
+    "uuid": "e5a200d7-6977-4967-953b-4073fec919f4",
+    "vmp-global-id": 2879,
+    "description": "This alarm is raised if the brake is worn.\n\nThe alarm is raised if IO.BrakeWearIndicatorOK is false.\n\nThe alarm can be acknowledged when IO.BrakeWearIndicatorOK turns true.\n",
+    "signals": [
+     "IO.BrakeWearIndicatorOK"
+    ],
+    "parameters": null,
+    "initial-type": "alarm",
+    "ack-type-required": "remote",
+    "warning-timeout": "0 second",
+    "max-auto-count": 4,
+    "max-auto-period": "1 hour",
+    "stabilize-period": "60 second",
+    "iec-category": "forced-outage",
+    "iec-optional-category": "other-error",
+    "trigger-time-trace": true,
+    "paneltext": "Brake Worn",
+    "logtext": "Brake Worn",
+    "shutdown-type": "pause-slow",
+    "engineering-system": "PTR_Brk",
+    "file": "BrakeWornSx.yml"
+   }
+  },
+  "signals": {
+   "RunningNumberOfSupplyValveActivations": {
+    "uuid": "34de08c6-86a6-432a-b883-4b437c2b5cbf",
+    "vmp-global-id": 17808,
+    "description": "Signal to indicate the number of supply valve activations.\n",
+    "signal-type": "software"
+   },
+   "BrakeApplyTimeExceededAcousticSignallingRequest": {
+    "uuid": "43dda356-b318-459a-9aca-b44404991301",
+    "vmp-global-id": 23964,
+    "description": "Signal to activate the accoustic signalling based on if the brake has been active for too long.\n",
+    "signal-type": "software"
+   }
+  },
+  "parameters": {
+   "BrakePressureHigh": {
+    "uuid": "4e8dc642-699d-4458-a3ec-c7610830a47b",
+    "description": "The brake pressure limit when monitoring the BrakePressureTooHigh warning.\n"
+   },
+   "BrakePressureHighHyst": {
+    "uuid": "8a140bdf-4819-4d01-ad23-fe558d6cb081",
+    "description": "Pressure hysteresis for the brake pressure limit when monitoring BrakePressureTooHigh warning.\n"
+   },
+   "PressureSupervisionTime": {
+    "uuid": "f57d2525-c3fa-49be-a8d6-805fa72bbd74",
+    "description": "Pressure must be detected for this time interval before the warning is reported.\n"
+   },
+   "AccumulatorPressureLimitBrakeReleased": {
+    "uuid": "fd59d11d-1b49-4dd3-8ab4-f17e03de665e",
+    "description": "Brake accumulator pressure limit for reporting the BrakeAccumulatorPressLow warning, and the BrakeAccumulatorPressLowManInNacelle alarm, when the brake is released.\n"
+   },
+   "AccumulatorPressureLimitBrakeApplied": {
+    "uuid": "1d23810e-8019-46a1-939f-9d0b934daa8d",
+    "description": "Brake accumulator pressure limit for reporting the BrakeAccumulatorPressLow warning, and the BrakeAccumulatorPressLowManInNacelle alarm, when the brake is applied.\n"
+   },
+   "AccumulatorPressureHyst": {
+    "uuid": "206a63c5-73eb-49c1-accf-6e1548604dd5",
+    "description": "Hysterisis pressure value for the parameters AccumulatorPressureLimitBrakeReleased and AccumulatorPressureLimitBrakeApplied.\n"
+   },
+   "ThermistorPressureLimit": {
+    "uuid": "66ecbf04-42bf-4080-a8d5-2a18eb03ac22",
+    "description": "The brake pressure limit used when monitoring brake temperature (brake thermistor)."
+   },
+   "BrakeAccumulatorPressureMaxLimit": {
+    "uuid": "a76b9482-34f1-4ff0-9a27-66ee95c15b9c",
+    "description": "The brake accumulator pressure limit when monitoring the BrakeAccumulatorPressTooHigh alarm.\n"
+   },
+   "BrakeAccumulatorPressureMaxLimitHyst": {
+    "uuid": "27ec04ec-db57-4095-bace-1d9ebada4a89",
+    "description": "Pressure hysteresis for the accumulator brake pressure limit when monitoring BrakeAccumulatorPressTooHigh alarm.\n"
+   },
+   "BrakeLeakageSlidingWindowTime": {
+    "uuid": "842ee5a7-be5f-4b6f-a1f5-dee11e46c8c7",
+    "description": "The sliding window time for calculating number of activation of brake supply valve.\n"
+   },
+   "BrakeLeakageLevel1": {
+    "uuid": "cc822dc8-2d05-4778-93e9-bd0eb24f9312",
+    "description": "Number of opening of brake supply valve within a sliding window level 1 (warning limit).\n"
+   },
+   "BrakeLeakageLevel1Hyst": {
+    "uuid": "aa30235b-ee5c-44c0-9016-a99ee924bd80",
+    "description": "Number of opening of brake supply valve hysteresis level 1.\n"
+   },
+   "BrakeLeakageLevel2": {
+    "uuid": "e7461948-15f5-4bf2-9a8a-a352445d5971",
+    "description": "Number of opening of brake supply valve within a sliding window level 2 (alarm limit).\n"
+   },
+   "BrakeLeakageLevel2Hyst": {
+    "uuid": "77ba6788-569a-417a-ba7f-5815e9091656",
+    "description": "Number of opening of brake supply valve hysteresis level 2.\n"
+   },
+   "BrakeFeedbackErrorStableTime": {
+    "uuid": "c5b807da-07ef-4da8-95fb-184939dbaff0",
+    "description": "Time before reporting brake feedback error\n"
+   },
+   "BrakeReleasedToggleCount": {
+    "uuid": "d557d726-f16a-4f54-b6d5-53f37ebe66fd",
+    "description": "Limit for the amount of times the brake is allowed to leave the released state\n"
+   },
+   "BrakeReleasedToggleCountTime": {
+    "uuid": "3043b516-5c83-44b3-8d15-76e66e9bcdfa",
+    "description": "Size of the sliding time window for measuring the toggle count\n"
+   },
+   "BrakeReleasePressStableTime": {
+    "uuid": "b80d669b-d0e5-4141-a4af-9bf3e8174676",
+    "description": "Time before supervisiong break release feedback\n"
+   },
+   "BrakeApplyPressStableTime": {
+    "uuid": "2d0fc7fa-58f8-44ce-9ce6-81f3a3f8f5d5",
+    "description": "Time before supervisiong break apply feedback\n"
+   },
+   "BrakeAppliedToggleCount": {
+    "uuid": "12996093-ffb0-4987-af24-71a5b30486b1",
+    "description": "Limit for the amount of times the brake is allowed to leave the applied state\n"
+   },
+   "BrakeAppliedToggleCountTime": {
+    "uuid": "e99bac0e-93eb-45c5-b57f-b8f443f34fd2",
+    "description": "Size of the sliding time window for measuring the toggle count\n",
+    "summary": "Approved without inspection, but passed the test."
+   },
+   "BrakeAccDrainingMaxTime": {
+    "uuid": "a12ba30e-14eb-25c5-a54f-b2f443f14dd2",
+    "description": "The max limit for brake accumulator draining time.\n",
+    "summary": "Approved without inspection, but passed the test."
+   },
+   "BrakeAccDrainingMaxCount": {
+    "uuid": "b23b4a0e-132b-15a5-d64e-a1f649f14fd2",
+    "description": "Limit for the amaount of times the brake accumulator is allowed to drain before the warning is reported.\n",
+    "summary": "Approved without inspection, but passed the test."
+   },
+   "BrakeAccDrainingMaxActivationTime": {
+    "uuid": "a19bbd02-67ea-42b5-d55f-f1f783f94f22",
+    "description": "Size of the sliding time window for counting the number of brake accumulator draining activation.\n",
+    "summary": "Approved without inspection, but passed the test."
+   },
+   "BrakeEPitchBySafetyEnabled": {
+    "uuid": "c6eaeb31-b702-4414-a6eb-88d16ac4d13c",
+    "description": "This parameter indicates if the feature that activates the the E-Pitch when the break is applied for too long time is supported by the safety system.\n"
+   },
+   "ThermalConditionStabilizeTime": {
+    "uuid": "f8485410-dac2-4e7f-8b97-52a46e70003e",
+    "description": "Time interval that is used to supervise the accumulator pressure.\n"
+   },
+   "SignalFaultDelay": {
+    "is-a": "Turbine.SignalFaultDelay",
+    "uuid": "f7bc49ee-9208-45d5-80db-f71eb247ad5c"
+   },
+   "BrakeApplyMaxTime": {
+    "uuid": "cecad03d-7c75-4d92-885e-ce83077dd819",
+    "description": "The max limit for brake applied time.\n"
+   },
+   "RotorLockFeedbackSignalAvailable": {
+    "uuid": "34c09a9c-6f73-4aab-b218-8de5b0672f0b",
+    "description": "This parameter indicates if the feedback signal from the rotor lock indicating its position is available.\n"
+   }
+  },
+  "logs": {
+   "BrakeApplied": {
+    "vmp-global-id": 3097,
+    "uuid": "eaa763b7-caa0-41a9-b8a2-c56c4e76c7a3",
+    "paneltext": "BrakeApplied:_Safety_Control",
+    "logtext": "Brake Applied"
+   },
+   "BrakeReleased": {
+    "vmp-global-id": 3098,
+    "uuid": "5c06be48-44eb-49d1-91cf-fa8998b8f0f1",
+    "paneltext": "BrakeReleased:_Safety_Control",
+    "logtext": "Brake Released"
+   }
+  }
+ },
+ "tests": {
+  "coverage": {
+   "BrakeApplyAllowedInterfaceUpdated": [
+    "CBrakeVariant1BrakeApplyAllowedTest",
+    "CBrakeVariant1Test"
+   ],
+   "BrakeApplyMaxTime": [
+    "CBrakeVariant1BrakeAppliedTooLongTimeTest",
+    "CBrakeVariant1Test"
+   ],
+   "BrakeApplyTimeExceededAcousticSignallingRequest": [
+    "CBrakeVariant1BrakeAppliedTooLongTimeTest",
+    "CBrakeVariant1Test"
+   ],
+   "GeneratorTachoSpeed": [
+    "CBrakeApplyAllowedRotorSpeedTest",
+    "CBrakeVariant1BrakeApplyAllowedTest",
+    "CBrakeVariant1Test"
+   ],
+   "BrakeApplyValve2Faulty": [
+    "CBrakeVariant1BrakeFaultyValvesTest",
+    "CBrakeVariant1Test"
+   ],
+   "BrakeSignalFault": [
+    "CBrakeVariant1BrakeThermistorTest",
+    "CBrakeVariant1CtrlApplyReleaseTest",
+    "CBrakeVariant1Test"
+   ],
+   "BrakeDrainValveOpened": [
+    "CBrakeVariant1CtrlApplyReleaseTest",
+    "CBrakeVariant1Test"
+   ],
+   "HydrPressMaxRequest": [
+    "CBrakeVariant1CtrlSupplyValveTest",
+    "CBrakeVariant1Test"
+   ],
+   "BrakePress": [
+    "CBrakeVariant1BrakeActualStateTest",
+    "CBrakeVariant1BrakeAppliedTooLongTimeTest",
+    "CBrakeVariant1BrakeFeedbackTest",
+    "CBrakeVariant1BrakePressureTest",
+    "CBrakeVariant1BrakeThermistorTest",
+    "CBrakeVariant1CtrlApplyReleaseTest",
+    "CBrakeVariant1Test"
+   ],
+   "BrakeApplyValve2CBActivated": [
+    "CBrakeVariant1BrakeWearAndCBTest",
+    "CBrakeVariant1Test"
+   ],
+   "SafetySystemBrakeApplyFailReason": [
+    "CBrakeVariant1BrakeApplyAllowedTest",
+    "CBrakeVariant1Test"
+   ],
+   "BrakeAccumulatorPressLowManInNacelle": [
+    "CBrakeVariant1BrakePressureTest",
+    "CBrakeVariant1Test"
+   ],
+   "BrakeWearIndicator1Ok": [
+    "CBrakeVariant1BrakeWearAndCBTest",
+    "CBrakeVariant1Test"
+   ],
+   "BrakeThermistor2Ok": [
+    "CBrakeVariant1Test"
+   ],
+   "SafetySystemBrakeReleaseFailReason": [
+    "CBrakeVariant1BrakeReleaseAllowedTest",
+    "CBrakeVariant1Test"
+   ],
+   "BrakeAccumulatorPressTooHigh": [
+    "CBrakeVariant1BrakePressureTest",
+    "CBrakeVariant1CtrlApplyReleaseTest",
+    "CBrakeVariant1Test"
+   ],
+   "BrakeAccumulatorPressSignalFault": [
+    "CBrakeVariant1BrakePressureTest",
+    "CBrakeVariant1Test"
+   ],
+   "BrakeApplyValve2Open": [
+    "CBrakeVariant1CtrlApplyReleaseTest",
+    "CBrakeVariant1CtrlSupplyValveTest",
+    "CBrakeVariant1Test"
+   ],
+   "BrakeAccumulatorPressLow": [
+    "CBrakeVariant1BrakePressureTest",
+    "CBrakeVariant1CtrlApplyReleaseTest",
+    "CBrakeVariant1Test"
+   ],
+   "BrakeApplyError": [
+    "CBrakeVariant1BrakeFeedbackTest",
+    "CBrakeVariant1Test"
+   ],
+   "BrakeLeakageLevel2": [
+    "CBrakeVariant1BrakeLeakageTest",
+    "CBrakeVariant1Test"
+   ],
+   "BrakeDrainValveFaultyAcousticSignallingRequest": [
+    "CBrakeVariant1BrakeFaultyValvesTest",
+    "CBrakeVariant1Test"
+   ],
+   "BrakeApplyValve1Faulty": [
+    "CBrakeVariant1BrakeFaultyValvesTest",
+    "CBrakeVariant1Test"
+   ],
+   "BrakeApplyValve2Opened": [
+    "CBrakeVariant1Test"
+   ],
+   "BrakeWorn": [
+    "CBrakeVariant1BrakeWearAndCBTest",
+    "CBrakeVariant1Test"
+   ],
+   "SafetyProtocolInterface": [
+    "CBrakeVariant1CtrlApplyReleaseTest",
+    "CBrakeVariant1Test"
+   ],
+   "BrakeAccumulatorPress": [
+    "CBrakeVariant1BrakeAccumulatorDrainingTest",
+    "CBrakeVariant1BrakeExpectedStateTest",
+    "CBrakeVariant1BrakeFeedbackTest",
+    "CBrakeVariant1BrakeLeakageTest",
+    "CBrakeVariant1BrakePressureTest",
+    "CBrakeVariant1CtrlApplyReleaseTest",
+    "CBrakeVariant1CtrlSupplyValveTest",
+    "CBrakeVariant1Test"
+   ],
+   "BrakeWearIndicatorOK": [
+    "CBrakeVariant1BrakeWearAndCBTest",
+    "CBrakeVariant1Test"
+   ],
+   "BrakeDrainingDurationError": [
+    "CBrakeVariant1BrakeAccumulatorDrainingTest",
+    "CBrakeVariant1Test"
+   ],
+   "BrakeOperationRequest": [
+    "CBrakeVariant1BrakeFeedbackTest",
+    "CBrakeVariant1CtrlApplyReleaseTest",
+    "CBrakeVariant1Test"
+   ],
+   "BrakeApplyErrorAcousticSignallingRequest": [
+    "CBrakeVariant1BrakeFeedbackTest",
+    "CBrakeVariant1Test"
+   ],
+   "SafetySystemBrakeReleaseAllowed": [
+    "CBrakeVariant1Test"
+   ],
+   "BrakeHotHighBrakePressure": [
+    "CBrakeVariant1BrakeThermistorTest",
+    "CBrakeVariant1Test"
+   ],
+   "SafetySystemBrakeAppliedEPitchActivate": [
+    "CBrakeVariant1BrakeApplyTimeoutTest",
+    "CBrakeVariant1Test"
+   ],
+   "BrakeDrainValveFaulty": [
+    "CBrakeVariant1BrakeFaultyValvesTest",
+    "CBrakeVariant1Test"
+   ],
+   "MotorModeAllowed": [
+    "CBrakeVariant1BrakeActualStateTest",
+    "CBrakeVariant1Test"
+   ],
+   "BrakeDrainValveOpen": [
+    "CBrakeVariant1CtrlApplyReleaseTest",
+    "CBrakeVariant1CtrlSupplyValveTest",
+    "CBrakeVariant1Test"
+   ],
+   "BrakeApplyValve1CBActivated": [
+    "CBrakeVariant1BrakeWearAndCBTest",
+    "CBrakeVariant1Test"
+   ],
+   "BrakeWornAcousticSignallingRequest": [
+    "CBrakeVariant1BrakeWearAndCBTest",
+    "CBrakeVariant1Test"
+   ],
+   "BrakePressLowAcousticSignallingRequest": [
+    "CBrakeVariant1BrakePressureTest",
+    "CBrakeVariant1Test"
+   ],
+   "MonitorLowAccPress": [
+    "CBrakeVariant1BrakePressureTest",
+    "CBrakeVariant1Test"
+   ],
+   "BrakeValveSupervisionEnabled": [
+    "CBrakeVariant1BrakeFaultyValvesTest",
+    "CBrakeVariant1Test"
+   ],
+   "ActualBrakeState": [
+    "CBrakeVariant1BrakeActualStateTest",
+    "CBrakeVariant1Test"
+   ],
+   "BrakeAppliedInProductionState": [
+    "CBrakeVariant1BrakeAppliedInProductionTest",
+    "CBrakeVariant1Test"
+   ],
+   "BrakeValvesCBFeedbackInstalled": [
+    "CBrakeVariant1BrakeWearAndCBTest",
+    "CBrakeVariant1Test"
+   ],
+   "BrakeEPitchBySafetyEnabled": [
+    "CBrakeVariant1BrakeApplyTimeoutTest",
+    "CBrakeVariant1Test"
+   ],
+   "BrakeThermistorOK": [
+    "CBrakeVariant1Test"
+   ],
+   "MainTurbineState": [
+    "CBrakeVariant1BrakeAppliedInProductionTest",
+    "CBrakeVariant1Test"
+   ],
+   "BrakeLeakageLevel1": [
+    "CBrakeVariant1BrakeLeakageTest",
+    "CBrakeVariant1Test"
+   ],
+   "BrakeFeedbackState": [
+    "CBrakeVariant1BrakeFeedbackTest",
+    "CBrakeVariant1Test"
+   ],
+   "HydrSupplyRequest": [
+    "CBrakeVariant1CtrlSupplyValveTest",
+    "CBrakeVariant1Test"
+   ],
+   "BrakeSupplyValveState": [
+    "CBrakeVariant1CtrlSupplyValveTest",
+    "CBrakeVariant1Test"
+   ],
+   "BrakeHotLowBrakePressure": [
+    "CBrakeVariant1BrakeThermistorTest",
+    "CBrakeVariant1Test"
+   ],
+   "BrakeReleaseAllowed": [
+    "CBrakeVariant1BrakeReleaseAllowedTest",
+    "CBrakeVariant1CtrlApplyReleaseTest",
+    "CBrakeVariant1Test"
+   ],
+   "ServiceMode": [
+    "CBrakeVariant1CtrlApplyReleaseTest",
+    "CBrakeVariant1Test"
+   ],
+   "SafetySystemBrakeApplyAllowed": [
+    "CBrakeVariant1Test"
+   ],
+   "SafetySystemBrakeApplyValve2ManualOpenRequest": [
+    "CBrakeVariant1CtrlApplyReleaseTest",
+    "CBrakeVariant1Test"
+   ],
+   "BrakeApplyValve1FaultyAcousticSignallingRequest": [
+    "CBrakeVariant1BrakeFaultyValvesTest",
+    "CBrakeVariant1Test"
+   ],
+   "RotorLockSystemPosition": [
+    "CBrakeVariant1BrakeAppliedTooLongTimeTest",
+    "CBrakeVariant1Test"
+   ],
+   "RunningNumberOfSupplyValveActivations": [
+    "CBrakeVariant1BrakeLeakageTest",
+    "CBrakeVariant1Test"
+   ],
+   "BrakePressSignalFault": [
+    "CBrakeVariant1BrakePressureTest",
+    "CBrakeVariant1Test"
+   ],
+   "SafetySystemBrakeApplyRequest": [
+    "CBrakeVariant1CtrlApplyReleaseTest",
+    "CBrakeVariant1Test"
+   ],
+   "AccumulatorPressureLimitBrakeApplied": [
+    "CBrakeVariant1CtrlApplyReleaseTest",
+    "CBrakeVariant1Test"
+   ],
+   "MainTurbineCmd": [
+    "CBrakeVariant1CtrlApplyReleaseTest",
+    "CBrakeVariant1Test"
+   ],
+   "RotorLockFeedbackSignalAvailable": [
+    "CBrakeVariant1BrakeAppliedTooLongTimeTest",
+    "CBrakeVariant1Test"
+   ],
+   "RunningNumberOfBrakeAccDrainingActivations": [
+    "CBrakeVariant1Test"
+   ],
+   "BrakeState": [
+    "CBrakeVariant1BrakeActualStateTest",
+    "CBrakeVariant1BrakeAppliedTooLongTimeTest",
+    "CBrakeVariant1BrakeFeedbackTest",
+    "CBrakeVariant1Test"
+   ],
+   "BrakeSupplyValveOpen": [
+    "CBrakeVariant1BrakeLeakageTest",
+    "CBrakeVariant1CtrlSupplyValveTest",
+    "CBrakeVariant1Test"
+   ],
+   "BrakeReleaseNotAllowedReason": [
+    "CBrakeVariant1BrakeReleaseAllowedTest",
+    "CBrakeVariant1Test"
+   ],
+   "BrakeApplyError1": [
+    "CBrakeVariant1BrakeFeedbackTest",
+    "CBrakeVariant1Test"
+   ],
+   "BrakeWearIndicator2Ok": [
+    "CBrakeVariant1BrakeWearAndCBTest",
+    "CBrakeVariant1Test"
+   ],
+   "BrakeRotorSpeedTooHigh": [
+    "CBrakeVariant1Test"
+   ],
+   "BrakeApplyValve1Opened": [
+    "CBrakeVariant1CtrlApplyReleaseTest",
+    "CBrakeVariant1Test"
+   ],
+   "BrakeAccDrainingTooOften": [
+    "CBrakeVariant1BrakeAccumulatorDrainingTest",
+    "CBrakeVariant1Test"
+   ],
+   "SafetySystemBrakeApplyValve1ManualOpenRequest": [
+    "CBrakeVariant1CtrlApplyReleaseTest",
+    "CBrakeVariant1Test"
+   ],
+   "HydrFlowMaxRequest": [
+    "CBrakeVariant1CtrlSupplyValveTest",
+    "CBrakeVariant1Test"
+   ],
+   "BrakeApplyValve2FaultyAcousticSignallingRequest": [
+    "CBrakeVariant1BrakeFaultyValvesTest",
+    "CBrakeVariant1Test"
+   ],
+   "SafetySystemBrakeManualControlRequest": [
+    "CBrakeVariant1CtrlApplyReleaseTest",
+    "CBrakeVariant1Test"
+   ],
+   "BrakeSafetySystemAlarmDetected": [
+    "CBrakeVariant1BrakeApplyTimeoutTest",
+    "CBrakeVariant1Test"
+   ],
+   "ModeSelectorLEDFlashingRequest": [
+    "CBrakeVariant1BrakeActualStateTest",
+    "CBrakeVariant1Test"
+   ],
+   "AutoService": [
+    "CBrakeVariant1BrakeFeedbackTest",
+    "CBrakeVariant1CtrlApplyReleaseTest",
+    "CBrakeVariant1Test"
+   ],
+   "BrakeApplyErrorSupervisionType": [
+    "CBrakeVariant1BrakeFeedbackTest",
+    "CBrakeVariant1Test"
+   ],
+   "BrakeCtrlState": [
+    "CBrakeVariant1CtrlApplyReleaseTest",
+    "CBrakeVariant1Test"
+   ],
+   "BrakeThermistorTwoSignalsInstalled": [
+    "CBrakeVariant1BrakeThermistorTest",
+    "CBrakeVariant1BrakeWearAndCBTest",
+    "CBrakeVariant1Test"
+   ],
+   "BrakeApplyValve1CBOk": [
+    "CBrakeVariant1BrakeWearAndCBTest",
+    "CBrakeVariant1Test"
+   ],
+   "BrakeDrainValveCBActivated": [
+    "CBrakeVariant1BrakeWearAndCBTest",
+    "CBrakeVariant1Test"
+   ],
+   "BrakeApplyValve1Open": [
+    "CBrakeVariant1CtrlApplyReleaseTest",
+    "CBrakeVariant1CtrlSupplyValveTest",
+    "CBrakeVariant1Test"
+   ],
+   "BrakeApplyNotAllowedReason": [
+    "CBrakeVariant1BrakeApplyAllowedTest",
+    "CBrakeVariant1Test"
+   ],
+   "BrakeApplyProtocolInterfaceUpdated": [
+    "CBrakeVariant1CtrlApplyReleaseTest",
+    "CBrakeVariant1Test"
+   ],
+   "BrakeApplyValvesCBAcousticSignallingRequest": [
+    "CBrakeVariant1BrakeWearAndCBTest",
+    "CBrakeVariant1Test"
+   ],
+   "BrakeApplyAllowed": [
+    "CBrakeVariant1BrakeAccumulatorDrainingTest",
+    "CBrakeVariant1BrakeApplyAllowedTest",
+    "CBrakeVariant1CtrlApplyReleaseTest",
+    "CBrakeVariant1Test"
+   ],
+   "BrakeApplyValve2CBOk": [
+    "CBrakeVariant1BrakeWearAndCBTest",
+    "CBrakeVariant1Test"
+   ],
+   "BrakeDrainValveCBOk": [
+    "CBrakeVariant1BrakeWearAndCBTest",
+    "CBrakeVariant1Test"
+   ],
+   "OprCmd": [
+    "CBrakeVariant1BrakeFeedbackTest",
+    "CBrakeVariant1CtrlApplyReleaseTest",
+    "CBrakeVariant1CtrlSupplyValveTest",
+    "CBrakeVariant1Test"
+   ],
+   "BrakeAccDrainingCounter": [
+    "CBrakeVariant1BrakeAccumulatorDrainingTest",
+    "CBrakeVariant1Test"
+   ],
+   "BrakePressureTooHigh": [
+    "CBrakeVariant1BrakePressureTest",
+    "CBrakeVariant1Test"
+   ],
+   "SafetySystemBrakeDrainValveManualOpenRequest": [
+    "CBrakeVariant1CtrlApplyReleaseTest",
+    "CBrakeVariant1Test"
+   ],
+   "SafetySystemBrakeApplied": [
+    "CBrakeVariant1BrakeAppliedInProductionTest",
+    "CBrakeVariant1BrakeExpectedStateTest",
+    "CBrakeVariant1BrakeFeedbackTest",
+    "CBrakeVariant1BrakeLeakageTest",
+    "CBrakeVariant1BrakePressureTest",
+    "CBrakeVariant1CtrlSupplyValveTest",
+    "CBrakeVariant1Test"
+   ],
+   "BrakeFeedbackApplied": [
+    "CBrakeVariant1BrakeActualStateTest",
+    "CBrakeVariant1Test"
+   ],
+   "BrakeEmergencyPitchActivated": [
+    "CBrakeVariant1BrakeApplyTimeoutTest",
+    "CBrakeVariant1Test"
+   ],
+   "BrakeThermistor1Ok": [
+    "CBrakeVariant1Test"
+   ],
+   "BrakeReleaseError": [
+    "CBrakeVariant1BrakeFeedbackTest",
+    "CBrakeVariant1Test"
+   ],
+   "BrakeAppliedTooLongTime": [
+    "CBrakeVariant1BrakeAppliedTooLongTimeTest",
+    "CBrakeVariant1Test"
+   ],
+   "ProdCtrlMainState": [
+    "CBrakeVariant1Test"
+   ],
+   "ActivationCounter": [
+    "CBrakeVariant1BrakeLeakageTest",
+    "CBrakeVariant1Test"
+   ],
+   "PointOfOperation": [
+    "CBrakeVariant1BrakeExpectedStateTest",
+    "CBrakeVariant1BrakePressureTest",
+    "CBrakeVariant1CtrlApplyReleaseTest",
+    "CBrakeVariant1Test"
+   ],
+   "BrakeHotAcousticSignallingRequest": [
+    "CBrakeVariant1BrakeThermistorTest",
+    "CBrakeVariant1Test"
+   ],
+   "BrakeTestInProgress": [
+    "CBrakeVariant1BrakeAppliedInProductionTest",
+    "CBrakeVariant1BrakeExpectedStateTest",
+    "CBrakeVariant1BrakeFeedbackTest",
+    "CBrakeVariant1BrakeLeakageTest",
+    "CBrakeVariant1BrakePressureTest",
+    "CBrakeVariant1CtrlApplyReleaseTest",
+    "CBrakeVariant1CtrlSupplyValveTest",
+    "CBrakeVariant1Test"
+   ],
+   "BrakeExpectedState": [
+    "CBrakeVariant1BrakeAppliedInProductionTest",
+    "CBrakeVariant1BrakeExpectedStateTest",
+    "CBrakeVariant1BrakeFeedbackTest",
+    "CBrakeVariant1BrakeLeakageTest",
+    "CBrakeVariant1BrakePressureTest",
+    "CBrakeVariant1CtrlApplyReleaseTest",
+    "CBrakeVariant1CtrlSupplyValveTest",
+    "CBrakeVariant1Test"
+   ],
+   "BrakeAccDrainingActive": [
+    "CBrakeVariant1BrakeAccumulatorDrainingTest",
+    "CBrakeVariant1BrakeExpectedStateTest",
+    "CBrakeVariant1BrakeLeakageTest",
+    "CBrakeVariant1CtrlApplyReleaseTest",
+    "CBrakeVariant1Test"
+   ],
+   "BrakeFeedbackReleased": [
+    "CBrakeVariant1BrakeActualStateTest",
+    "CBrakeVariant1Test"
+   ],
+   "BrakeManualSwitchApplied": [
+    "CBrakeVariant1BrakeAccumulatorDrainingTest",
+    "CBrakeVariant1BrakeExpectedStateTest",
+    "CBrakeVariant1CtrlApplyReleaseTest",
+    "CBrakeVariant1Test"
+   ],
+   "BrakeReleaseAllowedInterfaceUpdated": [
+    "CBrakeVariant1CtrlApplyReleaseTest",
+    "CBrakeVariant1Test"
+   ],
+   "HydrFlowMinRequest": [
+    "CBrakeVariant1CtrlSupplyValveTest",
+    "CBrakeVariant1Test"
+   ],
+   "HydrPressMinRequest": [
+    "CBrakeVariant1CtrlSupplyValveTest",
+    "CBrakeVariant1Test"
+   ],
+   "TurbineControlBrakeApplied": [
+    "CBrakeVariant1BrakeExpectedStateTest",
+    "CBrakeVariant1CtrlApplyReleaseTest",
+    "CBrakeVariant1CtrlSupplyValveTest",
+    "CBrakeVariant1Test"
+   ],
+   "CloseBrakeApplyValve1": [
+    "CBrakeVariant1CtrlApplyReleaseTest"
+   ],
+   "StartRebuildPressureValveControl": [
+    "CBrakeVariant1CtrlApplyReleaseTest"
+   ],
+   "CloseBrakeApplyValve2": [
+    "CBrakeVariant1CtrlApplyReleaseTest"
+   ],
+   "PerformAccTestValveControl": [
+    "CBrakeVariant1CtrlApplyReleaseTest"
+   ],
+   "OpenBrakeDrainValve": [
+    "CBrakeVariant1CtrlApplyReleaseTest"
+   ],
+   "OpenBrakeApplyValve1": [
+    "CBrakeVariant1CtrlApplyReleaseTest"
+   ],
+   "StartApplyValve1TestValveControl": [
+    "CBrakeVariant1CtrlApplyReleaseTest"
+   ],
+   "CloseBrakeDrainValve": [
+    "CBrakeVariant1CtrlApplyReleaseTest"
+   ],
+   "OpenBrakeApplyValve2": [
+    "CBrakeVariant1CtrlApplyReleaseTest"
+   ],
+   "PerformDrainValveTestValveControl": [
+    "CBrakeVariant1CtrlApplyReleaseTest"
+   ],
+   "StartAccTestValveControl": [
+    "CBrakeVariant1CtrlApplyReleaseTest"
+   ],
+   "BrakeReleaseBrake": [
+    "CBrakeVariant1BrakeFeedbackTest",
+    "CBrakeVariant1CtrlApplyReleaseTest"
+   ],
+   "StartSupplyValveTestValveControl": [
+    "CBrakeVariant1CtrlApplyReleaseTest"
+   ],
+   "BrakeManualModeReconnectTime": [
+    "CBrakeVariant1CtrlApplyReleaseTest"
+   ],
+   "BrakeApplyBrake": [
+    "CBrakeVariant1BrakeFeedbackTest",
+    "CBrakeVariant1CtrlApplyReleaseTest"
+   ],
+   "StartDrainValveTestValveControl": [
+    "CBrakeVariant1CtrlApplyReleaseTest"
+   ],
+   "StartApplyValve2TestValveControl": [
+    "CBrakeVariant1CtrlApplyReleaseTest"
+   ],
+   "OpenBrakeSupplyValve": [
+    "CBrakeVariant1CtrlSupplyValveTest"
+   ],
+   "CloseBrakeSupplyValve": [
+    "CBrakeVariant1CtrlSupplyValveTest"
+   ],
+   "BrakeApplied": [
+    "CBrakeVariant1BrakeActualStateTest"
+   ],
+   "BrakeReleased": [
+    "CBrakeVariant1BrakeActualStateTest"
+   ],
+   "FilteredRotorSpeed": [
+    "CBrakeApplyAllowedRotorSpeedTest"
+   ],
+   "RotorSpeedTooHigh": [
+    "CBrakeApplyAllowedRotorSpeedTest"
+   ],
+   "BrakeApplyRotorSpeedMax": [
+    "CBrakeApplyAllowedRotorSpeedTest"
+   ],
+   "BrakeApplyRotorSpeedMax_": [
+    "CBrakeApplyAllowedRotorSpeedTest"
+   ],
+   "GearRatio": [
+    "CBrakeApplyAllowedRotorSpeedTest"
+   ]
+  },
+  "test_cases": {
+   "CBrakeVariant1Test": 12,
+   "CBrakeVariant1CtrlApplyReleaseTest": 111,
+   "CBrakeVariant1CtrlSupplyValveTest": 13,
+   "CBrakeVariant1BrakeApplyAllowedTest": 10,
+   "CBrakeVariant1BrakeReleaseAllowedTest": 8,
+   "CBrakeVariant1BrakeExpectedStateTest": 9,
+   "CBrakeVariant1BrakeActualStateTest": 14,
+   "CBrakeVariant1BrakeAppliedInProductionTest": 3,
+   "CBrakeVariant1BrakeFeedbackTest": 32,
+   "CBrakeVariant1BrakeApplyTimeoutTest": 2,
+   "CBrakeVariant1BrakePressureTest": 48,
+   "CBrakeVariant1BrakeThermistorTest": 6,
+   "CBrakeVariant1BrakeWearAndCBTest": 12,
+   "CBrakeVariant1BrakeFaultyValvesTest": 7,
+   "CBrakeVariant1BrakeAccumulatorDrainingTest": 11,
+   "CBrakeVariant1BrakeLeakageTest": 13,
+   "CBrakeVariant1BrakeAppliedTooLongTimeTest": 9
+  },
+  "suites": {
+   "CBrakeVariant1BrakeAccumulatorDrainingTest": {
+    "PC_BrakeVariant1_Comp1_BrakeAccumulatorDraining.sui": [
+     "parameters.ini"
+    ],
+    "PC_BrakeVariant1_Comp1_BrakeAccumulatorDraining_Safety.sui": [
+     "parametersSafety.ini"
+    ],
+    "PC_BrakeVariant1_Comp1_BrakeAccumulatorDraining_VIDAR.sui": [
+     "parametersVidar.ini"
+    ]
+   },
+   "CBrakeVariant1BrakeActualStateTest": {
+    "PC_BrakeVariant1_Comp1_BrakeActualState.sui": [
+     "parameters.ini"
+    ],
+    "PC_BrakeVariant1_Comp1_BrakeActualState_Safety.sui": [
+     "parametersSafety.ini"
+    ],
+    "PC_BrakeVariant1_Comp1_BrakeActualState_VIDAR.sui": [
+     "parametersVidar.ini"
+    ]
+   },
+   "CBrakeVariant1BrakeAppliedInProductionTest": {
+    "PC_BrakeVariant1_Comp1_BrakeAppliedInProduction.sui": [
+     "parameters.ini"
+    ],
+    "PC_BrakeVariant1_Comp1_BrakeAppliedInProduction_Safety.sui": [
+     "parametersSafety.ini"
+    ],
+    "PC_BrakeVariant1_Comp1_BrakeAppliedInProduction_VIDAR.sui": [
+     "parametersVidar.ini"
+    ]
+   },
+   "CBrakeVariant1BrakeAppliedTooLongTimeTest": {
+    "PC_BrakeVariant1_Comp1_BrakeAppliedTooLongTime.sui": [
+     "parameters.ini"
+    ],
+    "PC_BrakeVariant1_Comp1_BrakeAppliedTooLongTime_Safety.sui": [
+     "parametersSafety.ini"
+    ],
+    "PC_BrakeVariant1_Comp1_BrakeAppliedTooLongTime_VIDAR.sui": [
+     "parametersVidar.ini"
+    ]
+   },
+   "CBrakeVariant1BrakeApplyAllowedTest": {
+    "PC_BrakeVariant1_Comp1_BrakeApplyAllowed.sui": [
+     "parameters.ini"
+    ],
+    "PC_BrakeVariant1_Comp1_BrakeApplyAllowed_Safety.sui": [
+     "parametersSafety.ini"
+    ],
+    "PC_BrakeVariant1_Comp1_BrakeApplyAllowed_VIDAR.sui": [
+     "parametersVidar.ini"
+    ]
+   },
+   "CBrakeApplyAllowedRotorSpeedTest": {
+    "PC_BrakeVariant1_Comp1_BrakeApplyAllowedRotorSpeed_VIDAR.sui": [
+     "parametersVidar.ini"
+    ]
+   },
+   "CBrakeVariant1BrakeApplyTimeoutTest": {
+    "PC_BrakeVariant1_Comp1_BrakeApplyTimeout.sui": [
+     "parameters.ini"
+    ],
+    "PC_BrakeVariant1_Comp1_BrakeApplyTimeout_Safety.sui": [
+     "parametersSafety.ini"
+    ],
+    "PC_BrakeVariant1_Comp1_BrakeApplyTimeout_VIDAR.sui": [
+     "parametersVidar.ini"
+    ]
+   },
+   "CBrakeVariant1CtrlApplyReleaseTest": {
+    "PC_BrakeVariant1_Comp1_BrakeCtrl.sui": [
+     "parameters.ini"
+    ],
+    "PC_BrakeVariant1_Comp1_BrakeCtrl_Safety.sui": [
+     "parametersSafety.ini"
+    ],
+    "PC_BrakeVariant1_Comp1_BrakeCtrl_VIDAR.sui": [
+     "parametersVidar.ini"
+    ]
+   },
+   "CBrakeVariant1BrakeExpectedStateTest": {
+    "PC_BrakeVariant1_Comp1_BrakeExpectedState.sui": [
+     "parameters.ini"
+    ],
+    "PC_BrakeVariant1_Comp1_BrakeExpectedState_Safety.sui": [
+     "parametersSafety.ini"
+    ],
+    "PC_BrakeVariant1_Comp1_BrakeExpectedState_VIDAR.sui": [
+     "parametersVidar.ini"
+    ]
+   },
+   "CBrakeVariant1BrakeFaultyValvesTest": {
+    "PC_BrakeVariant1_Comp1_BrakeFaultyValves.sui": [
+     "parameters.ini"
+    ],
+    "PC_BrakeVariant1_Comp1_BrakeFaultyValves_Safety.sui": [
+     "parametersSafety.ini"
+    ],
+    "PC_BrakeVariant1_Comp1_BrakeFaultyValves_VIDAR.sui": [
+     "parametersVidar.ini"
+    ]
+   },
+   "CBrakeVariant1BrakeFeedbackTest": {
+    "PC_BrakeVariant1_Comp1_BrakeFeedback.sui": [
+     "parameters.ini"
+    ],
+    "PC_BrakeVariant1_Comp1_BrakeFeedback_Safety.sui": [
+     "parametersSafety.ini"
+    ],
+    "PC_BrakeVariant1_Comp1_BrakeFeedback_VIDAR.sui": [
+     "parametersVidar.ini"
+    ]
+   },
+   "CBrakeVariant1BrakeLeakageTest": {
+    "PC_BrakeVariant1_Comp1_BrakeLeakage.sui": [
+     "parameters.ini"
+    ],
+    "PC_BrakeVariant1_Comp1_BrakeLeakage_Safety.sui": [
+     "parametersSafety.ini"
+    ],
+    "PC_BrakeVariant1_Comp1_BrakeLeakage_VIDAR.sui": [
+     "parametersVidar.ini"
+    ]
+   },
+   "CBrakeVariant1BrakePressureTest": {
+    "PC_BrakeVariant1_Comp1_BrakePressure.sui": [
+     "parameters.ini"
+    ],
+    "PC_BrakeVariant1_Comp1_BrakePressureHigh.sui": [
+     "parameters.ini"
+    ],
+    "PC_BrakeVariant1_Comp1_BrakePressureHigh_Safety.sui": [
+     "parametersSafety.ini"
+    ],
+    "PC_BrakeVariant1_Comp1_BrakePressureHigh_VIDAR.sui": [
+     "parametersVidar.ini"
+    ],
+    "PC_BrakeVariant1_Comp1_BrakePressure_Safety.sui": [
+     "parametersSafety.ini"
+    ],
+    "PC_BrakeVariant1_Comp1_BrakePressure_VIDAR.sui": [
+     "parametersVidar.ini"
+    ]
+   },
+   "CBrakeVariant1BrakeReleaseAllowedTest": {
+    "PC_BrakeVariant1_Comp1_BrakeReleaseAllowed_VIDAR.sui": [
+     "parametersVidar.ini"
+    ]
+   },
+   "CBrakeVariant1CtrlSupplyValveTest": {
+    "PC_BrakeVariant1_Comp1_BrakeSupplyValveCtrl.sui": [
+     "parameters.ini"
+    ],
+    "PC_BrakeVariant1_Comp1_BrakeSupplyValveCtrl_Safety.sui": [
+     "parametersSafety.ini"
+    ],
+    "PC_BrakeVariant1_Comp1_BrakeSupplyValveCtrl_VIDAR.sui": [
+     "parametersVidar.ini"
+    ]
+   },
+   "CBrakeVariant1BrakeThermistorTest": {
+    "PC_BrakeVariant1_Comp1_BrakeThermistor.sui": [
+     "parameters.ini"
+    ],
+    "PC_BrakeVariant1_Comp1_BrakeThermistor_Safety.sui": [
+     "parametersSafety.ini"
+    ],
+    "PC_BrakeVariant1_Comp1_BrakeThermistor_VIDAR.sui": [
+     "parametersVidar.ini"
+    ]
+   },
+   "CBrakeVariant1BrakeWearAndCBTest": {
+    "PC_BrakeVariant1_Comp1_BrakeWearAndCB.sui": [
+     "parameters.ini"
+    ],
+    "PC_BrakeVariant1_Comp1_BrakeWearAndCB_Safety.sui": [
+     "parametersSafety.ini"
+    ],
+    "PC_BrakeVariant1_Comp1_BrakeWearAndCB_VIDAR.sui": [
+     "parametersVidar.ini"
+    ]
+   }
+  },
+  "files": [
+   "Test/BrakeVariant1Test.cpp",
+   "Test/BrakeApplyAllowedRotorSpeedTest.cpp",
+   "Test/BrakeVariant1UnitTest.cpp"
+  ]
+ },
+ "deployment": {
+  "ReleaseTypes": [
+   "DFIG",
+   "Flexpower",
+   "Cubepower",
+   "Flexinvert"
+  ],
+  "Nodes": {
+   "Models/SubSys/BrakeVariant1/BrakeVariant1.pmx": {
+    "Path": "Turbine/BrakeVariant1",
+    "Overrides": {
+     "DFIG": {
+      "Deployment.DAOConfig.Sequence": "Brake_50_seq",
+      "Deployment.DAOConfig.SequencePosition": 50
+     },
+     "Flexpower": {
+      "Deployment.DAOConfig.Sequence": "Brake_Seq",
+      "Deployment.DAOConfig.SequencePosition": 51
+     },
+     "Cubepower": {
+      "Deployment.DAOConfig.Sequence": "Brake_Seq",
+      "Deployment.DAOConfig.SequencePosition": 51
+     },
+     "Flexinvert": {
+      "Deployment.DAOConfig.Node": "MC"
+     }
+    }
+   },
+   "Models/Sim/BrakeVariant1/BrakeVariant1Sim.pmx": {
+    "Path": "Sim/BrakeVariant1",
+    "Overrides": {
+     "DFIG": {
+      "DeploymentSim.DAOConfig.Node": "Sim12"
+     },
+     "Flexpower": {
+      "DeploymentSim.DAOConfig.Sequence": "PitchBrakeHydraulicSim_Seq",
+      "DeploymentSim.DAOConfig.SequencePosition": 61,
+      "DeploymentSim.DAOConfig.Node": "Sim12"
+     },
+     "Cubepower": {
+      "DeploymentSim.DAOConfig.Sequence": "PitchBrakeHydraulicSim_Seq",
+      "DeploymentSim.DAOConfig.SequencePosition": 61,
+      "DeploymentSim.DAOConfig.Node": "MC"
+     },
+     "Flexinvert": {
+      "DeploymentSim.DAOConfig.Node": "MCSim"
+     }
+    }
+   }
+  }
+ },
+ "docs": {
+  "brake_actual_state": {
+   "title": "Determine Brake Actual State",
+   "tokens": [
+    "Ix_BrakePress",
+    "Ox_BrakeFeedbackApplied",
+    "Ox_BrakeFeedbackReleased",
+    "Ox_BrakeState",
+    "Ox_ModeSelectorLEDFlashingRequest",
+    "Ox_MotorModeAllowed",
+    "Px_BrakeFeedbackAppliedPress",
+    "Px_BrakeFeedbackAppliedPressHyst",
+    "Px_BrakeFeedbackReleasedPress",
+    "Px_BrakeFeedbackReleasedPressHyst"
+   ]
+  },
+  "brake_apply_allowed": {
+   "title": "Determine Brake Apply Allowed",
+   "tokens": [
+    "Ix_BrakeRotorSpeedTooHigh",
+    "Ix_SafetySystemBrakeApplyFailReason",
+    "Ox_BrakeApplyAllowed",
+    "Ox_BrakeApplyNotAllowedReason",
+    "Px_BrakeApplyAllowedInterfaceUpdated",
+    "Sw_RotorSpeedTooHigh",
+    "Sw_SafetySystemBrakeApplyAllowed",
+    "Sx_BrakeHotHighBrakePressure",
+    "Sx_BrakeHotLowBrakePressure"
+   ]
+  },
+  "brake_apply_allowed_rotor": {
+   "title": "Determine Brake Apply Allowed (Rotor Speed)",
+   "tokens": [
+    "Ix_GeneratorTachoSpeed",
+    "Ox_FilteredRotorSpeed",
+    "Ox_RotorSpeedTooHigh",
+    "Px_BrakeApplyRotorSpeedLimitationEnabled",
+    "Px_BrakeApplyRotorSpeedMax",
+    "Px_GearRatio",
+    "Px_RotorSpeedFilterConstant"
+   ]
+  },
+  "brake_expected_state": {
+   "title": "Determine Brake Expected State",
+   "tokens": [
+    "Ix_BrakeAccDrainingActive",
+    "Ix_SafetySystemBrakeApplied",
+    "Ix_TurbineControlBrakeApplied",
+    "Ox_BrakeExpectedState"
+   ]
+  },
+  "brake_release_allowed": {
+   "title": "Determine Brake Release Allowed",
+   "tokens": [
+    "Ix_SafetySystemBrakeReleaseAllowed",
+    "Ix_SafetySystemBrakeReleaseFailReason",
+    "Ox_BrakeReleaseAllowed",
+    "Ox_BrakeReleaseNotAllowedReason",
+    "Px_BrakeApplyAllowedInterfaceUpdated",
+    "Px_BrakeReleaseAllowedInterfaceUpdated"
+   ]
+  },
+  "control_brake_apply": {
+   "title": "Control Brake Apply/Release",
+   "tokens": [
+    "Ix_AutoService",
+    "Ix_BrakeAccumulatorPress",
+    "Ix_BrakeAccumulatorPressTooHigh",
+    "Ix_BrakeAccumulatorPressure",
+    "Ix_BrakeApplyAllowed",
+    "Ix_BrakeManualSwitchApplied",
+    "Ix_BrakeReleaseAllowed",
+    "Ix_BrakeReleasedAllowed",
+    "Ix_BrakeTestInProgress",
+    "Ix_MainTurbineCmd",
+    "Ix_ManInTurbine",
+    "Ix_ServiceMode",
+    "Ix_brakeAccumulatorPressure",
+    "Ox_BrakeOperationRequest",
+    "Ox_brakeOperationRequest",
+    "Px_AccumulatorPressureLimitBrakeApplied",
+    "Px_BrakeAccDrainingPressLimit",
+    "Px_BrakeReleasePressureMinLimit"
+   ]
+  },
+  "control_brake_apply_valves": {
+   "title": "Control Brake Apply Valves",
+   "tokens": [
+    "Ox_BrakeAccDrainingActive",
+    "Ox_BrakeApplyValve1Open",
+    "Ox_BrakeApplyValve2Open",
+    "Ox_BrakeDrainValveOpen",
+    "Ox_BrakeOperationRequest",
+    "Ox_SafetySystemBrakeApplyRequest",
+    "Ox_SafetySystemBrakeApplyValve1ManualOpenRequest",
+    "Ox_SafetySystemBrakeApplyValve2ManualOpenRequest",
+    "Ox_SafetySystemBrakeDrainValveManualOpenRequest",
+    "Ox_SafetySystemBrakeManualControlRequest",
+    "Ox_TurbineControlBrakeApplied",
+    "Px_BrakeApplyProcotolInterfaceUpdated",
+    "Px_BrakeApplyProtocolInterfaceUpdated",
+    "Px_SafetyProcotolInterface",
+    "Px_SafetyProtocolInterface"
+   ]
+  },
+  "control_brake_supply_valve": {
+   "title": "Control Brake Supply Valve",
+   "tokens": [
+    "Ix_BrakeAccDrainingActive",
+    "Ix_BrakeAccumulatorPress",
+    "Ix_BrakeExpectedState",
+    "Ix_BrakeTestInProgress",
+    "Ox_BrakeSupplyValveOpen",
+    "Ox_HydrSupplyRequest",
+    "Px_BrakeAccumulatorFlowRequest",
+    "Px_BrakeAccumulatorPressureMaxLimit",
+    "Px_BrakeSupplyValvePressAppliedLimit",
+    "Px_BrakeSupplyValvePressHyst",
+    "Px_BrakeSupplyValvePressReleasedLimit",
+    "Px_BrakeSupplyValvePressStableTime",
+    "Sw_FlowMax",
+    "Sw_FlowMin",
+    "Sw_HydrStationDontCareMaxFlow",
+    "Sw_HydrStationDontCareMaxPress",
+    "Sw_HydrStationDontCareMinFlow",
+    "Sw_HydrStationDontCareMinPress",
+    "Sw_HydrSupplyRequest",
+    "Sw_PressMax",
+    "Sw_PressMin"
+   ]
+  },
+  "supervise_acc_presshigh": {
+   "title": "Supervise - Accumulator Pressure High",
+   "tokens": [
+    "Ix_BrakeAccumulatorPress",
+    "Ox_BrakeAccumulatorPressTooHigh",
+    "Px_BrakeAccumulatorPressureMaxLimit",
+    "Px_BrakeAccumulatorPressureMaxLimitHyst",
+    "Px_ThermalConditionStabilizeTime",
+    "Sx_BrakeAccumulatorPressTooHigh"
+   ]
+  },
+  "supervise_acc_presslow": {
+   "title": "Supervise - Accumulator Pressure Low",
+   "tokens": [
+    "Ix_BrakeAccumulatorPress",
+    "Ix_BrakeTestInProgress",
+    "Ix_PointOfOperation",
+    "Ox_BrakeExpectedState",
+    "Px_AccumulatorPressureHyst",
+    "Px_AccumulatorPressureLimitBrakeApplied",
+    "Px_AccumulatorPressureLimitBrakeReleased",
+    "Px_BrakeStateSettleTime",
+    "Px_PressureSupervisionTime",
+    "Sw_AcousticSignallingRequest",
+    "Sx_BrakeAccumulatorPressLow",
+    "Sx_BrakeAccumulatorPressLowManInNacelle"
+   ]
+  },
+  "supervise_applied_prod": {
+   "title": "Supervise - Brake Applied in Production",
+   "tokens": [
+    "Ix_MainTurbineState",
+    "Ox_BrakeExpectedState",
+    "Sx_BrakeAppliedInProductionState"
+   ]
+  },
+  "supervise_brake_accdraining": {
+   "title": "Supervise - Brake Accumulator Draining",
+   "tokens": [
+    "Px_BrakeAccDrainingMaxActivationTime",
+    "Px_BrakeAccDrainingMaxLimit",
+    "Sw_BrakeAccDrainingActive",
+    "Sw_BrakeAccDrainingCounter",
+    "Sx_BrakeAccDrainingTooOften"
+   ]
+  },
+  "supervise_brake_accdraining_duration": {
+   "title": "Supervise - Brake Accumulator Draining Duration",
+   "tokens": [
+    "Ix_BrakeAccDrainingActive",
+    "Px_BrakeAccDrainingMaxTime",
+    "Sx_BrakeDrainingDurationError"
+   ]
+  },
+  "supervise_brake_apply_epitch": {
+   "title": "Supervise - Brake Apply (E-Pitch Activated)",
+   "tokens": [
+    "Ix_SafetySystemBrakeAppliedEPitchActivate",
+    "Px_BrakeEPitchBySafetyEnabled",
+    "Sw_SafetySystemAlarmDetected",
+    "Sx_BrakeEmergencyPitchActivated"
+   ]
+  },
+  "supervise_brake_apply_toolong": {
+   "title": "Supervise - Brake Apply (Too Long Time)",
+   "tokens": [
+    "Ix_RotorLockSystemPosition",
+    "Ox_BrakeState",
+    "Px_BrakeApplyMaxTime",
+    "Sw_AcousticSignallingRequest",
+    "Sx_BrakeAppliedTooLongTime"
+   ]
+  },
+  "supervise_brake_feedback": {
+   "title": "Supervise - Brake Feedback",
+   "tokens": [
+    "Ix_BrakeAccDrainingActive",
+    "Ix_BrakeTestInProgress",
+    "Ox_BrakeExpectedState",
+    "Ox_BrakeState",
+    "Px_BrakeAppliedToggleCount",
+    "Px_BrakeAppliedToggleCountTime",
+    "Px_BrakeApplyErrorSupervisionType",
+    "Px_BrakeApplyPressStableTime",
+    "Px_BrakeFeedbackErrorStableTime",
+    "Px_BrakeReleasePressStableTime",
+    "Px_BrakeReleasedToggleCount",
+    "Px_BrakeReleasedToggleCountTime",
+    "Sw_AcousticSignallingRequest",
+    "Sw_BrakeAppliedToggleCount",
+    "Sw_BrakeReleasedToggleCount",
+    "Sx_BrakeApplyError",
+    "Sx_BrakeApplyError1",
+    "Sx_BrakeReleaseError"
+   ]
+  },
+  "supervise_brake_leakage": {
+   "title": "Supervise - Brake Leakage",
+   "tokens": [
+    "Ix_BrakeTestInProgress",
+    "Ox_BrakeExpectedState",
+    "Px_BrakeLeakageBrakeReleaseStableTime",
+    "Px_BrakeLeakageLevel1",
+    "Px_BrakeLeakageLevel1Hyst",
+    "Px_BrakeLeakageLevel2",
+    "Px_BrakeLeakageLevel2Hyst",
+    "Px_BrakeLeakageSlidingWindowTime",
+    "Sw_ActivationCounter",
+    "Sx_BrakeLeakageLevel1",
+    "Sx_BrakeLeakageLevel2"
+   ]
+  },
+  "supervise_brake_press_high": {
+   "title": "Supervise - Brake Pressure High",
+   "tokens": [
+    "Ix_BrakePress",
+    "Px_BrakePressureHigh",
+    "Px_BrakePressureHighHyst",
+    "Px_BrakePressureSupervisionTime",
+    "Sx_BrakePressureTooHigh"
+   ]
+  },
+  "supervise_brake_thermistor": {
+   "title": "Supervise - Brake Thermistor",
+   "tokens": [
+    "Px_BrakeThermistorTwoSignalsInstalled",
+    "Px_ThermistorPressureLimit",
+    "Sw_AcousticSignallingRequest",
+    "Sx_BrakeHotHighBrakePressure",
+    "Sx_BrakeHotLowBrakePressure"
+   ]
+  },
+  "supervise_brake_valves": {
+   "title": "Supervise - Brake Valves",
+   "tokens": [
+    "Px_BrakeValveSupervisionEnabled",
+    "Sw_AcousticSignallingRequest",
+    "Sw_BrakeApplyValve1Faulty",
+    "Sx_BrakeApplyValve1Faulty"
+   ]
+  },
+  "supervise_brakewear_indicator": {
+   "title": "Supervise - Brake Wear Indicator",
+   "tokens": [
+    "Ix_BrakeWearIndicator1Ok",
+    "Ix_BrakeWearIndicatorOK",
+    "Px_BrakeThermistorTwoSignalsInstalled",
+    "Sw_AcousticSignallingRequest",
+    "Sx_BrakeWorn"
+   ]
+  },
+  "supervise_circuit_breaker": {
+   "title": "Supervise - Circuit Breakers",
+   "tokens": [
+    "Ix_BrakeApplyValve1CBOk",
+    "Ix_BrakeApplyValve2CBOk",
+    "Ix_BrakeDrainValveCBOk",
+    "Px_BrakeValvesCBFeedbackInstalled",
+    "Sw_AcousticSignallingRequest",
+    "Sx_BrakeDrainValveCBActivated"
+   ]
+  },
+  "supervise_signal_fault": {
+   "title": "Supervise - Signal Fault",
+   "tokens": [
+    "Ix_BrakeAccumulatorPress",
+    "Ix_BrakeApplyValve1CBOk",
+    "Ix_BrakeApplyValve2CBOk",
+    "Ix_BrakeDrainValveCBOk",
+    "Ix_BrakeManualSwitchApplied",
+    "Ix_BrakeThermistor1Ok",
+    "Ix_BrakeThermistor2Ok",
+    "Ix_BrakeThermistorOK",
+    "Ix_BrakeWearIndicator1Ok",
+    "Ix_BrakeWearIndicator2Ok",
+    "Ix_BrakeWearIndicatorOK",
+    "Ix_SafetySystemBrakeApplied",
+    "Ox_BrakeApplyValve1Open",
+    "Ox_BrakeApplyValve2Open",
+    "Ox_BrakeDrainValveOpen",
+    "Ox_BrakeSupplyValveOpen",
+    "Sx_BrakeSignalFault"
+   ]
+  }
+ },
+ "safety_sim": {
+  "outputs": [
+   "BrakeRotorSpeedTooHigh",
+   "BrakeApplyValve1Opened",
+   "BrakeApplyValve2Opened",
+   "BrakeDrainValveOpened",
+   "SafetySystemBrakeApplied",
+   "SafetySystemBrakeAppliedEPitchActivate",
+   "BrakeManualSwitchApplied",
+   "BrakeApplyValve1Faulty",
+   "BrakeApplyValve2Faulty",
+   "BrakeDrainValveFaulty",
+   "SafetySystemBrakeApplyAllowed",
+   "SafetySystemBrakeReleaseAllowed",
+   "SafetySystemBrakeApplyFailReason",
+   "SafetySystemBrakeReleaseFailReason"
+  ],
+  "inputs": [
+   "SafetySystemBrakeManualControlRequest",
+   "SafetySystemBrakeApplyRequest",
+   "SafetySystemBrakeApplyValve1ManualOpenRequest",
+   "SafetySystemBrakeApplyValve2ManualOpenRequest",
+   "SafetySystemBrakeDrainValveManualOpenRequest",
+   "BrakeApplyValve1Open",
+   "BrakeApplyValve2Open",
+   "BrakeDrainValveOpen",
+   "GeneratorTachoSpeed"
+  ]
+ },
+ "datamodel_catalog": {
+  "SafetySystemBrakeApplyAllowed": [
+   {
+    "file": "CCI/@Control System Software@SafetySystemBrakeApplyAllowed.json",
+    "system": "CCI",
+    "path": [
+     "Control System Software"
+    ],
+    "data_type": "bool",
+    "domain": null,
+    "id": "16413",
+    "rate_ms": null,
+    "latency_ms": null,
+    "sequence": null,
+    "type": null
+   }
+  ],
+  "BrakeRotorSpeedTooHigh": [
+   {
+    "file": "CCI/@Control System Software@BrakeRotorSpeedTooHigh.json",
+    "system": "CCI",
+    "path": [
+     "Control System Software"
+    ],
+    "data_type": "bool",
+    "domain": "SafetyProtocol",
+    "id": "2818",
+    "rate_ms": "10",
+    "latency_ms": "10",
+    "sequence": "SafetySystemProtocolDebug_Seq",
+    "type": "Input"
+   },
+   {
+    "file": "CCI/@PilzNac@BrakeRotorSpeedTooHigh.json",
+    "system": "CCI",
+    "path": [
+     "PilzNac"
+    ],
+    "data_type": null,
+    "domain": null,
+    "id": "2818",
+    "rate_ms": null,
+    "latency_ms": null,
+    "sequence": null,
+    "type": null
+   }
+  ],
+  "SafetySystemBrakeReleaseFailReason": [
+   {
+    "file": "CCI/@Safety system@SafetySystemBrakeReleaseFailReason.json",
+    "system": "CCI",
+    "path": [
+     "Safety system"
+    ],
+    "data_type": "int",
+    "domain": null,
+    "id": "23207",
+    "rate_ms": null,
+    "latency_ms": null,
+    "sequence": null,
+    "type": null
+   }
+  ],
+  "BrakeApplyValve1Opened": [
+   {
+    "file": "CCI/@Control System Software@BrakeApplyValve1Opened.json",
+    "system": "CCI",
+    "path": [
+     "Control System Software"
+    ],
+    "data_type": "bool",
+    "domain": null,
+    "id": "2807",
+    "rate_ms": null,
+    "latency_ms": null,
+    "sequence": null,
+    "type": null
+   },
+   {
+    "file": "CCI/@PilzNac@BrakeApplyValve1Opened.json",
+    "system": "CCI",
+    "path": [
+     "PilzNac"
+    ],
+    "data_type": null,
+    "domain": null,
+    "id": "2807",
+    "rate_ms": null,
+    "latency_ms": null,
+    "sequence": null,
+    "type": null
+   }
+  ],
+  "SafetySystemBrakeApplied": [
+   {
+    "file": "CCI/@Control System Software@SafetySystemBrakeApplied.json",
+    "system": "CCI",
+    "path": [
+     "Control System Software"
+    ],
+    "data_type": "bool",
+    "domain": null,
+    "id": "2816",
+    "rate_ms": null,
+    "latency_ms": null,
+    "sequence": null,
+    "type": null
+   }
+  ],
+  "SafetySystemBrakeAppliedEPitchActivate": [
+   {
+    "file": "CCI/@Control System Software@SafetySystemBrakeAppliedEPitchActivate.json",
+    "system": "CCI",
+    "path": [
+     "Control System Software"
+    ],
+    "data_type": "bool",
+    "domain": null,
+    "id": "16412",
+    "rate_ms": null,
+    "latency_ms": null,
+    "sequence": null,
+    "type": null
+   }
+  ],
+  "BrakeManualSwitchApplied": [
+   {
+    "file": "CCI/@Control System Software@BrakeManualSwitchApplied.json",
+    "system": "CCI",
+    "path": [
+     "Control System Software"
+    ],
+    "data_type": "bool",
+    "domain": null,
+    "id": "2806",
+    "rate_ms": null,
+    "latency_ms": null,
+    "sequence": null,
+    "type": null
+   },
+   {
+    "file": "CCI/@PilzNac@BrakeManualSwitchApplied.json",
+    "system": "CCI",
+    "path": [
+     "PilzNac"
+    ],
+    "data_type": null,
+    "domain": null,
+    "id": "2806",
+    "rate_ms": null,
+    "latency_ms": null,
+    "sequence": null,
+    "type": null
+   }
+  ],
+  "BrakeApplyValve1Open": [
+   {
+    "file": "CCI/@Control System Software@BrakeApplyValve1Open.json",
+    "system": "CCI",
+    "path": [
+     "Control System Software"
+    ],
+    "data_type": "bool",
+    "domain": null,
+    "id": "2207",
+    "rate_ms": "100",
+    "latency_ms": "100",
+    "sequence": "Brake_Seq",
+    "type": "Output"
+   },
+   {
+    "file": "CCI/@PilzNac@BrakeApplyValve1Open.json",
+    "system": "CCI",
+    "path": [
+     "PilzNac"
+    ],
+    "data_type": null,
+    "domain": null,
+    "id": "2207",
+    "rate_ms": null,
+    "latency_ms": null,
+    "sequence": null,
+    "type": "Output"
+   }
+  ],
+  "SafetySystemBrakeApplyValve1ManualOpenRequest": [
+   {
+    "file": "CCI/@Safety System BM@SafetySystemBrakeApplyValve1ManualOpenRequest.json",
+    "system": "CCI",
+    "path": [
+     "Safety System BM"
+    ],
+    "data_type": "bool",
+    "domain": null,
+    "id": "22808",
+    "rate_ms": null,
+    "latency_ms": null,
+    "sequence": null,
+    "type": "Output"
+   }
+  ],
+  "GeneratorTachoSpeed": [
+   {
+    "file": "CCI/@Control System Software@GeneratorTachoSpeed.json",
+    "system": "CCI",
+    "path": [
+     "Control System Software"
+    ],
+    "data_type": "angular_velocity",
+    "domain": "Standard",
+    "id": "114",
+    "rate_ms": "100",
+    "latency_ms": "10",
+    "sequence": "ProdCtrl_Seq",
+    "type": "Input"
+   }
+  ],
+  "BrakeApplyValve2Opened": [
+   {
+    "file": "CCI/@Control System Software@BrakeApplyValve2Opened.json",
+    "system": "CCI",
+    "path": [
+     "Control System Software"
+    ],
+    "data_type": "bool",
+    "domain": null,
+    "id": "2808",
+    "rate_ms": null,
+    "latency_ms": null,
+    "sequence": null,
+    "type": null
+   },
+   {
+    "file": "CCI/@PilzNac@BrakeApplyValve2Opened.json",
+    "system": "CCI",
+    "path": [
+     "PilzNac"
+    ],
+    "data_type": null,
+    "domain": null,
+    "id": "2808",
+    "rate_ms": null,
+    "latency_ms": null,
+    "sequence": null,
+    "type": null
+   }
+  ],
+  "SafetySystemBrakeReleaseAllowed": [
+   {
+    "file": "CCI/@Safety system@SafetySystemBrakeReleaseAllowed.json",
+    "system": "CCI",
+    "path": [
+     "Safety system"
+    ],
+    "data_type": "bool",
+    "domain": null,
+    "id": "23208",
+    "rate_ms": null,
+    "latency_ms": null,
+    "sequence": null,
+    "type": null
+   }
+  ],
+  "SafetySystemBrakeManualControlRequest": [
+   {
+    "file": "CCI/@Safety System BM@SafetySystemBrakeManualControlRequest.json",
+    "system": "CCI",
+    "path": [
+     "Safety System BM"
+    ],
+    "data_type": "bool",
+    "domain": null,
+    "id": "22759",
+    "rate_ms": null,
+    "latency_ms": null,
+    "sequence": null,
+    "type": "Output"
+   }
+  ],
+  "BrakeDrainValveOpened": [
+   {
+    "file": "CCI/@Control System Software@BrakeDrainValveOpened.json",
+    "system": "CCI",
+    "path": [
+     "Control System Software"
+    ],
+    "data_type": "bool",
+    "domain": null,
+    "id": "2809",
+    "rate_ms": null,
+    "latency_ms": null,
+    "sequence": null,
+    "type": null
+   },
+   {
+    "file": "CCI/@PilzNac@BrakeDrainValveOpened.json",
+    "system": "CCI",
+    "path": [
+     "PilzNac"
+    ],
+    "data_type": null,
+    "domain": null,
+    "id": "2809",
+    "rate_ms": null,
+    "latency_ms": null,
+    "sequence": null,
+    "type": null
+   }
+  ],
+  "SafetySystemBrakeApplyValve2ManualOpenRequest": [
+   {
+    "file": "CCI/@Safety System BM@SafetySystemBrakeApplyValve2ManualOpenRequest.json",
+    "system": "CCI",
+    "path": [
+     "Safety System BM"
+    ],
+    "data_type": "bool",
+    "domain": null,
+    "id": "22809",
+    "rate_ms": null,
+    "latency_ms": null,
+    "sequence": null,
+    "type": "Output"
+   }
+  ],
+  "BrakeApplyValve2Open": [
+   {
+    "file": "CCI/@Control System Software@BrakeApplyValve2Open.json",
+    "system": "CCI",
+    "path": [
+     "Control System Software"
+    ],
+    "data_type": "bool",
+    "domain": null,
+    "id": "2208",
+    "rate_ms": "100",
+    "latency_ms": "100",
+    "sequence": "Brake_Seq",
+    "type": "Output"
+   },
+   {
+    "file": "CCI/@PilzNac@BrakeApplyValve2Open.json",
+    "system": "CCI",
+    "path": [
+     "PilzNac"
+    ],
+    "data_type": null,
+    "domain": null,
+    "id": "2208",
+    "rate_ms": null,
+    "latency_ms": null,
+    "sequence": null,
+    "type": "Output"
+   }
+  ],
+  "BrakeDrainValveOpen": [
+   {
+    "file": "CCI/@Control System Software@BrakeDrainValveOpen.json",
+    "system": "CCI",
+    "path": [
+     "Control System Software"
+    ],
+    "data_type": "bool",
+    "domain": null,
+    "id": "2209",
+    "rate_ms": "100",
+    "latency_ms": "100",
+    "sequence": "Brake_Seq",
+    "type": "Output"
+   },
+   {
+    "file": "CCI/@PilzNac@BrakeDrainValveOpen.json",
+    "system": "CCI",
+    "path": [
+     "PilzNac"
+    ],
+    "data_type": null,
+    "domain": null,
+    "id": "2209",
+    "rate_ms": null,
+    "latency_ms": null,
+    "sequence": null,
+    "type": "Output"
+   }
+  ],
+  "SafetySystemBrakeDrainValveManualOpenRequest": [
+   {
+    "file": "CCI/@Safety System BM@SafetySystemBrakeDrainValveManualOpenRequest.json",
+    "system": "CCI",
+    "path": [
+     "Safety System BM"
+    ],
+    "data_type": "bool",
+    "domain": null,
+    "id": "22810",
+    "rate_ms": null,
+    "latency_ms": null,
+    "sequence": null,
+    "type": "Output"
+   }
+  ],
+  "SafetySystemBrakeApplyFailReason": [
+   {
+    "file": "CCI/@Safety system@Protocol Signals@SafetySystemBrakeApplyFailReason.json",
+    "system": "CCI",
+    "path": [
+     "Safety system",
+     "Protocol Signals"
+    ],
+    "data_type": "int",
+    "domain": null,
+    "id": "16652",
+    "rate_ms": null,
+    "latency_ms": null,
+    "sequence": null,
+    "type": null
+   }
+  ],
+  "SafetySystemBrakeApplyRequest": [
+   {
+    "file": "CCI/@Safety System BM@SafetySystemBrakeApplyRequest.json",
+    "system": "CCI",
+    "path": [
+     "Safety System BM"
+    ],
+    "data_type": "bool",
+    "domain": null,
+    "id": "22762",
+    "rate_ms": null,
+    "latency_ms": null,
+    "sequence": null,
+    "type": "Output"
+   }
+  ],
+  "BrakeApplyValve2Faulty": [
+   {
+    "file": "UndefinedSystem/@UndefinedFunction@BrakeApplyValve2Faulty.json",
+    "system": "UndefinedSystem",
+    "path": [
+     "UndefinedFunction"
+    ],
+    "data_type": "bool",
+    "domain": null,
+    "id": "10997",
+    "rate_ms": null,
+    "latency_ms": null,
+    "sequence": null,
+    "type": null
+   }
+  ],
+  "BrakeDrainValveFaulty": [
+   {
+    "file": "UndefinedSystem/@UndefinedFunction@BrakeDrainValveFaulty.json",
+    "system": "UndefinedSystem",
+    "path": [
+     "UndefinedFunction"
+    ],
+    "data_type": "bool",
+    "domain": null,
+    "id": "10998",
+    "rate_ms": null,
+    "latency_ms": null,
+    "sequence": null,
+    "type": null
+   }
+  ],
+  "BrakeApplyValve1Faulty": [
+   {
+    "file": "UndefinedSystem/@UndefinedFunction@BrakeApplyValve1Faulty.json",
+    "system": "UndefinedSystem",
+    "path": [
+     "UndefinedFunction"
+    ],
+    "data_type": "bool",
+    "domain": null,
+    "id": "10996",
+    "rate_ms": null,
+    "latency_ms": null,
+    "sequence": null,
+    "type": null
+   }
+  ],
+  "RotorLockSystemPosition": [
+   {
+    "file": "NLE/@RotorLock@RotorLockSystemPosition.json",
+    "system": "NLE",
+    "path": [
+     "RotorLock"
+    ],
+    "data_type": "int",
+    "domain": "Safety",
+    "id": "20234",
+    "rate_ms": null,
+    "latency_ms": null,
+    "sequence": "=\"SCP_\" + (Mapping(Signal).UnitNo ?? 0) + \"_IOSignals_seq\"",
+    "type": null
+   }
+  ],
+  "BrakeApplyValve2CBOk": [
+   {
+    "file": "WIC/@PIA@BrakeApplyValve2CBOk.json",
+    "system": "WIC",
+    "path": [
+     "PIA"
+    ],
+    "data_type": "bool",
+    "domain": "Standard",
+    "id": "2173",
+    "rate_ms": "100",
+    "latency_ms": "100",
+    "sequence": "Brake_Seq",
+    "type": "Input"
+   }
+  ],
+  "BrakeDrainValveCBOk": [
+   {
+    "file": "WIC/@PIA@BrakeDrainValveCBOk.json",
+    "system": "WIC",
+    "path": [
+     "PIA"
+    ],
+    "data_type": "bool",
+    "domain": "Standard",
+    "id": "2174",
+    "rate_ms": "100",
+    "latency_ms": "100",
+    "sequence": "Brake_Seq",
+    "type": "Input"
+   }
+  ],
+  "BrakeAccumulatorPress": [
+   {
+    "file": "WIC/@Hydraulic Nacelle@Brake system@BrakeAccumulatorPress.json",
+    "system": "WIC",
+    "path": [
+     "Hydraulic Nacelle",
+     "Brake system"
+    ],
+    "data_type": "pressure",
+    "domain": "Standard",
+    "id": "2198",
+    "rate_ms": "100",
+    "latency_ms": "100",
+    "sequence": "BrakeAccu_Seq",
+    "type": "Input"
+   }
+  ],
+  "BrakeSupplyValveOpen": [
+   {
+    "file": "WIC/@Hydraulic Nacelle@Brake system@BrakeSupplyValveOpen.json",
+    "system": "WIC",
+    "path": [
+     "Hydraulic Nacelle",
+     "Brake system"
+    ],
+    "data_type": "bool",
+    "domain": "Standard",
+    "id": "2183",
+    "rate_ms": "100",
+    "latency_ms": "100",
+    "sequence": "Brake_Seq",
+    "type": "Output"
+   }
+  ],
+  "BrakePress": [
+   {
+    "file": "WIC/@Hydraulic Nacelle@Brake system@BrakePress.json",
+    "system": "WIC",
+    "path": [
+     "Hydraulic Nacelle",
+     "Brake system"
+    ],
+    "data_type": "pressure",
+    "domain": "Standard",
+    "id": "2199",
+    "rate_ms": "100",
+    "latency_ms": "100",
+    "sequence": "Brake_Seq",
+    "type": "Input"
+   }
+  ],
+  "BrakeFeedbackApplied": [
+   {
+    "file": "WIC/@Hydraulic Nacelle@Brake system@BrakeFeedbackApplied.json",
+    "system": "WIC",
+    "path": [
+     "Hydraulic Nacelle",
+     "Brake system"
+    ],
+    "data_type": "bool",
+    "domain": "Standard",
+    "id": "2",
+    "rate_ms": "50",
+    "latency_ms": "50",
+    "sequence": "Brake_50_seq",
+    "type": "Input"
+   }
+  ],
+  "BrakeApplyValve1CBOk": [
+   {
+    "file": "WIC/@PIA@BrakeApplyValve1CBOk.json",
+    "system": "WIC",
+    "path": [
+     "PIA"
+    ],
+    "data_type": "bool",
+    "domain": "Standard",
+    "id": "2172",
+    "rate_ms": "100",
+    "latency_ms": "100",
+    "sequence": "Brake_Seq",
+    "type": "Input"
+   }
+  ],
+  "BrakeWearIndicator2Ok": [
+   {
+    "file": "PTR/@HS brake system@BrakeWearIndicator2Ok.json",
+    "system": "PTR",
+    "path": [
+     "HS brake system"
+    ],
+    "data_type": "bool",
+    "domain": "Standard",
+    "id": "6959",
+    "rate_ms": "100",
+    "latency_ms": "100",
+    "sequence": "Brake_Seq",
+    "type": "Input"
+   }
+  ],
+  "BrakeThermistorOK": [
+   {
+    "file": "PTR/@HS brake system@BrakeThermistorOK.json",
+    "system": "PTR",
+    "path": [
+     "HS brake system"
+    ],
+    "data_type": "bool",
+    "domain": "Standard",
+    "id": "1",
+    "rate_ms": "100",
+    "latency_ms": "100",
+    "sequence": "Brake_Seq",
+    "type": "Input"
+   }
+  ],
+  "BrakeWearIndicatorOK": [
+   {
+    "file": "PTR/@HS brake system@BrakeWearIndicatorOK.json",
+    "system": "PTR",
+    "path": [
+     "HS brake system"
+    ],
+    "data_type": "bool",
+    "domain": "Standard",
+    "id": "2191",
+    "rate_ms": "100",
+    "latency_ms": "100",
+    "sequence": "Brake_Seq",
+    "type": "Input"
+   }
+  ],
+  "BrakeWearIndicator1Ok": [
+   {
+    "file": "PTR/@HS brake system@BrakeWearIndicator1Ok.json",
+    "system": "PTR",
+    "path": [
+     "HS brake system"
+    ],
+    "data_type": "bool",
+    "domain": "Standard",
+    "id": "6957",
+    "rate_ms": "100",
+    "latency_ms": "100",
+    "sequence": "Brake_Seq",
+    "type": "Input"
+   }
+  ],
+  "BrakeThermistor2Ok": [
+   {
+    "file": "PTR/@HS brake system@BrakeThermistor2Ok.json",
+    "system": "PTR",
+    "path": [
+     "HS brake system"
+    ],
+    "data_type": "bool",
+    "domain": "Standard",
+    "id": "6955",
+    "rate_ms": "100",
+    "latency_ms": "100",
+    "sequence": "Brake_Seq",
+    "type": "Input"
+   }
+  ],
+  "BrakeThermistor1Ok": [
+   {
+    "file": "PTR/@HS brake system@BrakeThermistor1Ok.json",
+    "system": "PTR",
+    "path": [
+     "HS brake system"
+    ],
+    "data_type": "bool",
+    "domain": "Standard",
+    "id": "6953",
+    "rate_ms": "100",
+    "latency_ms": "100",
+    "sequence": "Brake_Seq",
+    "type": "Input"
+   }
+  ]
+ }
+}

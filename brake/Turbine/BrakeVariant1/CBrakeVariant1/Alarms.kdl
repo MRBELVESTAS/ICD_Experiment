@@ -1,0 +1,540 @@
+// Alarms = supervisions. Source: combined_datamodel.json $.Supervisions completed/corrected by the runtime data-model
+// definitions BrakeVariant1/*Sx.yml (final source of truth). `when` conditions are not modelled (no Behavior.kdl).
+
+alarm "BrakeSignalFault" id="ALM-BRV1-0001" since="1.0.0" {
+    vmp-global-id 11522
+    vmp-classic-id 11522
+    uuid "a645d7d5-6dd8-4332-8bb3-bd0124e066df"  // runtime BrakeVariant1 definition (is-a Turbine.BrakeSignalFault, shared uuid 1ef8dbb8-b0f2-45e3-bf21-1c8f1aa90c8a)
+    description "This alarm is raised on status signal failure"
+    initial-type "alarm"
+    ack-type-required "auto"
+    max-auto-count 3
+    max-auto-period "1 hour"
+    stabilize-period "10 seconds"
+    iec-category "forced-outage"
+    iec-optional-category "other-error"
+    trigger-time-trace #true
+    paneltext "BrakeSignalFault"
+    logtext "Brake signal fault"
+    shutdown-type "pause-slow"
+    engineering-system "PTR_Brk"
+    trace requirement="REQ-BRK-TBD" datamodel="/Turbine/Brake/BrakeSignalFaultSx,/Turbine/BrakeVariant1/BrakeSignalFaultSx,/Turbine/BrakeVariant2/BrakeSignalFaultSx" evidence="runtime: raised by StatusSignalSupervision of the status inputs (attach with tag::Px_SignalFaultDelay / Sx_BrakeSignalFault) + BrakeVariant1/BrakeSignalFaultSx.yml" yml="BrakeVariant1/BrakeSignalFaultSx.yml" test="BrakeVariant1Test.cpp:CBrakeVariant1BrakeThermistorTest,BrakeVariant1Test.cpp:CBrakeVariant1CtrlApplyReleaseTest"
+}
+
+alarm "BrakeAccDrainingTooOften" id="ALM-BRV1-0002" since="1.0.0" {
+    vmp-global-id 5949
+    vmp-classic-id 5949
+    uuid "7a23b90b-83de-49c5-65bf-27a213d49142"
+    description "The warning indicates that brake accumulator is drained too often"
+    parameters "BrakeAccDrainingMaxCount" "BrakeAccDrainingMaxActivationTime"
+    initial-type "warning"
+    ack-type-required "remote"
+    // warning-timeout omitted: datamodel WarningTimeoutSeconds=-1 (disabled); Period cannot express it
+    // max-auto-count/-period omitted: runtime value "1 year" is not a Period
+    iec-category "forced-outage"
+    iec-optional-category "brake-error"
+    trigger-time-trace #true
+    paneltext "BrakeAccDrainingTooOfte:___"
+    logtext "Brake Accumulator Draining Too Often"
+    shutdown-type "pause-slow"
+    engineering-system "PTR_Brk"
+    trace requirement="REQ-BRK-TBD" datamodel="/Turbine/BrakeVariant1/BrakeAccDrainingTooOftenSx" evidence="runtime: attached supervision object (BrakeVariant1.cpp) + BrakeVariant1/BrakeAccDrainingTooOftenSx.yml" yml="BrakeVariant1/BrakeAccDrainingTooOftenSx.yml" test="BrakeVariant1Test.cpp:CBrakeVariant1BrakeAccumulatorDrainingTest"
+}
+
+alarm "BrakeAccumulatorPressLow" id="ALM-BRV1-0003" since="1.0.0" {
+    vmp-global-id 2875
+    vmp-classic-id 2875
+    uuid "13009889-b6dd-4b0a-973c-27f6b53e27f1"
+    description "The warning indicates that the Brake Accumulator Pressure drops below a certain limit"
+    parameters "AccumulatorPressureLimitBrakeReleased" "AccumulatorPressureLimitBrakeApplied" "AccumulatorPressureHyst" "PressureSupervisionTime"
+    initial-type "warning"
+    ack-type-required "auto"
+    // warning-timeout omitted: datamodel WarningTimeoutSeconds=-1 (disabled); Period cannot express it
+    max-auto-count 0
+    max-auto-period "1 hour"
+    stabilize-period "1 minute"
+    iec-category "forced-outage"
+    iec-optional-category "hydraulic-error"
+    trigger-time-trace #true
+    paneltext "BrakeAccumulatorPressLow___bar"
+    logtext "Brake Accumulator Pressure Low"
+    shutdown-type "pause-slow"
+    engineering-system "HUB_Brk"
+    trace requirement="REQ-BRK-TBD" datamodel="/Turbine/BrakeVariant1/BrakeAccumulatorPressLowSx" evidence="runtime: attached supervision object (BrakeVariant1.cpp) + BrakeVariant1/BrakeAccumulatorPressLowSx.yml" yml="BrakeVariant1/BrakeAccumulatorPressLowSx.yml" test="BrakeVariant1Test.cpp:CBrakeVariant1BrakePressureTest,BrakeVariant1Test.cpp:CBrakeVariant1CtrlApplyReleaseTest"
+}
+
+alarm "BrakeAccumulatorPressLowManInNacelle" id="ALM-BRV1-0004" since="1.0.0" {
+    vmp-global-id 2876
+    vmp-classic-id 2876
+    uuid "485060b2-69a8-4b99-9e4b-26d48fc1142f"
+    description "The alarm indicates that the Brake Accumulator Pressure drops below a certain limit, when there is personnel in the nacelle"
+    parameters "AccumulatorPressureLimitBrakeReleased" "AccumulatorPressureLimitBrakeApplied" "AccumulatorPressureHyst" "PressureSupervisionTime"
+    initial-type "alarm"
+    ack-type-required "auto"
+    max-auto-count 0
+    max-auto-period "1 hour"
+    stabilize-period "1 minute"
+    iec-category "forced-outage"
+    iec-optional-category "other-error"
+    trigger-time-trace #true
+    paneltext "BrakeAccPressLowManInNac___bar"
+    logtext "Brake Accumulator Pressure Low - Man in Nacelle"
+    shutdown-type "pause-slow"
+    engineering-system "HUB_Brk"
+    trace requirement="REQ-BRK-TBD" datamodel="/Turbine/BrakeVariant1/BrakeAccumulatorPressLowManInNacelleSx" evidence="runtime: attached supervision object (BrakeVariant1.cpp) + BrakeVariant1/BrakeAccumulatorPressLowManInNacelleSx.yml" yml="BrakeVariant1/BrakeAccumulatorPressLowManInNacelleSx.yml" test="BrakeVariant1Test.cpp:CBrakeVariant1BrakePressureTest"
+}
+
+alarm "BrakeAccumulatorPressSignalFault" id="ALM-BRV1-0005" since="1.0.0" {
+    vmp-global-id 10105
+    vmp-classic-id 10105
+    uuid "2d2778dd-f789-47e2-b602-54b4d3337de8"
+    description "This alarm is raised on status signal failure"
+    initial-type "alarm"
+    ack-type-required "auto"
+    max-auto-count 3
+    max-auto-period "1 hour"
+    stabilize-period "10 seconds"
+    iec-category "forced-outage"
+    iec-optional-category "other-error"
+    trigger-time-trace #true
+    paneltext "BrakeAccumulatorPress"
+    logtext "BrakeAccumulatorPressSignalFault"
+    shutdown-type "pause-slow"
+    engineering-system "PTR_Brk"
+    trace requirement="REQ-BRK-TBD" datamodel="/Turbine/BrakeVariant1/BrakeAccumulatorPressSignalFaultSx" evidence="runtime: raised by StatusSignalSupervision of the status inputs (attach with tag::Px_SignalFaultDelay / Sx_BrakeSignalFault) + BrakeVariant1/BrakeAccumulatorPressSignalFaultSx.yml" yml="BrakeVariant1/BrakeAccumulatorPressSignalFaultSx.yml" test="BrakeVariant1Test.cpp:CBrakeVariant1BrakePressureTest"
+}
+
+alarm "BrakeAccumulatorPressTooHigh" id="ALM-BRV1-0006" since="1.0.0" {
+    vmp-global-id 6508
+    vmp-classic-id 6508
+    uuid "c26e9bf5-2a67-4172-9a5a-01eea994b352"
+    description "This alarm is raised when the accumulator pressure is above a specified limit"
+    parameters "BrakeAccumulatorPressureMaxLimit" "ThermalConditionStabilizeTime" "BrakeAccumulatorPressureMaxLimitHyst"
+    initial-type "alarm"
+    ack-type-required "auto"
+    max-auto-count 4
+    max-auto-period "24 hours"
+    stabilize-period "10 seconds"
+    iec-category "forced-outage"
+    iec-optional-category "other-error"
+    trigger-time-trace #true
+    paneltext "BrakeAccPressTooHigh___bar"
+    logtext "BrakeVariant1 - BrakeAccumulatorPressTooHigh"
+    shutdown-type "stop-slow"
+    engineering-system "HUB_Brk"
+    trace requirement="REQ-BRK-TBD" datamodel="/Turbine/BrakeVariant1/BrakeAccumulatorPressTooHighSx" evidence="runtime: attached supervision object (BrakeVariant1.cpp) + BrakeVariant1/BrakeAccumulatorPressTooHighSx.yml" yml="BrakeVariant1/BrakeAccumulatorPressTooHighSx.yml" test="BrakeVariant1Test.cpp:CBrakeVariant1BrakePressureTest,BrakeVariant1Test.cpp:CBrakeVariant1CtrlApplyReleaseTest"
+}
+
+alarm "BrakeAppliedInProductionState" id="ALM-BRV1-0007" since="1.0.0" {
+    vmp-global-id 3099
+    vmp-classic-id 3099
+    uuid "90d4345f-7545-4a31-be7c-7c226981f883"
+    description "This alarm is raised if the brake is applied when the turbine is in or entering production"
+    initial-type "alarm"
+    ack-type-required "remote"
+    iec-category "forced-outage"
+    iec-optional-category "other-error"
+    trigger-time-trace #true
+    paneltext "BrakeAppliedInProduction"
+    logtext "Brake Applied In Production State"
+    shutdown-type "stop-slow"
+    engineering-system "CHW"
+    trace requirement="REQ-BRK-TBD" datamodel="/Turbine/BrakeVariant1/BrakeAppliedInProductionStateSx,/Turbine/BrakeVariant2/BrakeAppliedInProductionStateSx" evidence="runtime: attached supervision object (BrakeVariant1.cpp) + BrakeVariant1/BrakeAppliedInProductionStateSx.yml" yml="BrakeVariant1/BrakeAppliedInProductionStateSx.yml" test="BrakeVariant1Test.cpp:CBrakeVariant1BrakeAppliedInProductionTest"
+}
+
+alarm "BrakeAppliedTooLongTime" id="ALM-BRV1-0008" since="1.0.0" {
+    vmp-global-id 10325
+    vmp-classic-id 10325
+    uuid "83634906-aefc-45cd-9a8d-09a9457adfbc"
+    description "This alarm is triggered when the brake has been applied for too long"
+    parameters "BrakeApplyMaxTime" "RotorLockFeedbackSignalAvailable"
+    initial-type "alarm"
+    ack-type-required "auto"
+    max-auto-count 0
+    max-auto-period "0 seconds"
+    stabilize-period "0 seconds"
+    iec-category "forced-outage"
+    iec-optional-category "brake-error"
+    trigger-time-trace #true
+    paneltext "BrakeAppliedTooLongTime"
+    logtext "Brake Applied Too Long Time"
+    shutdown-type "pause-slow"
+    engineering-system "TCS_Hydr"
+    trace requirement="REQ-BRK-TBD" datamodel="/Turbine/BrakeVariant1/BrakeAppliedTooLongTimeSx" evidence="runtime: attached supervision object (BrakeVariant1.cpp) + BrakeVariant1/BrakeAppliedTooLongTimeSx.yml" yml="BrakeVariant1/BrakeAppliedTooLongTimeSx.yml" test="BrakeVariant1Test.cpp:CBrakeVariant1BrakeAppliedTooLongTimeTest"
+}
+
+alarm "BrakeApplyError" id="ALM-BRV1-0009" since="1.0.0" feature="ApplyErrorWarningMode" {
+    vmp-global-id 5715
+    vmp-classic-id 5715
+    uuid "10f01275-5555-4739-a540-e6d621ce1ba1"
+    description "This warning is reported when the brake cannot be applied The warning is reported when the brake has been ordered to be applied, but it is detected that it is not applied"
+    parameters "BrakeApplyPressStableTime" "BrakeFeedbackErrorStableTime" "BrakeAppliedToggleCount" "BrakeAppliedToggleCountTime"
+    initial-type "warning"
+    ack-type-required "auto"
+    // warning-timeout omitted: datamodel WarningTimeoutSeconds=-1 (disabled); Period cannot express it
+    max-auto-count 2
+    max-auto-period "1 hour"
+    stabilize-period "10 seconds"
+    iec-category "forced-outage"
+    iec-optional-category "brake-error"
+    trigger-time-trace #true
+    paneltext "Brake apply error"
+    logtext "BreakVariant1 - Brake Apply Error"
+    shutdown-type "pause-slow"
+    engineering-system "PTR_Brk"
+    trace requirement="REQ-BRK-TBD" datamodel="/Turbine/BrakeVariant1/BrakeApplyErrorSx" evidence="runtime: attached supervision object (BrakeVariant1.cpp) + BrakeVariant1/BrakeApplyErrorSx.yml" yml="BrakeVariant1/BrakeApplyErrorSx.yml" test="BrakeVariant1Test.cpp:CBrakeVariant1BrakeFeedbackTest"
+}
+
+alarm "BrakeApplyError1" id="ALM-BRV1-0010" since="1.0.0" feature="ApplyErrorAlarmMode" {
+    vmp-global-id 6666
+    vmp-classic-id 6666
+    uuid "c53caa5a-867d-4ff1-a413-c6ac11d27d76"
+    description "This alarm is reported when the brake cannot be applied The alarm is reported when the brake has been ordered to be applied, but it is detected that it is not applied"
+    parameters "BrakeApplyPressStableTime" "BrakeFeedbackErrorStableTime" "BrakeAppliedToggleCount" "BrakeAppliedToggleCountTime"
+    initial-type "alarm"
+    ack-type-required "auto"
+    max-auto-count 2
+    max-auto-period "1 hour"
+    stabilize-period "10 seconds"
+    iec-category "forced-outage"
+    iec-optional-category "brake-error"
+    trigger-time-trace #true
+    paneltext "Brake apply error"
+    logtext "BrakeVariant1 - Brake Apply Error1"
+    shutdown-type "stop-slow"
+    engineering-system "PTR_Brk"
+    trace requirement="REQ-BRK-TBD" datamodel="/Turbine/BrakeVariant1/BrakeApplyError1Sx" evidence="runtime: attached supervision object (BrakeVariant1.cpp) + BrakeVariant1/BrakeApplyError1Sx.yml" yml="BrakeVariant1/BrakeApplyError1Sx.yml" test="BrakeVariant1Test.cpp:CBrakeVariant1BrakeFeedbackTest"
+}
+
+alarm "BrakeApplyValve1CBActivated" id="ALM-BRV1-0011" since="1.0.0" feature="ValveCBFeedback" {
+    vmp-global-id 2872
+    vmp-classic-id 2872
+    uuid "bb274a33-a191-440b-b806-6476866ff75e"
+    description "The warning indicates that the circuit breaker to the brake apply valve 1 is opened"
+    initial-type "warning"
+    ack-type-required "auto"
+    // warning-timeout omitted: datamodel WarningTimeoutSeconds=-1 (disabled); Period cannot express it
+    max-auto-count 0
+    max-auto-period "1 hour"
+    stabilize-period "1 minute"
+    iec-category "forced-outage"
+    iec-optional-category "brake-error"
+    trigger-time-trace #true
+    paneltext "BrakeApplyValve1CBActivated"
+    logtext "Brake Apply Valve 1 CB Activated"
+    shutdown-type "pause-slow"
+    engineering-system "PTR_Brk"
+    trace requirement="REQ-BRK-TBD" datamodel="/Turbine/BrakeVariant1/BrakeApplyValve1CBActivatedSx" evidence="runtime: attached supervision object (BrakeVariant1.cpp) + BrakeVariant1/BrakeApplyValve1CBActivatedSx.yml" yml="BrakeVariant1/BrakeApplyValve1CBActivatedSx.yml" test="BrakeVariant1Test.cpp:CBrakeVariant1BrakeWearAndCBTest"
+}
+
+alarm "BrakeApplyValve1Faulty" id="ALM-BRV1-0012" since="1.0.0" feature="ValveFaultSupervision" {
+    vmp-global-id 5695
+    vmp-classic-id 5695
+    uuid "1351dd0d-e6a9-412e-9ad0-5b832ab3732b"
+    description "The alarm is reported if the safety system detects a faulty brake apply valve 1 The alarm is reported when **IO"
+    initial-type "alarm"
+    ack-type-required "auto"
+    max-auto-count 3
+    max-auto-period "1 hour"
+    stabilize-period "1 minute"
+    iec-category "forced-outage"
+    iec-optional-category "brake-error"
+    trigger-time-trace #true
+    paneltext "BrakeApplyValve1Faulty"
+    logtext "BrakeVariant1 - Brake Apply Valve 1 Faulty"
+    shutdown-type "pause-slow"
+    engineering-system "HUB_Brk"
+    trace requirement="REQ-BRK-TBD" datamodel="/Turbine/BrakeVariant1/BrakeApplyValve1FaultySx" evidence="runtime: attached supervision object (BrakeVariant1.cpp) + BrakeVariant1/BrakeApplyValve1FaultySx.yml" yml="BrakeVariant1/BrakeApplyValve1FaultySx.yml" test="BrakeVariant1Test.cpp:CBrakeVariant1BrakeFaultyValvesTest"
+}
+
+alarm "BrakeApplyValve2CBActivated" id="ALM-BRV1-0013" since="1.0.0" feature="ValveCBFeedback" {
+    vmp-global-id 2873
+    vmp-classic-id 2873
+    uuid "95ec3e50-055e-40bb-a910-f95c10659d00"
+    description "The warning indicates that the circuit breaker to the brake apply valve 2 is opened"
+    initial-type "warning"
+    ack-type-required "auto"
+    // warning-timeout omitted: datamodel WarningTimeoutSeconds=-1 (disabled); Period cannot express it
+    max-auto-count 0
+    max-auto-period "1 hour"
+    stabilize-period "1 minute"
+    iec-category "forced-outage"
+    iec-optional-category "brake-error"
+    trigger-time-trace #true
+    paneltext "BrakeApplyValve2CBActivated"
+    logtext "Brake Apply Valve 2 CB Activated"
+    shutdown-type "pause-slow"
+    engineering-system "PTR_Brk"
+    trace requirement="REQ-BRK-TBD" datamodel="/Turbine/BrakeVariant1/BrakeApplyValve2CBActivatedSx" evidence="runtime: attached supervision object (BrakeVariant1.cpp) + BrakeVariant1/BrakeApplyValve2CBActivatedSx.yml" yml="BrakeVariant1/BrakeApplyValve2CBActivatedSx.yml" test="BrakeVariant1Test.cpp:CBrakeVariant1BrakeWearAndCBTest"
+}
+
+alarm "BrakeApplyValve2Faulty" id="ALM-BRV1-0014" since="1.0.0" feature="ValveFaultSupervision" {
+    vmp-global-id 5696
+    vmp-classic-id 5696
+    uuid "ebe9c237-7fbd-4139-b391-b0fa74a0773c"
+    description "The alarm is reported if the safety system detects a faulty brake apply valve 2 The alarm is reported when **IO"
+    initial-type "alarm"
+    ack-type-required "auto"
+    max-auto-count 3
+    max-auto-period "1 hour"
+    stabilize-period "1 minute"
+    iec-category "forced-outage"
+    iec-optional-category "brake-error"
+    trigger-time-trace #true
+    paneltext "BrakeApplyValve2Faulty"
+    logtext "BrakeVariant1 - Brake Apply Valve 2 Faulty"
+    shutdown-type "pause-slow"
+    engineering-system "HUB_Brk"
+    trace requirement="REQ-BRK-TBD" datamodel="/Turbine/BrakeVariant1/BrakeApplyValve2FaultySx" evidence="runtime: attached supervision object (BrakeVariant1.cpp) + BrakeVariant1/BrakeApplyValve2FaultySx.yml" yml="BrakeVariant1/BrakeApplyValve2FaultySx.yml" test="BrakeVariant1Test.cpp:CBrakeVariant1BrakeFaultyValvesTest"
+}
+
+alarm "BrakeDrainingDurationError" id="ALM-BRV1-0015" since="1.0.0" {
+    vmp-global-id 5948
+    vmp-classic-id 5948
+    uuid "2ba103d7-ab74-4967-933b-5077fec919f4"
+    description "This alarm is raised if the brake accumulator draining is active for too long time"
+    parameters "BrakeAccDrainingMaxTime"
+    initial-type "alarm"
+    ack-type-required "remote"
+    max-auto-count 4
+    max-auto-period "1 hour"
+    stabilize-period "60 seconds"
+    iec-category "forced-outage"
+    iec-optional-category "brake-error"
+    trigger-time-trace #true
+    paneltext "BrakeDrainingDurationError"
+    logtext "Brake Accumulator Draining Duration Error"
+    shutdown-type "stop-slow"
+    engineering-system "HUB_Brk"
+    trace requirement="REQ-BRK-TBD" datamodel="/Turbine/BrakeVariant1/BrakeDrainingDurationErrorSx" evidence="runtime: attached supervision object (BrakeVariant1.cpp) + BrakeVariant1/BrakeDrainingDurationErrorSx.yml" yml="BrakeVariant1/BrakeDrainingDurationErrorSx.yml" test="BrakeVariant1Test.cpp:CBrakeVariant1BrakeAccumulatorDrainingTest"
+}
+
+alarm "BrakeDrainValveCBActivated" id="ALM-BRV1-0016" since="1.0.0" feature="ValveCBFeedback" {
+    vmp-global-id 2874
+    vmp-classic-id 2874
+    uuid "cd86031a-e5a4-4691-a48d-a4fbc09c8778"
+    description "The warning indicates that the circuit breaker to the brake drain valve is opened"
+    initial-type "warning"
+    ack-type-required "auto"
+    // warning-timeout omitted: datamodel WarningTimeoutSeconds=-1 (disabled); Period cannot express it
+    max-auto-count 0
+    max-auto-period "1 hour"
+    stabilize-period "1 minute"
+    iec-category "forced-outage"
+    iec-optional-category "brake-error"
+    trigger-time-trace #true
+    paneltext "BrakeDrainValveCBActivated"
+    logtext "Brake Apply Valve 3 CB Activated"
+    shutdown-type "pause-slow"
+    engineering-system "PTR_Brk"
+    trace requirement="REQ-BRK-TBD" datamodel="/Turbine/BrakeVariant1/BrakeDrainValveCBActivatedSx" evidence="runtime: attached supervision object (BrakeVariant1.cpp) + BrakeVariant1/BrakeDrainValveCBActivatedSx.yml" yml="BrakeVariant1/BrakeDrainValveCBActivatedSx.yml" test="BrakeVariant1Test.cpp:CBrakeVariant1BrakeWearAndCBTest"
+}
+
+alarm "BrakeDrainValveFaulty" id="ALM-BRV1-0017" since="1.0.0" feature="ValveFaultSupervision" {
+    vmp-global-id 5697
+    vmp-classic-id 5697
+    uuid "a90406a9-43d6-4b3f-b442-75b73964c5a3"
+    description "The alarm is reported if the safety system detects a faulty brake drain valve The alarm is reported when **IO"
+    initial-type "alarm"
+    ack-type-required "auto"
+    max-auto-count 3
+    max-auto-period "1 hour"
+    stabilize-period "1 minute"
+    iec-category "forced-outage"
+    iec-optional-category "brake-error"
+    trigger-time-trace #true
+    paneltext "BrakeDrainValveFaulty"
+    logtext "BrakeVariant1 - Brake Drain Valve Faulty"
+    shutdown-type "pause-slow"
+    engineering-system "HUB_Brk"
+    trace requirement="REQ-BRK-TBD" datamodel="/Turbine/BrakeVariant1/BrakeDrainValveFaultySx" evidence="runtime: attached supervision object (BrakeVariant1.cpp) + BrakeVariant1/BrakeDrainValveFaultySx.yml" yml="BrakeVariant1/BrakeDrainValveFaultySx.yml" test="BrakeVariant1Test.cpp:CBrakeVariant1BrakeFaultyValvesTest"
+}
+
+alarm "BrakeEmergencyPitchActivated" id="ALM-BRV1-0018" since="1.0.0" feature="EPitchBySafety" {
+    vmp-global-id 6507
+    vmp-classic-id 6507
+    uuid "1ce60fea-a7ed-4f17-80e8-00c8e56ef96b"
+    description "This alarm is raised if the safety system has activated the emergency pitch because the brake has been applied for too long time"
+    parameters "BrakeEPitchBySafetyEnabled"
+    initial-type "alarm"
+    ack-type-required "remote"
+    max-auto-count 0
+    max-auto-period "0 seconds"
+    stabilize-period "0 seconds"
+    iec-category "forced-outage"
+    iec-optional-category "other-error"
+    trigger-time-trace #true
+    paneltext "BrakeApplyTmo-ManPitchDisabled"
+    logtext "BrakeVariant1 - BrakeEmergencyPitchActivated"
+    shutdown-type "stop-slow"
+    engineering-system "PTR_Brk"
+    trace requirement="REQ-BRK-TBD" datamodel="/Turbine/BrakeVariant1/BrakeEmergencyPitchActivatedSx" evidence="runtime: attached supervision object (BrakeVariant1.cpp) + BrakeVariant1/BrakeEmergencyPitchActivatedSx.yml" yml="BrakeVariant1/BrakeEmergencyPitchActivatedSx.yml" test="BrakeVariant1Test.cpp:CBrakeVariant1BrakeApplyTimeoutTest"
+}
+
+alarm "BrakeHotHighBrakePressure" id="ALM-BRV1-0019" since="1.0.0" {
+    vmp-global-id 2878
+    vmp-classic-id 2878
+    uuid "b2bf79c7-6be5-4a42-8cbd-38698bdf8db7"
+    description "The alarm indicates that the brake temperature is too high when the brake pressure is above a certain limit"
+    parameters "ThermistorPressureLimit"
+    initial-type "alarm"
+    ack-type-required "remote"
+    max-auto-count 4
+    max-auto-period "1 hour"
+    stabilize-period "60 seconds"
+    iec-category "forced-outage"
+    iec-optional-category "other-error"
+    trigger-time-trace #true
+    paneltext "BrakeHotHighBrakePress___bar"
+    logtext "Brake Hot - High Brake Pressure"
+    shutdown-type "stop-slow"
+    engineering-system "HUB_Brk"
+    trace requirement="REQ-BRK-TBD" datamodel="/Turbine/BrakeVariant1/BrakeHotHighBrakePressureSx" evidence="runtime: attached supervision object (BrakeVariant1.cpp) + BrakeVariant1/BrakeHotHighBrakePressureSx.yml" yml="BrakeVariant1/BrakeHotHighBrakePressureSx.yml" test="BrakeVariant1Test.cpp:CBrakeVariant1BrakeThermistorTest"
+}
+
+alarm "BrakeHotLowBrakePressure" id="ALM-BRV1-0020" since="1.0.0" {
+    vmp-global-id 2877
+    vmp-classic-id 2877
+    uuid "7adeb90b-e3da-49c5-99bf-27f803d49442"
+    description "The alarm indicates that the brake temperature is too high when the brake pressure is below a certain limit"
+    parameters "ThermistorPressureLimit"
+    initial-type "alarm"
+    ack-type-required "remote"
+    max-auto-count 4
+    max-auto-period "1 hour"
+    stabilize-period "60 seconds"
+    iec-category "forced-outage"
+    iec-optional-category "other-error"
+    trigger-time-trace #true
+    paneltext "BrakeHotLowBrakePressure___bar"
+    logtext "Brake Hot - Low Brake Pressure"
+    shutdown-type "stop-slow"
+    engineering-system "HUB_Brk"
+    trace requirement="REQ-BRK-TBD" datamodel="/Turbine/BrakeVariant1/BrakeHotLowBrakePressureSx" evidence="runtime: attached supervision object (BrakeVariant1.cpp) + BrakeVariant1/BrakeHotLowBrakePressureSx.yml" yml="BrakeVariant1/BrakeHotLowBrakePressureSx.yml" test="BrakeVariant1Test.cpp:CBrakeVariant1BrakeThermistorTest"
+}
+
+alarm "BrakeLeakageLevel1" id="ALM-BRV1-0021" since="1.0.0" {
+    vmp-global-id 5376
+    vmp-classic-id 5376
+    uuid "7fb7d5d1-f35f-4838-8de0-36fcd928fe5b"
+    description "The warning indicates that there is a hydraulic leakage on the brake system"
+    parameters "BrakeLeakageSlidingWindowTime" "BrakeLeakageLevel1" "BrakeLeakageLevel1Hyst"
+    initial-type "warning"
+    ack-type-required "auto"
+    // warning-timeout omitted: datamodel WarningTimeoutSeconds=-1 (disabled); Period cannot express it
+    max-auto-count 4
+    max-auto-period "1 hour"
+    stabilize-period "1 minute"
+    iec-category "forced-outage"
+    iec-optional-category "brake-error"
+    trigger-time-trace #true
+    paneltext "Brake hydraulic leakage"
+    logtext "BrakeLeakageLevel1"
+    shutdown-type "pause-slow"
+    engineering-system "HUB_Brk"
+    trace requirement="REQ-BRK-TBD" datamodel="/Turbine/BrakeVariant1/BrakeLeakageLevel1Sx" evidence="runtime: attached supervision object (BrakeVariant1.cpp) + BrakeVariant1/BrakeLeakageLevel1Sx.yml" yml="BrakeVariant1/BrakeLeakageLevel1Sx.yml" test="BrakeVariant1Test.cpp:CBrakeVariant1BrakeLeakageTest"
+}
+
+alarm "BrakeLeakageLevel2" id="ALM-BRV1-0022" since="1.0.0" {
+    vmp-global-id 5377
+    vmp-classic-id 5377
+    uuid "ef3ba1d1-a2b2-4283-8ebc-1dd33504aca8"
+    description "The alarm indicates that the hydraulic leakage on the brake system is to high"
+    parameters "BrakeLeakageSlidingWindowTime" "BrakeLeakageLevel2" "BrakeLeakageLevel2Hyst"
+    initial-type "alarm"
+    ack-type-required "auto"
+    max-auto-count 5
+    max-auto-period "1 hour"
+    stabilize-period "1 minute"
+    iec-category "forced-outage"
+    iec-optional-category "brake-error"
+    trigger-time-trace #true
+    paneltext "Brake hydraulic leakage high"
+    logtext "BrakeLeakageLevel2"
+    shutdown-type "pause-slow"
+    engineering-system "HUB_Brk"
+    trace requirement="REQ-BRK-TBD" datamodel="/Turbine/BrakeVariant1/BrakeLeakageLevel2Sx" evidence="runtime: attached supervision object (BrakeVariant1.cpp) + BrakeVariant1/BrakeLeakageLevel2Sx.yml" yml="BrakeVariant1/BrakeLeakageLevel2Sx.yml" test="BrakeVariant1Test.cpp:CBrakeVariant1BrakeLeakageTest"
+}
+
+alarm "BrakePressSignalFault" id="ALM-BRV1-0023" since="1.0.0" {
+    vmp-global-id 10106
+    vmp-classic-id 10106
+    uuid "437f9d8d-1db9-467f-8cf5-4287bcd58b5d"
+    description "This alarm is raised on status signal failure"
+    initial-type "alarm"
+    ack-type-required "auto"
+    max-auto-count 3
+    max-auto-period "1 hour"
+    stabilize-period "10 seconds"
+    iec-category "forced-outage"
+    iec-optional-category "other-error"
+    trigger-time-trace #true
+    paneltext "BrakePress"
+    logtext "BrakePressSignalFault"
+    shutdown-type "pause-slow"
+    engineering-system "PTR_Brk"
+    trace requirement="REQ-BRK-TBD" datamodel="/Turbine/BrakeVariant1/BrakePressSignalFaultSx" evidence="runtime: raised by StatusSignalSupervision of the status inputs (attach with tag::Px_SignalFaultDelay / Sx_BrakeSignalFault) + BrakeVariant1/BrakePressSignalFaultSx.yml" yml="BrakeVariant1/BrakePressSignalFaultSx.yml" test="BrakeVariant1Test.cpp:CBrakeVariant1BrakePressureTest"
+}
+
+alarm "BrakePressureTooHigh" id="ALM-BRV1-0024" since="1.0.0" {
+    vmp-global-id 3096
+    vmp-classic-id 3096
+    uuid "9726fb07-0ec8-497b-ae9d-96407e244b84"
+    description "The warning indicates that the Brake Pressure exceeds a certain limit"
+    parameters "BrakePressureHigh" "BrakePressureHighHyst" "PressureSupervisionTime"
+    initial-type "warning"
+    ack-type-required "auto"
+    warning-timeout "7 hours"
+    max-auto-count 4
+    max-auto-period "1 hour"
+    stabilize-period "1 minute"
+    iec-category "forced-outage"
+    iec-optional-category "brake-error"
+    trigger-time-trace #true
+    paneltext "BrakePressureTooHigh___bar"
+    logtext "Brake Pressure Too High"
+    shutdown-type "pause-slow"
+    engineering-system "HUB_Brk"
+    trace requirement="REQ-BRK-TBD" datamodel="/Turbine/BrakeVariant1/BrakePressureTooHighSx" evidence="runtime: attached supervision object (BrakeVariant1.cpp) + BrakeVariant1/BrakePressureTooHighSx.yml" yml="BrakeVariant1/BrakePressureTooHighSx.yml" test="BrakeVariant1Test.cpp:CBrakeVariant1BrakePressureTest"
+}
+
+alarm "BrakeReleaseError" id="ALM-BRV1-0025" since="1.0.0" {
+    vmp-global-id 5714
+    vmp-classic-id 5714
+    uuid "fb363a06-d602-4b67-9ec9-567c475714eb"
+    description "This alarm is reported when the brake cannot be released The alarm is reported when the brake has been ordered to be released, but it is detected that it is not released"
+    parameters "BrakeReleasePressStableTime" "BrakeFeedbackErrorStableTime" "BrakeReleasedToggleCount" "BrakeReleasedToggleCountTime"
+    initial-type "alarm"
+    ack-type-required "auto"
+    max-auto-count 2
+    max-auto-period "1 hour"
+    stabilize-period "10 seconds"
+    iec-category "forced-outage"
+    iec-optional-category "brake-error"
+    trigger-time-trace #true
+    paneltext "Brake release error"
+    logtext "BreakVariant1 - Brake Release Error"
+    shutdown-type "stop-slow"
+    engineering-system "PTR_Brk"
+    trace requirement="REQ-BRK-TBD" datamodel="/Turbine/BrakeVariant1/BrakeReleaseErrorSx" evidence="runtime: attached supervision object (BrakeVariant1.cpp) + BrakeVariant1/BrakeReleaseErrorSx.yml" yml="BrakeVariant1/BrakeReleaseErrorSx.yml" test="BrakeVariant1Test.cpp:CBrakeVariant1BrakeFeedbackTest"
+}
+
+alarm "BrakeWorn" id="ALM-BRV1-0026" since="1.0.0" {
+    vmp-global-id 2879
+    vmp-classic-id 2879
+    uuid "e5a200d7-6977-4967-953b-4073fec919f4"
+    description "This alarm is raised if the brake is worn"
+    initial-type "alarm"
+    ack-type-required "remote"
+    max-auto-count 4
+    max-auto-period "1 hour"
+    stabilize-period "60 seconds"
+    iec-category "forced-outage"
+    iec-optional-category "other-error"
+    trigger-time-trace #true
+    paneltext "Brake Worn"
+    logtext "Brake Worn"
+    shutdown-type "pause-slow"
+    engineering-system "PTR_Brk"
+    trace requirement="REQ-BRK-TBD" datamodel="/Turbine/BrakeVariant1/BrakeWornSx" evidence="runtime: attached supervision object (BrakeVariant1.cpp) + BrakeVariant1/BrakeWornSx.yml" yml="BrakeVariant1/BrakeWornSx.yml" test="BrakeVariant1Test.cpp:CBrakeVariant1BrakeWearAndCBTest"
+}

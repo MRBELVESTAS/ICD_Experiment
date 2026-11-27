@@ -1,0 +1,75 @@
+// Turbine-wide datatypes. Inherited by every node below.
+// `cpp` is the C++ spelling used by generated code; `unit` ties a quantity to its default UnitKind.
+
+datatype "Boolean" cpp="bool"          kind="primitive"
+datatype "Real"    cpp="double"        kind="primitive"
+datatype "Integer" cpp="std::int32_t" kind="primitive"
+datatype "Natural" cpp="std::uint32_t" kind="primitive"
+datatype "String"  cpp="halo::string"  kind="primitive"
+datatype "TimeStamp" cpp="std::uint64_t" kind="primitive" description="Nanoseconds since epoch, UTC"
+
+datatype "Pressure"    cpp="halo::si::pressure"    kind="quantity" base="Real" unit="bar"
+datatype "Temperature" cpp="halo::si::temperature" kind="quantity" base="Real" unit="degC"
+datatype "Duration"    cpp="halo::si::time"        kind="quantity" base="Real" unit="s"
+
+enum "UnitKind" since="1.0.0" {
+    value "none" 0
+    value "bar" 1
+    value "degC" 2
+    value "s" 3
+    value "ms" 4
+    value "percent" 5
+    value "rpm" 6
+    value "m/s" 7
+    value "m3/s" 8
+    value "L/min" 9
+}
+
+enum "QualityKind" since="1.0.0" {
+    value "good" 0
+    value "invalid" 1
+    value "substituted" 2
+}
+
+enum "AccessKind" since="1.0.0" {
+    value "ReadOnly" 0
+    value "RestrictedWrite" 1
+    value "Write" 2
+}
+
+// Vocabularies used by AlarmObject / supervision definitions
+enum "AlarmInitialType" since="1.0.0" {
+    value "alarm" 0
+    value "warning" 1
+}
+enum "AlarmAckType" since="1.0.0" {
+    value "auto" 0
+    value "manual" 1
+    value "remote" 2
+}
+enum "IecCategory" since="1.0.0" {
+    value "forced-outage" 0
+    value "scheduled-maintenance" 1
+    value "force-majeure" 2
+    value "information" 3
+}
+enum "ShutdownType" since="1.0.0" {
+    value "none" 0
+    value "pause-slow" 1
+    value "pause-fast" 2
+    value "emergency-stop" 3
+    value "stop-slow" 4  // datamodel vocabulary StopSlow (not in the FireProtection ICD enum)
+}
+
+// ---- Brake slice additions (turbine-wide: external input types are resolved from the root scope by codegen) ----
+// Units for Speed/VolumeFlowRate are NOT in attach.jsonl or the datamodel; they follow the SI-coherent
+// unit implied by the halo::si type (inferred). Pressure(bar) and AngularVelocity(rpm) match the datamodel.
+datatype "Speed"           cpp="halo::si::speed"            kind="quantity" base="Real" unit="m/s"
+datatype "AngularVelocity" cpp="halo::si::angular_velocity" kind="quantity" base="Real" unit="rpm"
+datatype "VolumeFlowRate"  cpp="halo::si::volume_flow_rate" kind="quantity" base="Real" unit="L/min"  // runtime: PMX SIUnit "liter per minute (L/min)"
+// Types owned by other subsystems, referenced by Brake inputs. Enumerators are not recoverable from attach.jsonl
+// (opaque); the owning subsystems should publish them.
+datatype "ProdCtrlMainState" cpp="Turbine::EProdCtrlMainState"        kind="opaque-enum"
+datatype "MainCommandType"   cpp="OperationManager::EMainCommandType" kind="opaque-enum"
+datatype "MainStateType"     cpp="OperationManager::EMainStateType"   kind="opaque-enum"
+datatype "OprCmd" cpp="SubOprCtrl::COprCmd" kind="opaque-enum"  // Operation Manager command; InitCmd/AutoCmd/ManCmd/StopCmd seen

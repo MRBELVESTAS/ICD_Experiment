@@ -1,0 +1,7 @@
+Turbine::BrakeVariant1::IBrakeApplyAllowedRotorSpeed: 1.0.0 -> 1.0.0
+  MAJOR ATTR-DEFAULT       BrakeApplyRotorSpeedMax: 0.0 -> 0.5
+  MAJOR ATTR-DEFAULT       RotorSpeedMeanTime: 0.0 -> 20.0
+  MINOR ATTR-SAMPLERATEHZ  BrakeApplyRotorSpeedMax: rate increased 0 -> 10
+  MINOR ATTR-SAMPLERATEHZ  FilteredRotorSpeed: rate increased 0 -> 10
+  MINOR ATTR-SAMPLERATEHZ  RotorSpeedTooHigh: rate increased 0 -> 10
+required step: MAJOR (minimum next version 2.0), declared 1.0.0: INSUFFICIENT

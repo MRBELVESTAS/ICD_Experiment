@@ -1,0 +1,151 @@
+// runtime-evidence: applied
+// Hydraulic brake variant 1: apply/drain valves, accumulator, leakage and valve supervision
+// Legacy C++ component: Turbine::BrakeVariant1::CBrakeVariant1 (attach.jsonl)
+// CBrake (Turbine::Brake) is out of scope; tags it also attaches are listed in analysis/data/model_stats.json.
+interface "IBrakeVariant1" id="IF-BRV1" since="1.0.0" version="1.0.0" {
+    description "Hydraulic brake variant 1: apply/drain valves, accumulator, leakage and valve supervision"
+    requires interface="IBrakeApplyAllowedRotorSpeed" version="1.0"  // composition (runtime): attach<CBrakeApplyAllowedRotorSpeed> only if Px_BrakeApplyRotorSpeedLimitationEnabled; consumed through the C++ call RotorSpeedTooHigh(), not through a signal
+
+    provided {
+        signal-group "BrakeStatus"
+        signal-group "BrakePermissions"
+        signal-group "BrakeValves"
+        signal-group "SafetySystemRequests"
+        signal-group "BrakeDiagnostics"
+        signal "BrakeApplyErrorAcousticSignallingRequest"
+        signal "BrakePressLowAcousticSignallingRequest"
+        signal "BrakeHotAcousticSignallingRequest"
+        signal "BrakeWornAcousticSignallingRequest"
+        signal "BrakeApplyValvesCBAcousticSignallingRequest"
+        signal "BrakeApplyValve1FaultyAcousticSignallingRequest"
+        signal "BrakeApplyValve2FaultyAcousticSignallingRequest"
+        signal "BrakeDrainValveFaultyAcousticSignallingRequest"
+        signal "BrakeApplyTimeExceededAcousticSignallingRequest"
+        signal "ModeSelectorLEDFlashingRequest"
+        signal "HydrSupplyRequest"
+        signal "HydrPressMaxRequest"
+        signal "HydrPressMinRequest"
+        signal "HydrFlowMaxRequest"
+        signal "HydrFlowMinRequest"
+        signal "MotorModeAllowed"
+        signal "BrakeSafetySystemAlarmDetected"
+        signal "BrakeCtrlReturnState"
+        signal "BrakeSupplyValveCtrlReturnState"
+        parameter "BrakeReleasePressureMinLimit"
+        parameter "BrakeAccDrainingPressLimit"
+        parameter "BrakeSupplyValvePressAppliedLimit"
+        parameter "BrakeSupplyValvePressReleasedLimit"
+        parameter "BrakeSupplyValvePressHyst"
+        parameter "AccumulatorPressureLimitBrakeReleased"
+        parameter "AccumulatorPressureLimitBrakeApplied"
+        parameter "AccumulatorPressureHyst"
+        parameter "ThermistorPressureLimit"
+        parameter "BrakeAccumulatorPressureMaxLimit"
+        parameter "BrakeAccumulatorPressureMaxLimitHyst"
+        parameter "BrakeAccumulatorFlowRequest"
+        parameter "BrakePressureHigh"
+        parameter "BrakePressureHighHyst"
+        parameter "BrakePressureSupervisionTime"
+        parameter "PressureSupervisionTime"
+        parameter "BrakeStateSettleTime"
+        parameter "BrakeThermistorTwoSignalsInstalled"
+        parameter "BrakeWearIndicatorTwoSignalsInstalled"
+        parameter "BrakeValvesCBFeedbackInstalled"
+        parameter "BrakeFeedbackAppliedPress"
+        parameter "BrakeFeedbackAppliedPressHyst"
+        parameter "BrakeFeedbackReleasedPress"
+        parameter "BrakeFeedbackReleasedPressHyst"
+        parameter "BrakeLeakageBrakeReleaseStableTime"
+        parameter "BrakeLeakageSlidingWindowTime"
+        parameter "BrakeLeakageSlidingWindowBinTime"
+        parameter "BrakeLeakageLevel1"
+        parameter "BrakeLeakageLevel1Hyst"
+        parameter "BrakeLeakageLevel2"
+        parameter "BrakeLeakageLevel2Hyst"
+        parameter "BrakeValveSupervisionEnabled"
+        parameter "BrakeReleasedToggleCount"
+        parameter "BrakeReleasedToggleCountTime"
+        parameter "BrakeAppliedToggleCount"
+        parameter "BrakeAppliedToggleCountTime"
+        parameter "BrakeReleasePressStableTime"
+        parameter "BrakeApplyPressStableTime"
+        parameter "BrakeFeedbackErrorStableTime"
+        parameter "BrakeSupplyValvePressStableTime"
+        parameter "BrakeAccDrainingSlidingWindowBinTime"
+        parameter "BrakeAccDrainingMaxActivationTime"
+        parameter "BrakeAccDrainingBrakeReleaseStableTime"
+        parameter "BrakeAccDrainingMaxCount"
+        parameter "BrakeAccDrainingMaxTime"
+        parameter "BrakeEPitchBySafetyEnabled"
+        parameter "ThermalConditionStabilizeTime"
+        parameter "BrakeApplyAllowedInterfaceUpdated"
+        parameter "BrakeReleaseAllowedInterfaceUpdated"
+        parameter "BrakeApplyErrorSupervisionType"
+        parameter "BrakeApplyRotorSpeedLimitationEnabled"
+        parameter "SafetyProtocolInterface"
+        parameter "BrakeApplyProtocolInterfaceUpdated"
+        parameter "BrakeApplyMaxTime"
+        parameter "RotorLockFeedbackSignalAvailable"
+        parameter "BrakeManualModeReconnectTime"
+        alarm "BrakeSignalFault"
+        alarm "BrakeAccDrainingTooOften"
+        alarm "BrakeAccumulatorPressLow"
+        alarm "BrakeAccumulatorPressLowManInNacelle"
+        alarm "BrakeAccumulatorPressSignalFault"
+        alarm "BrakeAccumulatorPressTooHigh"
+        alarm "BrakeAppliedInProductionState"
+        alarm "BrakeAppliedTooLongTime"
+        alarm "BrakeApplyError"
+        alarm "BrakeApplyError1"
+        alarm "BrakeApplyValve1CBActivated"
+        alarm "BrakeApplyValve1Faulty"
+        alarm "BrakeApplyValve2CBActivated"
+        alarm "BrakeApplyValve2Faulty"
+        alarm "BrakeDrainingDurationError"
+        alarm "BrakeDrainValveCBActivated"
+        alarm "BrakeDrainValveFaulty"
+        alarm "BrakeEmergencyPitchActivated"
+        alarm "BrakeHotHighBrakePressure"
+        alarm "BrakeHotLowBrakePressure"
+        alarm "BrakeLeakageLevel1"
+        alarm "BrakeLeakageLevel2"
+        alarm "BrakePressSignalFault"
+        alarm "BrakePressureTooHigh"
+        alarm "BrakeReleaseError"
+        alarm "BrakeWorn"
+    }
+    required {
+        signal "Turbine::IoLayer::BrakeApplyValve1CBOk" external=#true type="Boolean" optional=#true  // IO hardware (io::tag); attached only if BrakeValvesCBFeedbackInstalled
+        signal "Turbine::IoLayer::BrakeApplyValve2CBOk" external=#true type="Boolean" optional=#true  // IO hardware (io::tag); attached only if BrakeValvesCBFeedbackInstalled
+        signal "Turbine::IoLayer::BrakeDrainValveCBOk" external=#true type="Boolean" optional=#true  // IO hardware (io::tag); attached only if BrakeValvesCBFeedbackInstalled
+        signal "Turbine::IoLayer::BrakeThermistorOK" external=#true type="Boolean" optional=#true  // IO hardware (io::tag); attached only if !BrakeThermistorTwoSignalsInstalled
+        signal "Turbine::IoLayer::BrakeThermistor1Ok" external=#true type="Boolean" optional=#true  // IO hardware (io::tag); attached only if BrakeThermistorTwoSignalsInstalled
+        signal "Turbine::IoLayer::BrakeThermistor2Ok" external=#true type="Boolean" optional=#true  // IO hardware (io::tag); attached only if BrakeThermistorTwoSignalsInstalled
+        signal "Turbine::IoLayer::BrakeWearIndicatorOK" external=#true type="Boolean" optional=#true  // IO hardware (io::tag); attached only if !BrakeWearIndicatorTwoSignalsInstalled
+        signal "Turbine::IoLayer::BrakeWearIndicator1Ok" external=#true type="Boolean" optional=#true  // IO hardware (io::tag); attached only if BrakeWearIndicatorTwoSignalsInstalled
+        signal "Turbine::IoLayer::BrakeWearIndicator2Ok" external=#true type="Boolean" optional=#true  // IO hardware (io::tag); attached only if BrakeWearIndicatorTwoSignalsInstalled
+        signal "Turbine::SafetySystem::BrakeApplyValve1Faulty" external=#true type="Boolean" optional=#true  // Safety System protocol/PilzNac signal ("owned by BrakeVariant1" in BrakeVariant1SafetySystemSim.h); attached only if BrakeValveSupervisionEnabled
+        signal "Turbine::SafetySystem::BrakeApplyValve2Faulty" external=#true type="Boolean" optional=#true  // Safety System protocol/PilzNac signal ("owned by BrakeVariant1" in BrakeVariant1SafetySystemSim.h); attached only if BrakeValveSupervisionEnabled
+        signal "Turbine::SafetySystem::BrakeDrainValveFaulty" external=#true type="Boolean" optional=#true  // Safety System protocol/PilzNac signal ("owned by BrakeVariant1" in BrakeVariant1SafetySystemSim.h); attached only if BrakeValveSupervisionEnabled
+        signal "Turbine::SafetySystem::SafetySystemBrakeAppliedEPitchActivate" external=#true type="Boolean" optional=#true  // Safety System protocol/PilzNac signal ("owned by BrakeVariant1" in BrakeVariant1SafetySystemSim.h); attached only if BrakeEPitchBySafetyEnabled
+        signal "Turbine::SafetySystem::SafetySystemBrakeApplyAllowed" external=#true type="Boolean" optional=#true  // Safety System protocol/PilzNac signal ("owned by BrakeVariant1" in BrakeVariant1SafetySystemSim.h); attached only if BrakeApplyAllowedInterfaceUpdated
+        signal "Turbine::SafetySystem::SafetySystemBrakeApplyFailReason" external=#true type="Natural" optional=#true  // Safety System protocol/PilzNac signal ("owned by BrakeVariant1" in BrakeVariant1SafetySystemSim.h); attached only if BrakeApplyAllowedInterfaceUpdated; bit mask: Bit0 RotorSpeedTooHigh, Bit1 ModeSelectorPositionWrong, Bit2 PitchAngleTooLow, Bit3 SignalFaultAwaitingShutdown, Bit4 AwaitingIdlePitchAngle (BrakeVariant1.cpp BrakeApplyNotAllowedReason)
+        signal "Turbine::SafetySystem::BrakeRotorSpeedTooHigh" external=#true type="Boolean" optional=#true  // Safety System protocol/PilzNac signal ("owned by BrakeVariant1" in BrakeVariant1SafetySystemSim.h); attached only if !(BrakeApplyAllowedInterfaceUpdated); safety rotor-speed limit; NOT the output RotorSpeedTooHigh of CBrakeApplyAllowedRotorSpeed
+        signal "Turbine::SafetySystem::SafetySystemBrakeReleaseAllowed" external=#true type="Boolean" optional=#true  // Safety System protocol/PilzNac signal ("owned by BrakeVariant1" in BrakeVariant1SafetySystemSim.h); attached only if BrakeReleaseAllowedInterfaceUpdated
+        signal "Turbine::SafetySystem::SafetySystemBrakeReleaseFailReason" external=#true type="Natural" optional=#true  // Safety System protocol/PilzNac signal ("owned by BrakeVariant1" in BrakeVariant1SafetySystemSim.h); attached only if BrakeReleaseAllowedInterfaceUpdated; bit mask: Bit3 (0b01000) RotorLockInTransit - docs/signals.md says Bit0, the runtime code uses Bit3 (code wins)
+        signal "Turbine::RotorLock::RotorLockSystemPosition" external=#true type="Integer" optional=#true  // production provider (runtime evidence); attached only if RotorLockFeedbackSignalAvailable; enum observed: 1 = Retracted (initial value), 2 = Inserted (DetermineBrakeAppliedTooLong); docs: Invalid, Retracted, Inserted, Transition
+        signal "Turbine::WIS::WindSpeedExpMean100s" external=#true type="Speed"  // production provider (runtime evidence)
+        signal "Turbine::IoLayer::BrakeAccumulatorPress" external=#true type="Pressure"  // IO hardware (io::tag)
+        signal "Turbine::IoLayer::BrakePress" external=#true type="Pressure"  // IO hardware (io::tag)
+        signal "Turbine::TurbineTestFunctions::BrakeTestInProgress" external=#true type="Boolean"  // production provider (runtime evidence)
+        signal "Turbine::SafetySystem::SafetySystemBrakeApplied" external=#true type="Boolean"  // Safety System protocol/PilzNac signal ("owned by BrakeVariant1" in BrakeVariant1SafetySystemSim.h)
+        signal "Turbine::SafetySystem::BrakeManualSwitchApplied" external=#true type="Boolean"  // Safety System protocol/PilzNac signal ("owned by BrakeVariant1" in BrakeVariant1SafetySystemSim.h)
+        signal "Turbine::SafetySystem::BrakeApplyValve1Opened" external=#true type="Boolean"  // Safety System protocol/PilzNac signal ("owned by BrakeVariant1" in BrakeVariant1SafetySystemSim.h)
+        signal "Turbine::SafetySystem::BrakeApplyValve2Opened" external=#true type="Boolean"  // Safety System protocol/PilzNac signal ("owned by BrakeVariant1" in BrakeVariant1SafetySystemSim.h)
+        signal "Turbine::SafetySystem::BrakeDrainValveOpened" external=#true type="Boolean"  // Safety System protocol/PilzNac signal ("owned by BrakeVariant1" in BrakeVariant1SafetySystemSim.h)
+        signal "Turbine::ProdCtrl::ProductionControllerMainState" external=#true type="ProdCtrlMainState"  // production provider (runtime evidence)
+        signal "OperationManagerImpl::MainTurbineCommandOutput" external=#true type="MainCommandType"  // production provider (runtime evidence)
+        signal "OperationManagerImpl::MainTurbineState" external=#true type="MainStateType"  // production provider (runtime evidence)
+        signal "Turbine::OperationManager::BrakeVariant1OperationCommand" external=#true type="OprCmd"  // runtime: SubOprCtrl::COprCmd m_OprCmd.Attach(component, SubSystemName); Init/Auto/Man/Stop commands. Tag scoped by SubSystemName - type and literal tag not in the repo (inferred)
+    }
+}

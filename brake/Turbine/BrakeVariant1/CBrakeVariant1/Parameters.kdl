@@ -1,0 +1,674 @@
+// Parameters of this component (dao::parameter attach calls). Defaults, units and update conditions come from the runtime PMX
+// (Models/SubSys/BrakeVariant1/BrakeVariant1.pmx); where the PMX derives the value from a relation the default is a flagged placeholder.
+
+parameter "BrakeReleasePressureMinLimit" id="PAR-BRV1-0001" since="1.0.0" {
+    description "Minimum brake accumulator pressure required to release the brake manually (IsManualReleaseRequested)."
+    internalName "Turbine/BrakeVariant1/BrakeReleasePressureMinLimitPx"
+    type "Pressure"
+    unit "bar"
+    default 0.0  // no single default: PMX relation TurbineType sets it per turbine type (45..130 bar); 0.0 is a placeholder
+    access "RestrictedWrite"  // PMX Writable=true; role restriction undecided (no role source anywhere) - kept conservative
+    persistent #true  // runtime: parameter-server parameter (parameters.ini in the unit-test suites)
+    activation "PMX UpdateCondition=Production"
+    trace requirement="REQ-BRK-TBD" attach="application/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1827:3" pmx="BrakeVariant1.pmx#TargetParameters.BrakeReleasePressureMinLimitPx"
+}
+
+parameter "BrakeAccDrainingPressLimit" id="PAR-BRV1-0002" since="1.0.0" {
+    description "Brake pressure limit used while draining the brake accumulator (BrakeCtrl DrainAccPress state)."
+    internalName "Turbine/BrakeVariant1/BrakeAccDrainingPressLimitPx"
+    type "Pressure"
+    unit "bar"
+    default 0.0  // no single default: PMX relation TurbineType sets it per turbine type (60..189 bar); 0.0 is a placeholder
+    access "RestrictedWrite"  // PMX Writable=true; role restriction undecided (no role source anywhere) - kept conservative
+    persistent #true  // runtime: parameter-server parameter (parameters.ini in the unit-test suites)
+    activation "PMX UpdateCondition=Production"
+    trace requirement="REQ-BRK-TBD" attach="application/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1828:3" pmx="BrakeVariant1.pmx#TargetParameters.BrakeAccDrainingPressLimitPx"
+}
+
+parameter "BrakeSupplyValvePressAppliedLimit" id="PAR-BRV1-0003" since="1.0.0" {
+    description "Brake pressure limit for the supply valve control when the brake is applied (valve closes above the limit + hysteresis)."
+    internalName "Turbine/BrakeVariant1/BrakeSupplyValvePressAppliedLimitPx"
+    type "Pressure"
+    unit "bar"
+    default 0.0  // no single default: PMX relation TurbineType sets it per turbine type (54..148 bar); 0.0 is a placeholder
+    access "RestrictedWrite"  // PMX Writable=true; role restriction undecided (no role source anywhere) - kept conservative
+    persistent #true  // runtime: parameter-server parameter (parameters.ini in the unit-test suites)
+    activation "PMX UpdateCondition=Production"
+    trace requirement="REQ-BRK-TBD" attach="application/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1829:3" pmx="BrakeVariant1.pmx#TargetParameters.BrakeSupplyValvePressAppliedLimitPx"
+}
+
+parameter "BrakeSupplyValvePressReleasedLimit" id="PAR-BRV1-0004" since="1.0.0" {
+    description "Brake pressure limit for the supply valve control when the brake is released (valve opens below the limit - hysteresis)."
+    internalName "Turbine/BrakeVariant1/BrakeSupplyValvePressReleasedLimitPx"
+    type "Pressure"
+    unit "bar"
+    default 0.0  // no single default: PMX relation TurbineType sets it per turbine type (62..188 bar); 0.0 is a placeholder
+    access "RestrictedWrite"  // PMX Writable=true; role restriction undecided (no role source anywhere) - kept conservative
+    persistent #true  // runtime: parameter-server parameter (parameters.ini in the unit-test suites)
+    activation "PMX UpdateCondition=Production"
+    trace requirement="REQ-BRK-TBD" attach="application/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1830:3" pmx="BrakeVariant1.pmx#TargetParameters.BrakeSupplyValvePressReleasedLimitPx"
+}
+
+parameter "BrakeSupplyValvePressHyst" id="PAR-BRV1-0005" since="1.0.0" {
+    description "Pressure hysteresis of the brake supply valve pressure limits."
+    internalName "Turbine/BrakeVariant1/BrakeSupplyValvePressHystPx"
+    type "Pressure"
+    unit "bar"
+    default 1.0  // runtime: PMX TargetParameters.BrakeSupplyValvePressHystPx ConstValue=1 bar (bar)
+    access "RestrictedWrite"  // PMX Writable=true; role restriction undecided (no role source anywhere) - kept conservative
+    persistent #true  // runtime: parameter-server parameter (parameters.ini in the unit-test suites)
+    activation "PMX UpdateCondition=Production"
+    trace requirement="REQ-BRK-TBD" attach="application/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1831:3" pmx="BrakeVariant1.pmx#TargetParameters.BrakeSupplyValvePressHystPx"
+}
+
+parameter "AccumulatorPressureLimitBrakeReleased" id="PAR-BRV1-0006" since="1.0.0" {
+    description "Brake accumulator pressure limit for reporting the BrakeAccumulatorPressLow warning, and the BrakeAccumulatorPressLowManInNacelle alarm, when the brake is released."
+    internalName "Turbine/BrakeVariant1/AccumulatorPressureLimitBrakeReleasedPx"
+    type "Pressure"
+    unit "bar"
+    default 0.0  // no single default: PMX relation TurbineType sets it per turbine type (53..170 bar); 0.0 is a placeholder
+    access "RestrictedWrite"  // PMX Writable=true; role restriction undecided (no role source anywhere) - kept conservative
+    persistent #true  // runtime: parameter-server parameter (parameters.ini in the unit-test suites)
+    activation "PMX UpdateCondition=Production"
+    trace requirement="REQ-BRK-TBD" attach="application/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1832:3" pmx="BrakeVariant1.pmx#TargetParameters.AccumulatorPressureLimitBrakeReleasedPx"
+}
+
+parameter "AccumulatorPressureLimitBrakeApplied" id="PAR-BRV1-0007" since="1.0.0" {
+    description "Brake accumulator pressure limit for reporting the BrakeAccumulatorPressLow warning, and the BrakeAccumulatorPressLowManInNacelle alarm, when the brake is applied."
+    internalName "Turbine/BrakeVariant1/AccumulatorPressureLimitBrakeAppliedPx"
+    type "Pressure"
+    unit "bar"
+    default 0.0  // no single default: PMX relation TurbineType sets it per turbine type (45..140 bar); 0.0 is a placeholder
+    access "RestrictedWrite"  // PMX Writable=true; role restriction undecided (no role source anywhere) - kept conservative
+    persistent #true  // runtime: parameter-server parameter (parameters.ini in the unit-test suites)
+    activation "PMX UpdateCondition=Production"
+    trace requirement="REQ-BRK-TBD" attach="application/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1833:3" pmx="BrakeVariant1.pmx#TargetParameters.AccumulatorPressureLimitBrakeAppliedPx" test="BrakeVariant1Test.cpp:CBrakeVariant1CtrlApplyReleaseTest"
+}
+
+parameter "AccumulatorPressureHyst" id="PAR-BRV1-0008" since="1.0.0" {
+    description "Hysterisis pressure value for the parameters AccumulatorPressureLimitBrakeReleased and AccumulatorPressureLimitBrakeApplied."
+    internalName "Turbine/BrakeVariant1/AccumulatorPressureHystPx"
+    type "Pressure"
+    unit "bar"
+    default 2.0  // runtime: PMX TargetParameters.AccumulatorPressureHystPx ConstValue=2 bar (bar)
+    access "RestrictedWrite"  // PMX Writable=true; role restriction undecided (no role source anywhere) - kept conservative
+    persistent #true  // runtime: parameter-server parameter (parameters.ini in the unit-test suites)
+    activation "PMX UpdateCondition=Production"
+    trace requirement="REQ-BRK-TBD" attach="application/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1834:3" pmx="BrakeVariant1.pmx#TargetParameters.AccumulatorPressureHystPx"
+}
+
+parameter "ThermistorPressureLimit" id="PAR-BRV1-0009" since="1.0.0" {
+    description "The brake pressure limit used when monitoring brake temperature (brake thermistor)."
+    internalName "Turbine/BrakeVariant1/ThermistorPressureLimitPx"
+    type "Pressure"
+    unit "bar"
+    default 3.0  // runtime: PMX TargetParameters.ThermistorPressureLimitPx ConstValue=3 bar (bar)
+    access "RestrictedWrite"  // PMX Writable=true; role restriction undecided (no role source anywhere) - kept conservative
+    persistent #true  // runtime: parameter-server parameter (parameters.ini in the unit-test suites)
+    activation "PMX UpdateCondition=Production"
+    trace requirement="REQ-BRK-TBD" attach="application/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1835:3" pmx="BrakeVariant1.pmx#TargetParameters.ThermistorPressureLimitPx"
+}
+
+parameter "BrakeAccumulatorPressureMaxLimit" id="PAR-BRV1-0010" since="1.0.0" {
+    description "The brake accumulator pressure limit when monitoring the BrakeAccumulatorPressTooHigh alarm."
+    internalName "Turbine/BrakeVariant1/BrakeAccumulatorPressureMaxLimitPx"
+    type "Pressure"
+    unit "bar"
+    default 0.0  // no single default: PMX relation TurbineType sets it per turbine type (70..200 bar); 0.0 is a placeholder
+    access "RestrictedWrite"  // PMX Writable=true; role restriction undecided (no role source anywhere) - kept conservative
+    persistent #true  // runtime: parameter-server parameter (parameters.ini in the unit-test suites)
+    activation "PMX UpdateCondition=Production"
+    trace requirement="REQ-BRK-TBD" attach="application/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1836:3" pmx="BrakeVariant1.pmx#TargetParameters.BrakeAccumulatorPressureMaxLimitPx"
+}
+
+parameter "BrakeAccumulatorPressureMaxLimitHyst" id="PAR-BRV1-0011" since="1.0.0" {
+    description "Pressure hysteresis for the accumulator brake pressure limit when monitoring BrakeAccumulatorPressTooHigh alarm."
+    internalName "Turbine/BrakeVariant1/BrakeAccumulatorPressureMaxLimitHystPx"
+    type "Pressure"
+    unit "bar"
+    default 2.0  // runtime: PMX TargetParameters.BrakeAccumulatorPressureMaxLimitHystPx ConstValue=2 bar (bar)
+    access "RestrictedWrite"  // PMX Writable=true; role restriction undecided (no role source anywhere) - kept conservative
+    persistent #true  // runtime: parameter-server parameter (parameters.ini in the unit-test suites)
+    activation "PMX UpdateCondition=Production"
+    trace requirement="REQ-BRK-TBD" attach="application/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1837:3" pmx="BrakeVariant1.pmx#TargetParameters.BrakeAccumulatorPressureMaxLimitHystPx"
+}
+
+parameter "BrakeAccumulatorFlowRequest" id="PAR-BRV1-0012" since="1.0.0" {
+    description "Minimum flow requested from the hydraulic station while the supply valve is opened to charge the brake accumulator."
+    internalName "Turbine/BrakeVariant1/BrakeAccumulatorFlowRequestPx"
+    type "VolumeFlowRate"
+    unit "L/min"
+    default 20.0  // runtime: PMX TargetParameters.BrakeAccumulatorFlowRequestPx ConstValue=20 liter per minute (L/min)
+    access "RestrictedWrite"  // PMX Writable=true; role restriction undecided (no role source anywhere) - kept conservative
+    persistent #true  // runtime: parameter-server parameter (parameters.ini in the unit-test suites)
+    activation "PMX UpdateCondition=Production"
+    trace requirement="REQ-BRK-TBD" attach="application/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1838:3" pmx="BrakeVariant1.pmx#TargetParameters.BrakeAccumulatorFlowRequestPx"
+}
+
+parameter "BrakePressureHigh" id="PAR-BRV1-0013" since="1.0.0" {
+    description "The brake pressure limit when monitoring the BrakePressureTooHigh warning."
+    internalName "Turbine/BrakeVariant1/BrakePressureHighPx"
+    type "Pressure"
+    unit "bar"
+    default 0.0  // no single default: PMX relation TurbineType sets it per turbine type (65..165 bar); 0.0 is a placeholder
+    access "RestrictedWrite"  // PMX Writable=true; role restriction undecided (no role source anywhere) - kept conservative
+    persistent #true  // runtime: parameter-server parameter (parameters.ini in the unit-test suites)
+    activation "PMX UpdateCondition=Production"
+    trace requirement="REQ-BRK-TBD" attach="application/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1839:3" pmx="BrakeVariant1.pmx#TargetParameters.BrakePressureHighPx"
+}
+
+parameter "BrakePressureHighHyst" id="PAR-BRV1-0014" since="1.0.0" {
+    description "Pressure hysteresis for the brake pressure limit when monitoring BrakePressureTooHigh warning."
+    internalName "Turbine/BrakeVariant1/BrakePressureHighHystPx"
+    type "Pressure"
+    unit "bar"
+    default 3.0  // runtime: PMX TargetParameters.BrakePressureHighHystPx ConstValue=3 bar (bar)
+    access "RestrictedWrite"  // PMX Writable=true; role restriction undecided (no role source anywhere) - kept conservative
+    persistent #true  // runtime: parameter-server parameter (parameters.ini in the unit-test suites)
+    activation "PMX UpdateCondition=Production"
+    trace requirement="REQ-BRK-TBD" attach="application/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1840:3" pmx="BrakeVariant1.pmx#TargetParameters.BrakePressureHighHystPx"
+}
+
+parameter "BrakePressureSupervisionTime" id="PAR-BRV1-0015" since="1.0.0" {
+    description "Time the brake pressure must exceed BrakePressureHigh before the high-pressure condition monitor reports."
+    internalName "Turbine/BrakeVariant1/BrakePressureSupervisionTimePx"
+    type "Duration"
+    unit "s"
+    default 1.0  // runtime: PMX TargetParameters.BrakePressureSupervisionTimePx ConstValue=1 second (s)
+    access "RestrictedWrite"  // PMX Writable=true; role restriction undecided (no role source anywhere) - kept conservative
+    persistent #true  // runtime: parameter-server parameter (parameters.ini in the unit-test suites)
+    activation "PMX UpdateCondition=Production"
+    trace requirement="REQ-BRK-TBD" attach="application/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1841:3" pmx="BrakeVariant1.pmx#TargetParameters.BrakePressureSupervisionTimePx"
+}
+
+parameter "PressureSupervisionTime" id="PAR-BRV1-0016" since="1.0.0" {
+    description "Pressure must be detected for this time interval before the warning is reported."
+    internalName "Turbine/BrakeVariant1/PressureSupervisionTimePx"
+    type "Duration"
+    unit "s"
+    default 1.0  // runtime: PMX TargetParameters.PressureSupervisionTimePx ConstValue=1 second (s)
+    access "RestrictedWrite"  // PMX Writable=true; role restriction undecided (no role source anywhere) - kept conservative
+    persistent #true  // runtime: parameter-server parameter (parameters.ini in the unit-test suites)
+    activation "PMX UpdateCondition=Production"
+    trace requirement="REQ-BRK-TBD" attach="application/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1842:3" pmx="BrakeVariant1.pmx#TargetParameters.PressureSupervisionTimePx"
+}
+
+parameter "BrakeStateSettleTime" id="PAR-BRV1-0017" since="1.0.0" {
+    description "Time the brake state must be stable before the low accumulator pressure supervision evaluates it."
+    internalName "Turbine/BrakeVariant1/BrakeStateSettleTimePx"
+    type "Duration"
+    unit "s"
+    default 5.0  // runtime: PMX TargetParameters.BrakeStateSettleTimePx ConstValue=5 second (s)
+    access "RestrictedWrite"  // PMX Writable=true; role restriction undecided (no role source anywhere) - kept conservative
+    persistent #true  // runtime: parameter-server parameter (parameters.ini in the unit-test suites)
+    activation "PMX UpdateCondition=Production"
+    trace requirement="REQ-BRK-TBD" attach="application/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1843:3" pmx="BrakeVariant1.pmx#TargetParameters.BrakeStateSettleTimePx"
+}
+
+parameter "BrakeThermistorTwoSignalsInstalled" id="PAR-BRV1-0018" since="1.0.0" {
+    description "True if the brake has two thermistor signals (BrakeThermistor1Ok/2Ok) instead of one (BrakeThermistorOK)."
+    internalName "Turbine/BrakeVariant1/BrakeThermistorTwoSignalsInstalledPx"
+    type "Boolean"
+    unit "none"
+    default #false  // no single default: PMX relation 'BrakeThermistorTwoSignalsInstalled' sets it from BrakeThermistorTwoSignalsInstalled
+    access "RestrictedWrite"  // PMX Writable=true; role restriction undecided (no role source anywhere) - kept conservative
+    persistent #true  // runtime: parameter-server parameter (parameters.ini in the unit-test suites)
+    activation "PMX UpdateCondition=Upgrade"
+    trace requirement="REQ-BRK-TBD" attach="application/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1844:3" pmx="BrakeVariant1.pmx#TargetParameters.BrakeThermistorTwoSignalsInstalledPx" test="BrakeVariant1Test.cpp:CBrakeVariant1BrakeThermistorTest,BrakeVariant1Test.cpp:CBrakeVariant1BrakeWearAndCBTest"
+}
+
+parameter "BrakeWearIndicatorTwoSignalsInstalled" id="PAR-BRV1-0019" since="1.0.0" {
+    description "True if the brake has two wear indicator signals (BrakeWearIndicator1Ok/2Ok) instead of one (BrakeWearIndicatorOK)."
+    internalName "Turbine/BrakeVariant1/BrakeWearIndicatorTwoSignalsInstalledPx"
+    type "Boolean"
+    unit "none"
+    default #false  // no single default: PMX relation 'BrakeWearIndicatorTwoSignalsInstalled' sets it from BrakeWearIndicatorConnection
+    access "RestrictedWrite"  // PMX Writable=true; role restriction undecided (no role source anywhere) - kept conservative
+    persistent #true  // runtime: parameter-server parameter (parameters.ini in the unit-test suites)
+    activation "PMX UpdateCondition=Upgrade"
+    trace requirement="REQ-BRK-TBD" attach="application/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1845:3" pmx="BrakeVariant1.pmx#TargetParameters.BrakeWearIndicatorTwoSignalsInstalledPx"
+}
+
+parameter "BrakeValvesCBFeedbackInstalled" id="PAR-BRV1-0020" since="1.0.0" {
+    description "True if circuit-breaker feedback of the brake valves is installed (BrakeApplyValve1/2CBOk, BrakeDrainValveCBOk)."
+    internalName "Turbine/BrakeVariant1/BrakeValvesCBFeedbackInstalledPx"
+    type "Boolean"
+    unit "none"
+    default #false  // no single default: PMX relation 'BrakeValvesCBFeedbackInstalled' sets it from BrakeValvesCBFeedbackInstalled
+    access "RestrictedWrite"  // PMX Writable=true; role restriction undecided (no role source anywhere) - kept conservative
+    persistent #true  // runtime: parameter-server parameter (parameters.ini in the unit-test suites)
+    activation "PMX UpdateCondition=Upgrade"
+    trace requirement="REQ-BRK-TBD" attach="application/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1846:3" pmx="BrakeVariant1.pmx#TargetParameters.BrakeValvesCBFeedbackInstalledPx" test="BrakeVariant1Test.cpp:CBrakeVariant1BrakeWearAndCBTest"
+}
+
+parameter "BrakeFeedbackAppliedPress" id="PAR-BRV1-0021" since="1.0.0" {
+    description "Brake pressure above which (plus hysteresis) the brake is regarded as applied."
+    internalName "Turbine/BrakeVariant1/BrakeFeedbackAppliedPressPx"
+    type "Pressure"
+    unit "bar"
+    default 0.0  // no single default: PMX relation TurbineType sets it per turbine type (45..140 bar); 0.0 is a placeholder
+    access "RestrictedWrite"  // PMX Writable=true; role restriction undecided (no role source anywhere) - kept conservative
+    persistent #true  // runtime: parameter-server parameter (parameters.ini in the unit-test suites)
+    activation "PMX UpdateCondition=Production"
+    trace requirement="REQ-BRK-TBD" attach="application/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1847:3" pmx="BrakeVariant1.pmx#TargetParameters.BrakeFeedbackAppliedPressPx"
+}
+
+parameter "BrakeFeedbackAppliedPressHyst" id="PAR-BRV1-0022" since="1.0.0" {
+    description "Hysteresis of the applied-brake pressure limit."
+    internalName "Turbine/BrakeVariant1/BrakeFeedbackAppliedPressHystPx"
+    type "Pressure"
+    unit "bar"
+    default 3.0  // runtime: PMX TargetParameters.BrakeFeedbackAppliedPressHystPx ConstValue=3.0 bar (bar)
+    access "RestrictedWrite"  // PMX Writable=true; role restriction undecided (no role source anywhere) - kept conservative
+    persistent #true  // runtime: parameter-server parameter (parameters.ini in the unit-test suites)
+    activation "PMX UpdateCondition=Production"
+    trace requirement="REQ-BRK-TBD" attach="application/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1848:3" pmx="BrakeVariant1.pmx#TargetParameters.BrakeFeedbackAppliedPressHystPx"
+}
+
+parameter "BrakeFeedbackReleasedPress" id="PAR-BRV1-0023" since="1.0.0" {
+    description "Brake pressure below which (minus hysteresis) the brake is regarded as released."
+    internalName "Turbine/BrakeVariant1/BrakeFeedbackReleasedPressPx"
+    type "Pressure"
+    unit "bar"
+    default 1.7  // runtime: PMX TargetParameters.BrakeFeedbackReleasedPressPx ConstValue=1.7 bar (bar)
+    access "RestrictedWrite"  // PMX Writable=true; role restriction undecided (no role source anywhere) - kept conservative
+    persistent #true  // runtime: parameter-server parameter (parameters.ini in the unit-test suites)
+    activation "PMX UpdateCondition=Production"
+    trace requirement="REQ-BRK-TBD" attach="application/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1849:3" pmx="BrakeVariant1.pmx#TargetParameters.BrakeFeedbackReleasedPressPx"
+}
+
+parameter "BrakeFeedbackReleasedPressHyst" id="PAR-BRV1-0024" since="1.0.0" {
+    description "Hysteresis of the released-brake pressure limit."
+    internalName "Turbine/BrakeVariant1/BrakeFeedbackReleasedPressHystPx"
+    type "Pressure"
+    unit "bar"
+    default 0.2  // runtime: PMX TargetParameters.BrakeFeedbackReleasedPressHystPx ConstValue=0.2 bar (bar)
+    access "RestrictedWrite"  // PMX Writable=true; role restriction undecided (no role source anywhere) - kept conservative
+    persistent #true  // runtime: parameter-server parameter (parameters.ini in the unit-test suites)
+    activation "PMX UpdateCondition=Production"
+    trace requirement="REQ-BRK-TBD" attach="application/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1850:3" pmx="BrakeVariant1.pmx#TargetParameters.BrakeFeedbackReleasedPressHystPx"
+}
+
+parameter "BrakeLeakageBrakeReleaseStableTime" id="PAR-BRV1-0025" since="1.0.0" {
+    description "Time the brake must have been released before supply valve activations are counted for the leakage supervision."
+    internalName "Turbine/BrakeVariant1/BrakeLeakageBrakeReleaseStableTimePx"
+    type "Duration"
+    unit "s"
+    default 60.0  // runtime: PMX TargetParameters.BrakeLeakageBrakeReleaseStableTimePx ConstValue=60 second (s)
+    access "RestrictedWrite"  // PMX Writable=true; role restriction undecided (no role source anywhere) - kept conservative
+    persistent #true  // runtime: parameter-server parameter (parameters.ini in the unit-test suites)
+    activation "PMX UpdateCondition=Production"
+    trace requirement="REQ-BRK-TBD" attach="application/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1851:3" pmx="BrakeVariant1.pmx#TargetParameters.BrakeLeakageBrakeReleaseStableTimePx"
+}
+
+parameter "BrakeLeakageSlidingWindowTime" id="PAR-BRV1-0026" since="1.0.0" {
+    description "The sliding window time for calculating number of activation of brake supply valve."
+    internalName "Turbine/BrakeVariant1/BrakeLeakageSlidingWindowTimePx"
+    type "Duration"
+    unit "s"
+    default 3600.0  // runtime: PMX TargetParameters.BrakeLeakageSlidingWindowTimePx ConstValue=3600 second (s)
+    access "RestrictedWrite"  // PMX Writable=true; role restriction undecided (no role source anywhere) - kept conservative
+    persistent #true  // runtime: parameter-server parameter (parameters.ini in the unit-test suites)
+    activation "PMX UpdateCondition=Production"
+    trace requirement="REQ-BRK-TBD" attach="application/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1852:3" pmx="BrakeVariant1.pmx#TargetParameters.BrakeLeakageSlidingWindowTimePx"
+}
+
+parameter "BrakeLeakageSlidingWindowBinTime" id="PAR-BRV1-0027" since="1.0.0" {
+    description "Bin size of the sliding window that counts brake supply valve activations."
+    internalName "Turbine/BrakeVariant1/BrakeLeakageSlidingWindowBinTimePx"
+    type "Duration"
+    unit "s"
+    default 60.0  // runtime: PMX TargetParameters.BrakeLeakageSlidingWindowBinTimePx ConstValue=60 second (s)
+    access "RestrictedWrite"  // PMX Writable=true; role restriction undecided (no role source anywhere) - kept conservative
+    persistent #true  // runtime: parameter-server parameter (parameters.ini in the unit-test suites)
+    activation "PMX UpdateCondition=Production"
+    trace requirement="REQ-BRK-TBD" attach="application/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1853:3" pmx="BrakeVariant1.pmx#TargetParameters.BrakeLeakageSlidingWindowBinTimePx"
+}
+
+parameter "BrakeLeakageLevel1" id="PAR-BRV1-0028" since="1.0.0" {
+    description "Number of opening of brake supply valve within a sliding window level 1 (warning limit)."
+    internalName "Turbine/BrakeVariant1/BrakeLeakageLevel1Px"
+    type "Natural"
+    unit "none"
+    default 50  // runtime: PMX TargetParameters.BrakeLeakageLevel1Px ConstValue=50
+    access "RestrictedWrite"  // PMX Writable=true; role restriction undecided (no role source anywhere) - kept conservative
+    persistent #true  // runtime: parameter-server parameter (parameters.ini in the unit-test suites)
+    activation "PMX UpdateCondition=Production"
+    trace requirement="REQ-BRK-TBD" attach="application/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1854:3" pmx="BrakeVariant1.pmx#TargetParameters.BrakeLeakageLevel1Px" test="BrakeVariant1Test.cpp:CBrakeVariant1BrakeLeakageTest"
+}
+
+parameter "BrakeLeakageLevel1Hyst" id="PAR-BRV1-0029" since="1.0.0" {
+    description "Number of opening of brake supply valve hysteresis level 1."
+    internalName "Turbine/BrakeVariant1/BrakeLeakageLevel1HystPx"
+    type "Natural"
+    unit "none"
+    default 1  // runtime: PMX TargetParameters.BrakeLeakageLevel1HystPx ConstValue=1
+    access "RestrictedWrite"  // PMX Writable=true; role restriction undecided (no role source anywhere) - kept conservative
+    persistent #true  // runtime: parameter-server parameter (parameters.ini in the unit-test suites)
+    activation "PMX UpdateCondition=Production"
+    trace requirement="REQ-BRK-TBD" attach="application/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1855:3" pmx="BrakeVariant1.pmx#TargetParameters.BrakeLeakageLevel1HystPx"
+}
+
+parameter "BrakeLeakageLevel2" id="PAR-BRV1-0030" since="1.0.0" {
+    description "Number of opening of brake supply valve within a sliding window level 2 (alarm limit)."
+    internalName "Turbine/BrakeVariant1/BrakeLeakageLevel2Px"
+    type "Natural"
+    unit "none"
+    default 60  // runtime: PMX TargetParameters.BrakeLeakageLevel2Px ConstValue=60
+    access "RestrictedWrite"  // PMX Writable=true; role restriction undecided (no role source anywhere) - kept conservative
+    persistent #true  // runtime: parameter-server parameter (parameters.ini in the unit-test suites)
+    activation "PMX UpdateCondition=Production"
+    trace requirement="REQ-BRK-TBD" attach="application/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1856:3" pmx="BrakeVariant1.pmx#TargetParameters.BrakeLeakageLevel2Px" test="BrakeVariant1Test.cpp:CBrakeVariant1BrakeLeakageTest"
+}
+
+parameter "BrakeLeakageLevel2Hyst" id="PAR-BRV1-0031" since="1.0.0" {
+    description "Number of opening of brake supply valve hysteresis level 2."
+    internalName "Turbine/BrakeVariant1/BrakeLeakageLevel2HystPx"
+    type "Natural"
+    unit "none"
+    default 30  // runtime: PMX TargetParameters.BrakeLeakageLevel2HystPx ConstValue=30
+    access "RestrictedWrite"  // PMX Writable=true; role restriction undecided (no role source anywhere) - kept conservative
+    persistent #true  // runtime: parameter-server parameter (parameters.ini in the unit-test suites)
+    activation "PMX UpdateCondition=Production"
+    trace requirement="REQ-BRK-TBD" attach="application/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1857:3" pmx="BrakeVariant1.pmx#TargetParameters.BrakeLeakageLevel2HystPx"
+}
+
+parameter "BrakeValveSupervisionEnabled" id="PAR-BRV1-0032" since="1.0.0" {
+    description "True if the safety system reports valve faults (BrakeApplyValve1/2Faulty, BrakeDrainValveFaulty) and the valve supervisions are active."
+    internalName "Turbine/BrakeVariant1/BrakeValveSupervisionEnabledPx"
+    type "Boolean"
+    unit "none"
+    default #false  // no single default: PMX relation 'BrakeValveSupervisionEnabled' sets it from SafetyHardware
+    access "RestrictedWrite"  // PMX Writable=true; role restriction undecided (no role source anywhere) - kept conservative
+    persistent #true  // runtime: parameter-server parameter (parameters.ini in the unit-test suites)
+    activation "PMX UpdateCondition=Upgrade"
+    trace requirement="REQ-BRK-TBD" attach="application/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1858:3" pmx="BrakeVariant1.pmx#TargetParameters.BrakeValveSupervisionEnabledPx" test="BrakeVariant1Test.cpp:CBrakeVariant1BrakeFaultyValvesTest"
+}
+
+parameter "BrakeReleasedToggleCount" id="PAR-BRV1-0033" since="1.0.0" {
+    description "Limit for the amount of times the brake is allowed to leave the released state"
+    internalName "Turbine/BrakeVariant1/BrakeReleasedToggleCountPx"
+    type "Natural"
+    unit "none"
+    default 2  // runtime: PMX TargetParameters.BrakeReleasedToggleCountPx ConstValue=2
+    access "RestrictedWrite"  // PMX Writable=true; role restriction undecided (no role source anywhere) - kept conservative
+    persistent #true  // runtime: parameter-server parameter (parameters.ini in the unit-test suites)
+    activation "PMX UpdateCondition=Production"
+    trace requirement="REQ-BRK-TBD" attach="application/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1859:3" pmx="BrakeVariant1.pmx#TargetParameters.BrakeReleasedToggleCountPx"
+}
+
+parameter "BrakeReleasedToggleCountTime" id="PAR-BRV1-0034" since="1.0.0" {
+    description "Size of the sliding time window for measuring the toggle count"
+    internalName "Turbine/BrakeVariant1/BrakeReleasedToggleCountTimePx"
+    type "Duration"
+    unit "s"
+    default 60.0  // runtime: PMX TargetParameters.BrakeReleasedToggleCountTimePx ConstValue=60 second (s)
+    access "RestrictedWrite"  // PMX Writable=true; role restriction undecided (no role source anywhere) - kept conservative
+    persistent #true  // runtime: parameter-server parameter (parameters.ini in the unit-test suites)
+    activation "PMX UpdateCondition=Production"
+    trace requirement="REQ-BRK-TBD" attach="application/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1860:3" pmx="BrakeVariant1.pmx#TargetParameters.BrakeReleasedToggleCountTimePx"
+}
+
+parameter "BrakeAppliedToggleCount" id="PAR-BRV1-0035" since="1.0.0" {
+    description "Limit for the amount of times the brake is allowed to leave the applied state"
+    internalName "Turbine/BrakeVariant1/BrakeAppliedToggleCountPx"
+    type "Natural"
+    unit "none"
+    default 5  // runtime: PMX TargetParameters.BrakeAppliedToggleCountPx ConstValue=5
+    access "RestrictedWrite"  // PMX Writable=true; role restriction undecided (no role source anywhere) - kept conservative
+    persistent #true  // runtime: parameter-server parameter (parameters.ini in the unit-test suites)
+    activation "PMX UpdateCondition=Production"
+    trace requirement="REQ-BRK-TBD" attach="application/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1861:3" pmx="BrakeVariant1.pmx#TargetParameters.BrakeAppliedToggleCountPx"
+}
+
+parameter "BrakeAppliedToggleCountTime" id="PAR-BRV1-0036" since="1.0.0" {
+    description "Size of the sliding time window for measuring the toggle count"
+    internalName "Turbine/BrakeVariant1/BrakeAppliedToggleCountTimePx"
+    type "Duration"
+    unit "s"
+    default 60.0  // runtime: PMX TargetParameters.BrakeAppliedToggleCountTimePx ConstValue=60 second (s)
+    access "RestrictedWrite"  // PMX Writable=true; role restriction undecided (no role source anywhere) - kept conservative
+    persistent #true  // runtime: parameter-server parameter (parameters.ini in the unit-test suites)
+    activation "PMX UpdateCondition=Production"
+    trace requirement="REQ-BRK-TBD" attach="application/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1862:3" pmx="BrakeVariant1.pmx#TargetParameters.BrakeAppliedToggleCountTimePx"
+}
+
+parameter "BrakeReleasePressStableTime" id="PAR-BRV1-0037" since="1.0.0" {
+    description "Time before supervisiong break release feedback"
+    internalName "Turbine/BrakeVariant1/BrakeReleasePressStableTimePx"
+    type "Duration"
+    unit "s"
+    default 8.0  // runtime: PMX TargetParameters.BrakeReleasePressStableTimePx ConstValue=8 second (s)
+    access "RestrictedWrite"  // PMX Writable=true; role restriction undecided (no role source anywhere) - kept conservative
+    persistent #true  // runtime: parameter-server parameter (parameters.ini in the unit-test suites)
+    activation "PMX UpdateCondition=Production"
+    trace requirement="REQ-BRK-TBD" attach="application/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1863:3" pmx="BrakeVariant1.pmx#TargetParameters.BrakeReleasePressStableTimePx"
+}
+
+parameter "BrakeApplyPressStableTime" id="PAR-BRV1-0038" since="1.0.0" {
+    description "Time before supervisiong break apply feedback"
+    internalName "Turbine/BrakeVariant1/BrakeApplyPressStableTimePx"
+    type "Duration"
+    unit "s"
+    default 3.0  // runtime: PMX TargetParameters.BrakeApplyPressStableTimePx ConstValue=3 second (s)
+    access "RestrictedWrite"  // PMX Writable=true; role restriction undecided (no role source anywhere) - kept conservative
+    persistent #true  // runtime: parameter-server parameter (parameters.ini in the unit-test suites)
+    activation "PMX UpdateCondition=Production"
+    trace requirement="REQ-BRK-TBD" attach="application/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1864:3" pmx="BrakeVariant1.pmx#TargetParameters.BrakeApplyPressStableTimePx"
+}
+
+parameter "BrakeFeedbackErrorStableTime" id="PAR-BRV1-0039" since="1.0.0" {
+    description "Time before reporting brake feedback error"
+    internalName "Turbine/BrakeVariant1/BrakeFeedbackErrorStableTimePx"
+    type "Duration"
+    unit "s"
+    default 3.0  // runtime: PMX TargetParameters.BrakeFeedbackErrorStableTimePx ConstValue=3 second (s)
+    access "RestrictedWrite"  // PMX Writable=true; role restriction undecided (no role source anywhere) - kept conservative
+    persistent #true  // runtime: parameter-server parameter (parameters.ini in the unit-test suites)
+    activation "PMX UpdateCondition=Production"
+    trace requirement="REQ-BRK-TBD" attach="application/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1865:3" pmx="BrakeVariant1.pmx#TargetParameters.BrakeFeedbackErrorStableTimePx"
+}
+
+parameter "BrakeSupplyValvePressStableTime" id="PAR-BRV1-0040" since="1.0.0" {
+    description "Time the brake pressure must be stable before the supply valve control changes state."
+    internalName "Turbine/BrakeVariant1/BrakeSupplyValvePressStableTimePx"
+    type "Duration"
+    unit "s"
+    default 1.0  // runtime: PMX TargetParameters.BrakeSupplyValvePressStableTimePx ConstValue=1 second (s)
+    access "RestrictedWrite"  // PMX Writable=true; role restriction undecided (no role source anywhere) - kept conservative
+    persistent #true  // runtime: parameter-server parameter (parameters.ini in the unit-test suites)
+    activation "PMX UpdateCondition=Production"
+    trace requirement="REQ-BRK-TBD" attach="application/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1866:3" pmx="BrakeVariant1.pmx#TargetParameters.BrakeSupplyValvePressStableTimePx"
+}
+
+parameter "BrakeAccDrainingSlidingWindowBinTime" id="PAR-BRV1-0041" since="1.0.0" {
+    description "Bin size of the sliding window that counts brake accumulator draining activations."
+    internalName "Turbine/BrakeVariant1/BrakeAccDrainingSlidingWindowBinTimePx"
+    type "Duration"
+    unit "s"
+    default 60.0  // runtime: PMX TargetParameters.BrakeAccDrainingSlidingWindowBinTimePx ConstValue=60 second (s)
+    access "RestrictedWrite"  // PMX Writable=true; role restriction undecided (no role source anywhere) - kept conservative
+    persistent #true  // runtime: parameter-server parameter (parameters.ini in the unit-test suites)
+    activation "PMX UpdateCondition=Production"
+    trace requirement="REQ-BRK-TBD" attach="application/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1867:3" pmx="BrakeVariant1.pmx#TargetParameters.BrakeAccDrainingSlidingWindowBinTimePx"
+}
+
+parameter "BrakeAccDrainingMaxActivationTime" id="PAR-BRV1-0042" since="1.0.0" {
+    description "Size of the sliding time window for counting the number of brake accumulator draining activation."
+    internalName "Turbine/BrakeVariant1/BrakeAccDrainingMaxActivationTimePx"
+    type "Duration"
+    unit "s"
+    default 360.0  // runtime: PMX TargetParameters.BrakeAccDrainingMaxActivationTimePx ConstValue=360 second (s)
+    access "RestrictedWrite"  // PMX Writable=true; role restriction undecided (no role source anywhere) - kept conservative
+    persistent #true  // runtime: parameter-server parameter (parameters.ini in the unit-test suites)
+    activation "PMX UpdateCondition=Production"
+    trace requirement="REQ-BRK-TBD" attach="application/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1868:3" pmx="BrakeVariant1.pmx#TargetParameters.BrakeAccDrainingMaxActivationTimePx"
+}
+
+parameter "BrakeAccDrainingBrakeReleaseStableTime" id="PAR-BRV1-0043" since="1.0.0" {
+    description "Time the brake must have been released before accumulator draining may be activated."
+    internalName "Turbine/BrakeVariant1/BrakeAccDrainingBrakeReleaseStableTimePx"
+    type "Duration"
+    unit "s"
+    default 60.0  // runtime: PMX TargetParameters.BrakeAccDrainingBrakeReleaseStableTimePx ConstValue=60 second (s)
+    access "RestrictedWrite"  // PMX Writable=true; role restriction undecided (no role source anywhere) - kept conservative
+    persistent #true  // runtime: parameter-server parameter (parameters.ini in the unit-test suites)
+    activation "PMX UpdateCondition=Production"
+    trace requirement="REQ-BRK-TBD" attach="application/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1869:3" pmx="BrakeVariant1.pmx#TargetParameters.BrakeAccDrainingBrakeReleaseStableTimePx"
+}
+
+parameter "BrakeAccDrainingMaxCount" id="PAR-BRV1-0044" since="1.0.0" {
+    description "Limit for the amaount of times the brake accumulator is allowed to drain before the warning is reported."
+    internalName "Turbine/BrakeVariant1/BrakeAccDrainingMaxCountPx"
+    type "Natural"
+    unit "none"
+    default 3  // runtime: PMX TargetParameters.BrakeAccDrainingMaxCountPx ConstValue=3
+    access "RestrictedWrite"  // PMX Writable=true; role restriction undecided (no role source anywhere) - kept conservative
+    persistent #true  // runtime: parameter-server parameter (parameters.ini in the unit-test suites)
+    activation "PMX UpdateCondition=Production"
+    trace requirement="REQ-BRK-TBD" attach="application/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1870:3" pmx="BrakeVariant1.pmx#TargetParameters.BrakeAccDrainingMaxCountPx"
+}
+
+parameter "BrakeAccDrainingMaxTime" id="PAR-BRV1-0045" since="1.0.0" {
+    description "The max limit for brake accumulator draining time."
+    internalName "Turbine/BrakeVariant1/BrakeAccDrainingMaxTimePx"
+    type "Duration"
+    unit "s"
+    default 30.0  // runtime: PMX TargetParameters.BrakeAccDrainingMaxTimePx ConstValue=30 second (s)
+    access "RestrictedWrite"  // PMX Writable=true; role restriction undecided (no role source anywhere) - kept conservative
+    persistent #true  // runtime: parameter-server parameter (parameters.ini in the unit-test suites)
+    activation "PMX UpdateCondition=Production"
+    trace requirement="REQ-BRK-TBD" attach="application/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1871:3" pmx="BrakeVariant1.pmx#TargetParameters.BrakeAccDrainingMaxTimePx"
+}
+
+parameter "BrakeEPitchBySafetyEnabled" id="PAR-BRV1-0046" since="1.0.0" {
+    description "This parameter indicates if the feature that activates the the E-Pitch when the break is applied for too long time is supported by the safety system."
+    internalName "Turbine/BrakeVariant1/BrakeEPitchBySafetyEnabledPx"
+    type "Boolean"
+    unit "none"
+    default #false  // no single default: PMX relation 'BrakeEPitchBySafetyEnabled' sets it from BrakeEPitchBySafetyEnabled
+    access "RestrictedWrite"  // PMX Writable=true; role restriction undecided (no role source anywhere) - kept conservative
+    persistent #true  // runtime: parameter-server parameter (parameters.ini in the unit-test suites)
+    activation "PMX UpdateCondition=Production"
+    trace requirement="REQ-BRK-TBD" attach="application/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1872:3" pmx="BrakeVariant1.pmx#TargetParameters.BrakeEPitchBySafetyEnabledPx" test="BrakeVariant1Test.cpp:CBrakeVariant1BrakeApplyTimeoutTest"
+}
+
+parameter "ThermalConditionStabilizeTime" id="PAR-BRV1-0047" since="1.0.0" {
+    description "Time interval that is used to supervise the accumulator pressure."
+    internalName "Turbine/BrakeVariant1/ThermalConditionStabilizeTimePx"
+    type "Duration"
+    unit "s"
+    default 3600.0  // runtime: PMX TargetParameters.ThermalConditionStabilizeTimePx ConstValue=1 hour (h)
+    access "RestrictedWrite"  // PMX Writable=true; role restriction undecided (no role source anywhere) - kept conservative
+    persistent #true  // runtime: parameter-server parameter (parameters.ini in the unit-test suites)
+    activation "PMX UpdateCondition=Production"
+    trace requirement="REQ-BRK-TBD" attach="application/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1873:3" pmx="BrakeVariant1.pmx#TargetParameters.ThermalConditionStabilizeTimePx"
+}
+
+parameter "BrakeApplyAllowedInterfaceUpdated" id="PAR-BRV1-0048" since="1.0.0" {
+    description "True if the safety system provides SafetySystemBrakeApplyAllowed / ApplyFailReason; false: the hardware signal BrakeRotorSpeedTooHigh is used."
+    internalName "Turbine/BrakeVariant1/BrakeApplyAllowedInterfaceUpdatedPx"
+    type "Boolean"
+    unit "none"
+    default #false  // no single default: PMX relation 'BrakeApplyAllowedInterfaceUpdated' sets it from SafetyHardware
+    access "RestrictedWrite"  // PMX Writable=true; role restriction undecided (no role source anywhere) - kept conservative
+    persistent #true  // runtime: parameter-server parameter (parameters.ini in the unit-test suites)
+    activation "PMX UpdateCondition=Production"
+    trace requirement="REQ-BRK-TBD" attach="application/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1874:3" pmx="BrakeVariant1.pmx#TargetParameters.BrakeApplyAllowedInterfaceUpdatedPx" test="BrakeVariant1Test.cpp:CBrakeVariant1BrakeApplyAllowedTest"
+}
+
+parameter "BrakeReleaseAllowedInterfaceUpdated" id="PAR-BRV1-0049" since="1.0.0" {
+    description "True if the safety system provides SafetySystemBrakeReleaseAllowed / ReleaseFailReason; false: release is always allowed."
+    internalName "Turbine/BrakeVariant1/BrakeReleaseAllowedInterfaceUpdatedPx"
+    type "Boolean"
+    unit "none"
+    default #false  // no single default: PMX relation 'BrakeReleaseAllowedInterfaceUpdated' sets it from SafetyHardware
+    access "RestrictedWrite"  // PMX Writable=true; role restriction undecided (no role source anywhere) - kept conservative
+    persistent #true  // runtime: parameter-server parameter (parameters.ini in the unit-test suites)
+    activation "PMX UpdateCondition=Upgrade"
+    trace requirement="REQ-BRK-TBD" attach="application/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1875:3" pmx="BrakeVariant1.pmx#TargetParameters.BrakeReleaseAllowedInterfaceUpdatedPx" test="BrakeVariant1Test.cpp:CBrakeVariant1CtrlApplyReleaseTest"
+}
+
+parameter "BrakeApplyErrorSupervisionType" id="PAR-BRV1-0050" since="1.0.0" {
+    description "How a brake apply error is reported: \"WarningMode\" raises BrakeApplyError, \"AlarmMode\" raises BrakeApplyError1."
+    internalName "Turbine/BrakeVariant1/BrakeApplyErrorSupervisionTypePx"
+    type "String"
+    unit "none"
+    default ""  // no single default: PMX relation 'BrakeApplyErrorSupervisionTypeRecommendation' sets it from SafetyHardware
+    access "RestrictedWrite"  // PMX Writable=true; role restriction undecided (no role source anywhere) - kept conservative
+    persistent #true  // runtime: parameter-server parameter (parameters.ini in the unit-test suites)
+    activation "PMX UpdateCondition=Production"
+    trace requirement="REQ-BRK-TBD" attach="application/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1876:3" pmx="BrakeVariant1.pmx#TargetParameters.BrakeApplyErrorSupervisionTypePx" test="BrakeVariant1Test.cpp:CBrakeVariant1BrakeFeedbackTest"
+}
+
+parameter "BrakeApplyRotorSpeedLimitationEnabled" id="PAR-BRV1-0051" since="1.0.0" {
+    description "Enables the optional rotor-speed limitation of brake apply (attaches CBrakeApplyAllowedRotorSpeed)."
+    internalName "Turbine/BrakeVariant1/BrakeApplyRotorSpeedLimitationEnabledPx"
+    type "Boolean"
+    unit "none"
+    default #false  // runtime: PMX TargetParameters.BrakeApplyRotorSpeedLimitationEnabledPx ConstValue=false
+    access "RestrictedWrite"  // PMX Writable=true; role restriction undecided (no role source anywhere) - kept conservative
+    persistent #true  // runtime: parameter-server parameter (parameters.ini in the unit-test suites)
+    activation "PMX UpdateCondition=Upgrade"
+    trace requirement="REQ-BRK-TBD" attach="application/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1877:3" pmx="BrakeVariant1.pmx#TargetParameters.BrakeApplyRotorSpeedLimitationEnabledPx"
+}
+
+parameter "SafetyProtocolInterface" id="PAR-BRV1-0052" since="1.0.0" {
+    description "True if the brake valves are connected to the safety system through a protocol instead of hardware signals."
+    internalName "Turbine/BrakeVariant1/SafetyProtocolInterfacePx"
+    type "Boolean"
+    unit "none"
+    default #false  // no single default: PMX relation 'SafetyProtocolInterface' sets it from SafetyHardware, SafetyApplicationVariant
+    access "RestrictedWrite"  // PMX Writable=true; role restriction undecided (no role source anywhere) - kept conservative
+    persistent #true  // runtime: parameter-server parameter (parameters.ini in the unit-test suites)
+    activation "PMX UpdateCondition=Upgrade"
+    trace requirement="REQ-BRK-TBD" attach="application/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1878:3" pmx="BrakeVariant1.pmx#TargetParameters.SafetyProtocolInterfacePx" test="BrakeVariant1Test.cpp:CBrakeVariant1CtrlApplyReleaseTest"
+}
+
+parameter "BrakeApplyProtocolInterfaceUpdated" id="PAR-BRV1-0053" since="1.0.0" {
+    description "True if the brake is commanded through the SafetySystemBrake*Request protocol signals (requires SafetyProtocolInterface)."
+    internalName "Turbine/BrakeVariant1/BrakeApplyProtocolInterfaceUpdatedPx"
+    type "Boolean"
+    unit "none"
+    default #false  // no single default: PMX relation 'BrakeApplyProtocolInterfaceUpdated' sets it from SafetyHardware, SafetyApplicationVariant
+    access "RestrictedWrite"  // PMX Writable=true; role restriction undecided (no role source anywhere) - kept conservative
+    persistent #true  // runtime: parameter-server parameter (parameters.ini in the unit-test suites)
+    activation "PMX UpdateCondition=Upgrade"
+    trace requirement="REQ-BRK-TBD" attach="application/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1879:3" pmx="BrakeVariant1.pmx#TargetParameters.BrakeApplyProtocolInterfaceUpdatedPx" test="BrakeVariant1Test.cpp:CBrakeVariant1CtrlApplyReleaseTest"
+}
+
+parameter "BrakeApplyMaxTime" id="PAR-BRV1-0054" since="1.0.0" {
+    description "The max limit for brake applied time."
+    internalName "Turbine/BrakeVariant1/BrakeApplyMaxTimePx"
+    type "Duration"
+    unit "s"
+    default 3600.0  // runtime: PMX TargetParameters.BrakeApplyMaxTimePx ConstValue=60 minute (min)
+    access "RestrictedWrite"  // PMX Writable=true; role restriction undecided (no role source anywhere) - kept conservative
+    persistent #true  // runtime: parameter-server parameter (parameters.ini in the unit-test suites)
+    activation "PMX UpdateCondition=Production"
+    trace requirement="REQ-BRK-TBD" attach="application/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1880:3" pmx="BrakeVariant1.pmx#TargetParameters.BrakeApplyMaxTimePx" test="BrakeVariant1Test.cpp:CBrakeVariant1BrakeAppliedTooLongTimeTest"
+}
+
+parameter "RotorLockFeedbackSignalAvailable" id="PAR-BRV1-0055" since="1.0.0" {
+    description "This parameter indicates if the feedback signal from the rotor lock indicating its position is available."
+    internalName "Turbine/BrakeVariant1/RotorLockFeedbackSignalAvailablePx"
+    type "Boolean"
+    unit "none"
+    default #false  // no single default: PMX relation 'RotorLockSignalRecommendation' sets it from RotorLockType
+    access "RestrictedWrite"  // PMX Writable=true; role restriction undecided (no role source anywhere) - kept conservative
+    persistent #true  // runtime: parameter-server parameter (parameters.ini in the unit-test suites)
+    activation "PMX UpdateCondition=Upgrade"
+    trace requirement="REQ-BRK-TBD" attach="application/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1881:3" pmx="BrakeVariant1.pmx#TargetParameters.RotorLockFeedbackSignalAvailablePx" test="BrakeVariant1Test.cpp:CBrakeVariant1BrakeAppliedTooLongTimeTest"
+}
+
+parameter "BrakeManualModeReconnectTime" id="PAR-BRV1-0056" since="1.0.0" {
+    description "Time allowed to re-enter service mode after leaving it before the manual brake control returns to normal."
+    internalName "Turbine/BrakeVariant1/BrakeManualModeReconnectTimePx"
+    type "Duration"
+    unit "s"
+    default 2.0  // runtime: PMX TargetParameters.BrakeManualModeReconnectTimePx ConstValue=2.0 second (s)
+    access "RestrictedWrite"  // PMX Writable=true; role restriction undecided (no role source anywhere) - kept conservative
+    persistent #true  // runtime: parameter-server parameter (parameters.ini in the unit-test suites)
+    activation "PMX UpdateCondition=Idle"
+    trace requirement="REQ-BRK-TBD" attach="application/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1882:3" pmx="BrakeVariant1.pmx#TargetParameters.BrakeManualModeReconnectTimePx" test="BrakeVariant1Test.cpp:CBrakeVariant1CtrlApplyReleaseTest"
+}

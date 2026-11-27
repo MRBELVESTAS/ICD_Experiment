@@ -1,0 +1,16 @@
+// runtime-evidence: applied
+// Rotor-speed limitation that gates "brake apply allowed" (sub-component attached by CBrakeVariant1)
+// Legacy C++ component: Turbine::BrakeVariant1::CBrakeApplyAllowedRotorSpeed (attach.jsonl)
+interface "IBrakeApplyAllowedRotorSpeed" id="IF-BRS" since="1.0.0" version="1.0.0" {
+    description "Rotor-speed limitation that gates \"brake apply allowed\" (sub-component attached by CBrakeVariant1)"
+
+    provided {
+        signal-group "RotorSpeedLimit"
+        parameter "GearRatio"
+        parameter "BrakeApplyRotorSpeedMax"
+        parameter "RotorSpeedMeanTime"
+    }
+    required {
+        signal "Turbine::IoLayer::GeneratorTachoSpeed" external=#true type="AngularVelocity"  // IO hardware (io::tag)
+    }
+}

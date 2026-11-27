@@ -1,0 +1,13 @@
+// Release history of the interfaces owned by this node.
+versioning scheme="MAJOR.MINOR" {
+    interface "IBrakeVariant1" {
+        release "1.0.0" date="2026-11-16" baseline=#true {
+            note "Draft baseline reconstructed from attach.jsonl and re-baselined after validation against the runtime implementation (see Brake-ICD-Delta.md); still unreleased, no consumer pins it. The attach.jsonl-only contract is archived in releases/archive/"
+        }
+    }
+    interface "IBrakeApplyAllowedRotorSpeed" {
+        release "1.0.0" date="2026-11-16" baseline=#true {
+            note "Draft baseline reconstructed from attach.jsonl and re-baselined after validation against the runtime implementation (see Brake-ICD-Delta.md); still unreleased, no consumer pins it. The attach.jsonl-only contract is archived in releases/archive/"
+        }
+    }
+}

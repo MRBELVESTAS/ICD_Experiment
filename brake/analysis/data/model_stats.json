@@ -1,0 +1,1576 @@
+{
+ "tags_also_attached_by_cbrake": [
+  "BrakeDrainValveOpen",
+  "BrakeFeedbackReleased"
+ ],
+ "alarms_excluded_not_brakevariant1": [
+  [
+   "/Turbine/Brake/BrakeAccuPressureLowSx"
+  ],
+  [
+   "/Turbine/Brake/BrakeActivationTestFailedSx"
+  ],
+  [
+   "/Turbine/Brake/BrakeFeedbackFaultSx"
+  ],
+  [
+   "/Turbine/Brake/BrakeHotSx",
+   "/Turbine/BrakeVariant2/BrakeHotSx"
+  ],
+  [
+   "/Turbine/Brake/BrakeNotAppliedSx",
+   "/Turbine/BrakeVariant2/BrakeNotAppliedSx"
+  ],
+  [
+   "/Turbine/Brake/BrakeNotReleasedSx",
+   "/Turbine/BrakeVariant2/BrakeNotReleasedSx"
+  ],
+  [
+   "/Turbine/Brake/BrakeWarnSx"
+  ]
+ ],
+ "attach_alarms_without_datamodel": [],
+ "signals": [
+  {
+   "node": "CBrakeVariant1",
+   "name": "SafetySystemBrakeManualControlRequest",
+   "tag": "SafetySystemBrakeManualControlRequest",
+   "type": "Boolean",
+   "dm": true,
+   "gate": false
+  },
+  {
+   "node": "CBrakeVariant1",
+   "name": "SafetySystemBrakeApplyRequest",
+   "tag": "SafetySystemBrakeApplyRequest",
+   "type": "Boolean",
+   "dm": true,
+   "gate": false
+  },
+  {
+   "node": "CBrakeVariant1",
+   "name": "SafetySystemBrakeApplyValve1ManualOpenRequest",
+   "tag": "SafetySystemBrakeApplyValve1ManualOpenRequest",
+   "type": "Boolean",
+   "dm": true,
+   "gate": false
+  },
+  {
+   "node": "CBrakeVariant1",
+   "name": "SafetySystemBrakeApplyValve2ManualOpenRequest",
+   "tag": "SafetySystemBrakeApplyValve2ManualOpenRequest",
+   "type": "Boolean",
+   "dm": true,
+   "gate": false
+  },
+  {
+   "node": "CBrakeVariant1",
+   "name": "SafetySystemBrakeDrainValveManualOpenRequest",
+   "tag": "SafetySystemBrakeDrainValveManualOpenRequest",
+   "type": "Boolean",
+   "dm": true,
+   "gate": false
+  },
+  {
+   "node": "CBrakeVariant1",
+   "name": "BrakeApplyValve1Open",
+   "tag": "BrakeApplyValve1Open",
+   "type": "Boolean",
+   "dm": true,
+   "gate": false
+  },
+  {
+   "node": "CBrakeVariant1",
+   "name": "BrakeApplyValve2Open",
+   "tag": "BrakeApplyValve2Open",
+   "type": "Boolean",
+   "dm": true,
+   "gate": false
+  },
+  {
+   "node": "CBrakeVariant1",
+   "name": "BrakeDrainValveOpen",
+   "tag": "BrakeDrainValveOpen",
+   "type": "Boolean",
+   "dm": true,
+   "gate": false
+  },
+  {
+   "node": "CBrakeVariant1",
+   "name": "BrakeApplyAllowed",
+   "tag": "BrakeApplyAllowed",
+   "type": "Boolean",
+   "dm": true,
+   "gate": false
+  },
+  {
+   "node": "CBrakeVariant1",
+   "name": "BrakeReleaseAllowed",
+   "tag": "BrakeReleaseAllowed",
+   "type": "Boolean",
+   "dm": true,
+   "gate": false
+  },
+  {
+   "node": "CBrakeVariant1",
+   "name": "ActivationCounter",
+   "tag": "Turbine/BrakeVariant1/ActivationCounter",
+   "type": "Natural",
+   "dm": false,
+   "gate": false
+  },
+  {
+   "node": "CBrakeVariant1",
+   "name": "BrakeAccDrainingCounter",
+   "tag": "Turbine/BrakeVariant1/BrakeAccDrainingCounter",
+   "type": "Natural",
+   "dm": false,
+   "gate": false
+  },
+  {
+   "node": "CBrakeVariant1",
+   "name": "TurbineControlBrakeApplied",
+   "tag": "Turbine/BrakeVariant1/TurbineControlBrakeApplied",
+   "type": "Boolean",
+   "dm": false,
+   "gate": false
+  },
+  {
+   "node": "CBrakeVariant1",
+   "name": "BrakeAccumulatorPressTooHigh",
+   "tag": "Turbine/BrakeVariant1/BrakeAccumulatorPressTooHigh",
+   "type": "Boolean",
+   "dm": false,
+   "gate": false
+  },
+  {
+   "node": "CBrakeVariant1",
+   "name": "RunningNumberOfSupplyValveActivations",
+   "tag": "RunningNumberOfSupplyValveActivations",
+   "type": "Natural",
+   "dm": true,
+   "gate": false
+  },
+  {
+   "node": "CBrakeVariant1",
+   "name": "RunningNumberOfBrakeAccDrainingActivations",
+   "tag": "Turbine/BrakeVariant1/RunningNumberOfBrakeAccDrainingActivations",
+   "type": "Natural",
+   "dm": false,
+   "gate": false
+  },
+  {
+   "node": "CBrakeVariant1",
+   "name": "AccDrainingActive",
+   "tag": "Turbine/BrakeVariant1/AccDrainingActive",
+   "type": "Boolean",
+   "dm": false,
+   "gate": false
+  },
+  {
+   "node": "CBrakeVariant1",
+   "name": "BrakeFeedbackApplied",
+   "tag": "BrakeFeedbackApplied",
+   "type": "Boolean",
+   "dm": true,
+   "gate": false
+  },
+  {
+   "node": "CBrakeVariant1",
+   "name": "BrakeFeedbackReleased",
+   "tag": "BrakeFeedbackReleased",
+   "type": "Boolean",
+   "dm": true,
+   "gate": false
+  },
+  {
+   "node": "CBrakeVariant1",
+   "name": "BrakeExpectedState",
+   "tag": "Turbine/BrakeVariant1/BrakeExpectedState",
+   "type": "BrakeState",
+   "dm": false,
+   "gate": false
+  },
+  {
+   "node": "CBrakeVariant1",
+   "name": "BrakeState",
+   "tag": "BrakeState",
+   "type": "BrakeState",
+   "dm": true,
+   "gate": false
+  },
+  {
+   "node": "CBrakeVariant1",
+   "name": "BrakeApplyNotAllowedReason",
+   "tag": "Turbine/BrakeVariant1/BrakeApplyNotAllowedReason",
+   "type": "BrakeApplyNotAllowedReason",
+   "dm": false,
+   "gate": false
+  },
+  {
+   "node": "CBrakeVariant1",
+   "name": "BrakeReleaseNotAllowedReason",
+   "tag": "Turbine/BrakeVariant1/BrakeReleaseNotAllowedReason",
+   "type": "BrakeReleaseNotAllowedReason",
+   "dm": false,
+   "gate": false
+  },
+  {
+   "node": "CBrakeVariant1",
+   "name": "BrakeOperationRequest",
+   "tag": "Turbine/BrakeVariant1/BrakeOperationRequest",
+   "type": "BrakeRequest",
+   "dm": false,
+   "gate": false
+  },
+  {
+   "node": "CBrakeVariant1",
+   "name": "BrakeSupplyValveOpen",
+   "tag": "BrakeSupplyValveOpen",
+   "type": "Boolean",
+   "dm": true,
+   "gate": false
+  },
+  {
+   "node": "CBrakeApplyAllowedRotorSpeed",
+   "name": "RotorSpeedTooHigh",
+   "tag": "Turbine/BrakeVariant1/RotorSpeedTooHigh",
+   "type": "Boolean",
+   "dm": false,
+   "gate": false
+  },
+  {
+   "node": "CBrakeApplyAllowedRotorSpeed",
+   "name": "FilteredRotorSpeed",
+   "tag": "Turbine/BrakeVariant1/FilteredRotorSpeed",
+   "type": "AngularVelocity",
+   "dm": false,
+   "gate": false
+  },
+  {
+   "node": "CBrakeApplyAllowedRotorSpeed",
+   "name": "BrakeApplyRotorSpeedMax",
+   "tag": "Turbine/BrakeVariant1/BrakeApplyRotorSpeedMax",
+   "type": "AngularVelocity",
+   "dm": false,
+   "gate": false
+  }
+ ],
+ "parameters": [
+  {
+   "node": "CBrakeVariant1",
+   "name": "BrakeReleasePressureMinLimit",
+   "tag": "Turbine/BrakeVariant1/BrakeReleasePressureMinLimitPx",
+   "type": "Pressure",
+   "dm": false
+  },
+  {
+   "node": "CBrakeVariant1",
+   "name": "BrakeAccDrainingPressLimit",
+   "tag": "Turbine/BrakeVariant1/BrakeAccDrainingPressLimitPx",
+   "type": "Pressure",
+   "dm": false
+  },
+  {
+   "node": "CBrakeVariant1",
+   "name": "BrakeSupplyValvePressAppliedLimit",
+   "tag": "Turbine/BrakeVariant1/BrakeSupplyValvePressAppliedLimitPx",
+   "type": "Pressure",
+   "dm": false
+  },
+  {
+   "node": "CBrakeVariant1",
+   "name": "BrakeSupplyValvePressReleasedLimit",
+   "tag": "Turbine/BrakeVariant1/BrakeSupplyValvePressReleasedLimitPx",
+   "type": "Pressure",
+   "dm": false
+  },
+  {
+   "node": "CBrakeVariant1",
+   "name": "BrakeSupplyValvePressHyst",
+   "tag": "Turbine/BrakeVariant1/BrakeSupplyValvePressHystPx",
+   "type": "Pressure",
+   "dm": false
+  },
+  {
+   "node": "CBrakeVariant1",
+   "name": "AccumulatorPressureLimitBrakeReleased",
+   "tag": "Turbine/BrakeVariant1/AccumulatorPressureLimitBrakeReleasedPx",
+   "type": "Pressure",
+   "dm": false
+  },
+  {
+   "node": "CBrakeVariant1",
+   "name": "AccumulatorPressureLimitBrakeApplied",
+   "tag": "Turbine/BrakeVariant1/AccumulatorPressureLimitBrakeAppliedPx",
+   "type": "Pressure",
+   "dm": false
+  },
+  {
+   "node": "CBrakeVariant1",
+   "name": "AccumulatorPressureHyst",
+   "tag": "Turbine/BrakeVariant1/AccumulatorPressureHystPx",
+   "type": "Pressure",
+   "dm": false
+  },
+  {
+   "node": "CBrakeVariant1",
+   "name": "ThermistorPressureLimit",
+   "tag": "Turbine/BrakeVariant1/ThermistorPressureLimitPx",
+   "type": "Pressure",
+   "dm": false
+  },
+  {
+   "node": "CBrakeVariant1",
+   "name": "BrakeAccumulatorPressureMaxLimit",
+   "tag": "Turbine/BrakeVariant1/BrakeAccumulatorPressureMaxLimitPx",
+   "type": "Pressure",
+   "dm": false
+  },
+  {
+   "node": "CBrakeVariant1",
+   "name": "BrakeAccumulatorPressureMaxLimitHyst",
+   "tag": "Turbine/BrakeVariant1/BrakeAccumulatorPressureMaxLimitHystPx",
+   "type": "Pressure",
+   "dm": false
+  },
+  {
+   "node": "CBrakeVariant1",
+   "name": "BrakeAccumulatorFlowRequest",
+   "tag": "Turbine/BrakeVariant1/BrakeAccumulatorFlowRequestPx",
+   "type": "VolumeFlowRate",
+   "dm": false
+  },
+  {
+   "node": "CBrakeVariant1",
+   "name": "BrakePressureHigh",
+   "tag": "Turbine/BrakeVariant1/BrakePressureHighPx",
+   "type": "Pressure",
+   "dm": false
+  },
+  {
+   "node": "CBrakeVariant1",
+   "name": "BrakePressureHighHyst",
+   "tag": "Turbine/BrakeVariant1/BrakePressureHighHystPx",
+   "type": "Pressure",
+   "dm": false
+  },
+  {
+   "node": "CBrakeVariant1",
+   "name": "BrakePressureSupervisionTime",
+   "tag": "Turbine/BrakeVariant1/BrakePressureSupervisionTimePx",
+   "type": "Duration",
+   "dm": false
+  },
+  {
+   "node": "CBrakeVariant1",
+   "name": "PressureSupervisionTime",
+   "tag": "Turbine/BrakeVariant1/PressureSupervisionTimePx",
+   "type": "Duration",
+   "dm": false
+  },
+  {
+   "node": "CBrakeVariant1",
+   "name": "BrakeStateSettleTime",
+   "tag": "Turbine/BrakeVariant1/BrakeStateSettleTimePx",
+   "type": "Duration",
+   "dm": false
+  },
+  {
+   "node": "CBrakeVariant1",
+   "name": "BrakeThermistorTwoSignalsInstalled",
+   "tag": "Turbine/BrakeVariant1/BrakeThermistorTwoSignalsInstalledPx",
+   "type": "Boolean",
+   "dm": false
+  },
+  {
+   "node": "CBrakeVariant1",
+   "name": "BrakeWearIndicatorTwoSignalsInstalled",
+   "tag": "Turbine/BrakeVariant1/BrakeWearIndicatorTwoSignalsInstalledPx",
+   "type": "Boolean",
+   "dm": false
+  },
+  {
+   "node": "CBrakeVariant1",
+   "name": "BrakeValvesCBFeedbackInstalled",
+   "tag": "Turbine/BrakeVariant1/BrakeValvesCBFeedbackInstalledPx",
+   "type": "Boolean",
+   "dm": false
+  },
+  {
+   "node": "CBrakeVariant1",
+   "name": "BrakeFeedbackAppliedPress",
+   "tag": "Turbine/BrakeVariant1/BrakeFeedbackAppliedPressPx",
+   "type": "Pressure",
+   "dm": false
+  },
+  {
+   "node": "CBrakeVariant1",
+   "name": "BrakeFeedbackAppliedPressHyst",
+   "tag": "Turbine/BrakeVariant1/BrakeFeedbackAppliedPressHystPx",
+   "type": "Pressure",
+   "dm": false
+  },
+  {
+   "node": "CBrakeVariant1",
+   "name": "BrakeFeedbackReleasedPress",
+   "tag": "Turbine/BrakeVariant1/BrakeFeedbackReleasedPressPx",
+   "type": "Pressure",
+   "dm": false
+  },
+  {
+   "node": "CBrakeVariant1",
+   "name": "BrakeFeedbackReleasedPressHyst",
+   "tag": "Turbine/BrakeVariant1/BrakeFeedbackReleasedPressHystPx",
+   "type": "Pressure",
+   "dm": false
+  },
+  {
+   "node": "CBrakeVariant1",
+   "name": "BrakeLeakageBrakeReleaseStableTime",
+   "tag": "Turbine/BrakeVariant1/BrakeLeakageBrakeReleaseStableTimePx",
+   "type": "Duration",
+   "dm": false
+  },
+  {
+   "node": "CBrakeVariant1",
+   "name": "BrakeLeakageSlidingWindowTime",
+   "tag": "Turbine/BrakeVariant1/BrakeLeakageSlidingWindowTimePx",
+   "type": "Duration",
+   "dm": false
+  },
+  {
+   "node": "CBrakeVariant1",
+   "name": "BrakeLeakageSlidingWindowBinTime",
+   "tag": "Turbine/BrakeVariant1/BrakeLeakageSlidingWindowBinTimePx",
+   "type": "Duration",
+   "dm": false
+  },
+  {
+   "node": "CBrakeVariant1",
+   "name": "BrakeLeakageLevel1",
+   "tag": "Turbine/BrakeVariant1/BrakeLeakageLevel1Px",
+   "type": "Natural",
+   "dm": false
+  },
+  {
+   "node": "CBrakeVariant1",
+   "name": "BrakeLeakageLevel1Hyst",
+   "tag": "Turbine/BrakeVariant1/BrakeLeakageLevel1HystPx",
+   "type": "Natural",
+   "dm": false
+  },
+  {
+   "node": "CBrakeVariant1",
+   "name": "BrakeLeakageLevel2",
+   "tag": "Turbine/BrakeVariant1/BrakeLeakageLevel2Px",
+   "type": "Natural",
+   "dm": false
+  },
+  {
+   "node": "CBrakeVariant1",
+   "name": "BrakeLeakageLevel2Hyst",
+   "tag": "Turbine/BrakeVariant1/BrakeLeakageLevel2HystPx",
+   "type": "Natural",
+   "dm": false
+  },
+  {
+   "node": "CBrakeVariant1",
+   "name": "BrakeValveSupervisionEnabled",
+   "tag": "Turbine/BrakeVariant1/BrakeValveSupervisionEnabledPx",
+   "type": "Boolean",
+   "dm": false
+  },
+  {
+   "node": "CBrakeVariant1",
+   "name": "BrakeReleasedToggleCount",
+   "tag": "Turbine/BrakeVariant1/BrakeReleasedToggleCountPx",
+   "type": "Natural",
+   "dm": false
+  },
+  {
+   "node": "CBrakeVariant1",
+   "name": "BrakeReleasedToggleCountTime",
+   "tag": "Turbine/BrakeVariant1/BrakeReleasedToggleCountTimePx",
+   "type": "Duration",
+   "dm": false
+  },
+  {
+   "node": "CBrakeVariant1",
+   "name": "BrakeAppliedToggleCount",
+   "tag": "Turbine/BrakeVariant1/BrakeAppliedToggleCountPx",
+   "type": "Natural",
+   "dm": false
+  },
+  {
+   "node": "CBrakeVariant1",
+   "name": "BrakeAppliedToggleCountTime",
+   "tag": "Turbine/BrakeVariant1/BrakeAppliedToggleCountTimePx",
+   "type": "Duration",
+   "dm": false
+  },
+  {
+   "node": "CBrakeVariant1",
+   "name": "BrakeReleasePressStableTime",
+   "tag": "Turbine/BrakeVariant1/BrakeReleasePressStableTimePx",
+   "type": "Duration",
+   "dm": false
+  },
+  {
+   "node": "CBrakeVariant1",
+   "name": "BrakeApplyPressStableTime",
+   "tag": "Turbine/BrakeVariant1/BrakeApplyPressStableTimePx",
+   "type": "Duration",
+   "dm": false
+  },
+  {
+   "node": "CBrakeVariant1",
+   "name": "BrakeFeedbackErrorStableTime",
+   "tag": "Turbine/BrakeVariant1/BrakeFeedbackErrorStableTimePx",
+   "type": "Duration",
+   "dm": false
+  },
+  {
+   "node": "CBrakeVariant1",
+   "name": "BrakeSupplyValvePressStableTime",
+   "tag": "Turbine/BrakeVariant1/BrakeSupplyValvePressStableTimePx",
+   "type": "Duration",
+   "dm": false
+  },
+  {
+   "node": "CBrakeVariant1",
+   "name": "BrakeAccDrainingSlidingWindowBinTime",
+   "tag": "Turbine/BrakeVariant1/BrakeAccDrainingSlidingWindowBinTimePx",
+   "type": "Duration",
+   "dm": false
+  },
+  {
+   "node": "CBrakeVariant1",
+   "name": "BrakeAccDrainingMaxActivationTime",
+   "tag": "Turbine/BrakeVariant1/BrakeAccDrainingMaxActivationTimePx",
+   "type": "Duration",
+   "dm": false
+  },
+  {
+   "node": "CBrakeVariant1",
+   "name": "BrakeAccDrainingBrakeReleaseStableTime",
+   "tag": "Turbine/BrakeVariant1/BrakeAccDrainingBrakeReleaseStableTimePx",
+   "type": "Duration",
+   "dm": false
+  },
+  {
+   "node": "CBrakeVariant1",
+   "name": "BrakeAccDrainingMaxCount",
+   "tag": "Turbine/BrakeVariant1/BrakeAccDrainingMaxCountPx",
+   "type": "Natural",
+   "dm": false
+  },
+  {
+   "node": "CBrakeVariant1",
+   "name": "BrakeAccDrainingMaxTime",
+   "tag": "Turbine/BrakeVariant1/BrakeAccDrainingMaxTimePx",
+   "type": "Duration",
+   "dm": false
+  },
+  {
+   "node": "CBrakeVariant1",
+   "name": "BrakeEPitchBySafetyEnabled",
+   "tag": "Turbine/BrakeVariant1/BrakeEPitchBySafetyEnabledPx",
+   "type": "Boolean",
+   "dm": false
+  },
+  {
+   "node": "CBrakeVariant1",
+   "name": "ThermalConditionStabilizeTime",
+   "tag": "Turbine/BrakeVariant1/ThermalConditionStabilizeTimePx",
+   "type": "Duration",
+   "dm": false
+  },
+  {
+   "node": "CBrakeVariant1",
+   "name": "BrakeApplyAllowedInterfaceUpdated",
+   "tag": "Turbine/BrakeVariant1/BrakeApplyAllowedInterfaceUpdatedPx",
+   "type": "Boolean",
+   "dm": false
+  },
+  {
+   "node": "CBrakeVariant1",
+   "name": "BrakeReleaseAllowedInterfaceUpdated",
+   "tag": "Turbine/BrakeVariant1/BrakeReleaseAllowedInterfaceUpdatedPx",
+   "type": "Boolean",
+   "dm": false
+  },
+  {
+   "node": "CBrakeVariant1",
+   "name": "BrakeApplyErrorSupervisionType",
+   "tag": "Turbine/BrakeVariant1/BrakeApplyErrorSupervisionTypePx",
+   "type": "String",
+   "dm": false
+  },
+  {
+   "node": "CBrakeVariant1",
+   "name": "BrakeApplyRotorSpeedLimitationEnabled",
+   "tag": "Turbine/BrakeVariant1/BrakeApplyRotorSpeedLimitationEnabledPx",
+   "type": "Boolean",
+   "dm": false
+  },
+  {
+   "node": "CBrakeVariant1",
+   "name": "SafetyProtocolInterface",
+   "tag": "Turbine/BrakeVariant1/SafetyProtocolInterfacePx",
+   "type": "Boolean",
+   "dm": false
+  },
+  {
+   "node": "CBrakeVariant1",
+   "name": "BrakeApplyProtocolInterfaceUpdated",
+   "tag": "Turbine/BrakeVariant1/BrakeApplyProtocolInterfaceUpdatedPx",
+   "type": "Boolean",
+   "dm": false
+  },
+  {
+   "node": "CBrakeVariant1",
+   "name": "BrakeApplyMaxTime",
+   "tag": "Turbine/BrakeVariant1/BrakeApplyMaxTimePx",
+   "type": "Duration",
+   "dm": false
+  },
+  {
+   "node": "CBrakeVariant1",
+   "name": "RotorLockFeedbackSignalAvailable",
+   "tag": "Turbine/BrakeVariant1/RotorLockFeedbackSignalAvailablePx",
+   "type": "Boolean",
+   "dm": false
+  },
+  {
+   "node": "CBrakeVariant1",
+   "name": "BrakeManualModeReconnectTime",
+   "tag": "Turbine/BrakeVariant1/BrakeManualModeReconnectTimePx",
+   "type": "Duration",
+   "dm": false
+  },
+  {
+   "node": "CBrakeApplyAllowedRotorSpeed",
+   "name": "GearRatio",
+   "tag": "Turbine/BrakeVariant1/GearRatioPx",
+   "type": "Real",
+   "dm": false
+  },
+  {
+   "node": "CBrakeApplyAllowedRotorSpeed",
+   "name": "BrakeApplyRotorSpeedMax",
+   "tag": "Turbine/BrakeVariant1/BrakeApplyRotorSpeedMaxPx",
+   "type": "AngularVelocity",
+   "dm": false
+  },
+  {
+   "node": "CBrakeApplyAllowedRotorSpeed",
+   "name": "RotorSpeedMeanTime",
+   "tag": "Turbine/BrakeVariant1/RotorSpeedMeanTimePx",
+   "type": "Duration",
+   "dm": false
+  }
+ ],
+ "alarms": [
+  {
+   "node": "CBrakeVariant1",
+   "name": "BrakeSignalFault",
+   "names": [
+    "/Turbine/Brake/BrakeSignalFaultSx",
+    "/Turbine/BrakeVariant1/BrakeSignalFaultSx",
+    "/Turbine/BrakeVariant2/BrakeSignalFaultSx"
+   ],
+   "uuid": "1ef8dbb8-b0f2-45e3-bf21-1c8f1aa90c8a",
+   "evidence": "combined_datamodel.json only",
+   "shared": true,
+   "shutdown": "PauseSlow"
+  },
+  {
+   "node": "CBrakeVariant1",
+   "name": "BrakeAccDrainingTooOften",
+   "names": [
+    "/Turbine/BrakeVariant1/BrakeAccDrainingTooOftenSx"
+   ],
+   "uuid": "7a23b90b-83de-49c5-65bf-27a213d49142",
+   "evidence": "attach.jsonl Supervision attach",
+   "shared": false,
+   "shutdown": "Run"
+  },
+  {
+   "node": "CBrakeVariant1",
+   "name": "BrakeAccumulatorPressLow",
+   "names": [
+    "/Turbine/BrakeVariant1/BrakeAccumulatorPressLowSx"
+   ],
+   "uuid": "13009889-b6dd-4b0a-973c-27f6b53e27f1",
+   "evidence": "attach.jsonl Supervision attach",
+   "shared": false,
+   "shutdown": "Run"
+  },
+  {
+   "node": "CBrakeVariant1",
+   "name": "BrakeAccumulatorPressLowManInNacelle",
+   "names": [
+    "/Turbine/BrakeVariant1/BrakeAccumulatorPressLowManInNacelleSx"
+   ],
+   "uuid": "485060b2-69a8-4b99-9e4b-26d48fc1142f",
+   "evidence": "attach.jsonl Supervision attach",
+   "shared": false,
+   "shutdown": "PauseSlow"
+  },
+  {
+   "node": "CBrakeVariant1",
+   "name": "BrakeAccumulatorPressSignalFault",
+   "names": [
+    "/Turbine/BrakeVariant1/BrakeAccumulatorPressSignalFaultSx"
+   ],
+   "uuid": "2d2778dd-f789-47e2-b602-54b4d3337de8",
+   "evidence": "combined_datamodel.json only",
+   "shared": false,
+   "shutdown": "PauseSlow"
+  },
+  {
+   "node": "CBrakeVariant1",
+   "name": "BrakeAccumulatorPressTooHigh",
+   "names": [
+    "/Turbine/BrakeVariant1/BrakeAccumulatorPressTooHighSx"
+   ],
+   "uuid": "c26e9bf5-2a67-4172-9a5a-01eea994b352",
+   "evidence": "attach.jsonl Supervision attach",
+   "shared": false,
+   "shutdown": "StopSlow"
+  },
+  {
+   "node": "CBrakeVariant1",
+   "name": "BrakeAppliedInProductionState",
+   "names": [
+    "/Turbine/BrakeVariant1/BrakeAppliedInProductionStateSx",
+    "/Turbine/BrakeVariant2/BrakeAppliedInProductionStateSx"
+   ],
+   "uuid": "90d4345f-7545-4a31-be7c-7c226981f883",
+   "evidence": "attach.jsonl Supervision attach",
+   "shared": true,
+   "shutdown": "StopSlow"
+  },
+  {
+   "node": "CBrakeVariant1",
+   "name": "BrakeAppliedTooLongTime",
+   "names": [
+    "/Turbine/BrakeVariant1/BrakeAppliedTooLongTimeSx"
+   ],
+   "uuid": "83634906-aefc-45cd-9a8d-09a9457adfbc",
+   "evidence": "attach.jsonl Supervision attach",
+   "shared": false,
+   "shutdown": "PauseSlow"
+  },
+  {
+   "node": "CBrakeVariant1",
+   "name": "BrakeApplyError",
+   "names": [
+    "/Turbine/BrakeVariant1/BrakeApplyErrorSx"
+   ],
+   "uuid": "10f01275-5555-4739-a540-e6d621ce1ba1",
+   "evidence": "attach.jsonl Supervision attach",
+   "shared": false,
+   "shutdown": "Run"
+  },
+  {
+   "node": "CBrakeVariant1",
+   "name": "BrakeApplyError1",
+   "names": [
+    "/Turbine/BrakeVariant1/BrakeApplyError1Sx"
+   ],
+   "uuid": "c53caa5a-867d-4ff1-a413-c6ac11d27d76",
+   "evidence": "attach.jsonl Supervision attach",
+   "shared": false,
+   "shutdown": "StopSlow"
+  },
+  {
+   "node": "CBrakeVariant1",
+   "name": "BrakeApplyValve1CBActivated",
+   "names": [
+    "/Turbine/BrakeVariant1/BrakeApplyValve1CBActivatedSx"
+   ],
+   "uuid": "bb274a33-a191-440b-b806-6476866ff75e",
+   "evidence": "attach.jsonl Supervision attach",
+   "shared": false,
+   "shutdown": "Run"
+  },
+  {
+   "node": "CBrakeVariant1",
+   "name": "BrakeApplyValve1Faulty",
+   "names": [
+    "/Turbine/BrakeVariant1/BrakeApplyValve1FaultySx"
+   ],
+   "uuid": "1351dd0d-e6a9-412e-9ad0-5b832ab3732b",
+   "evidence": "attach.jsonl Supervision attach",
+   "shared": false,
+   "shutdown": "PauseSlow"
+  },
+  {
+   "node": "CBrakeVariant1",
+   "name": "BrakeApplyValve2CBActivated",
+   "names": [
+    "/Turbine/BrakeVariant1/BrakeApplyValve2CBActivatedSx"
+   ],
+   "uuid": "95ec3e50-055e-40bb-a910-f95c10659d00",
+   "evidence": "attach.jsonl Supervision attach",
+   "shared": false,
+   "shutdown": "Run"
+  },
+  {
+   "node": "CBrakeVariant1",
+   "name": "BrakeApplyValve2Faulty",
+   "names": [
+    "/Turbine/BrakeVariant1/BrakeApplyValve2FaultySx"
+   ],
+   "uuid": "ebe9c237-7fbd-4139-b391-b0fa74a0773c",
+   "evidence": "attach.jsonl Supervision attach",
+   "shared": false,
+   "shutdown": "PauseSlow"
+  },
+  {
+   "node": "CBrakeVariant1",
+   "name": "BrakeDrainingDurationError",
+   "names": [
+    "/Turbine/BrakeVariant1/BrakeDrainingDurationErrorSx"
+   ],
+   "uuid": "2ba103d7-ab74-4967-933b-5077fec919f4",
+   "evidence": "attach.jsonl Supervision attach",
+   "shared": false,
+   "shutdown": "StopSlow"
+  },
+  {
+   "node": "CBrakeVariant1",
+   "name": "BrakeDrainValveCBActivated",
+   "names": [
+    "/Turbine/BrakeVariant1/BrakeDrainValveCBActivatedSx"
+   ],
+   "uuid": "cd86031a-e5a4-4691-a48d-a4fbc09c8778",
+   "evidence": "attach.jsonl Supervision attach",
+   "shared": false,
+   "shutdown": "Run"
+  },
+  {
+   "node": "CBrakeVariant1",
+   "name": "BrakeDrainValveFaulty",
+   "names": [
+    "/Turbine/BrakeVariant1/BrakeDrainValveFaultySx"
+   ],
+   "uuid": "a90406a9-43d6-4b3f-b442-75b73964c5a3",
+   "evidence": "attach.jsonl Supervision attach",
+   "shared": false,
+   "shutdown": "PauseSlow"
+  },
+  {
+   "node": "CBrakeVariant1",
+   "name": "BrakeEmergencyPitchActivated",
+   "names": [
+    "/Turbine/BrakeVariant1/BrakeEmergencyPitchActivatedSx"
+   ],
+   "uuid": "1ce60fea-a7ed-4f17-80e8-00c8e56ef96b",
+   "evidence": "attach.jsonl Supervision attach",
+   "shared": false,
+   "shutdown": "StopSlow"
+  },
+  {
+   "node": "CBrakeVariant1",
+   "name": "BrakeHotHighBrakePressure",
+   "names": [
+    "/Turbine/BrakeVariant1/BrakeHotHighBrakePressureSx"
+   ],
+   "uuid": "b2bf79c7-6be5-4a42-8cbd-38698bdf8db7",
+   "evidence": "attach.jsonl Supervision attach",
+   "shared": false,
+   "shutdown": "StopSlow"
+  },
+  {
+   "node": "CBrakeVariant1",
+   "name": "BrakeHotLowBrakePressure",
+   "names": [
+    "/Turbine/BrakeVariant1/BrakeHotLowBrakePressureSx"
+   ],
+   "uuid": "7adeb90b-e3da-49c5-99bf-27f803d49442",
+   "evidence": "attach.jsonl Supervision attach",
+   "shared": false,
+   "shutdown": "StopSlow"
+  },
+  {
+   "node": "CBrakeVariant1",
+   "name": "BrakeLeakageLevel1",
+   "names": [
+    "/Turbine/BrakeVariant1/BrakeLeakageLevel1Sx"
+   ],
+   "uuid": "7fb7d5d1-f35f-4838-8de0-36fcd928fe5b",
+   "evidence": "attach.jsonl Supervision attach",
+   "shared": false,
+   "shutdown": "Run"
+  },
+  {
+   "node": "CBrakeVariant1",
+   "name": "BrakeLeakageLevel2",
+   "names": [
+    "/Turbine/BrakeVariant1/BrakeLeakageLevel2Sx"
+   ],
+   "uuid": "ef3ba1d1-a2b2-4283-8ebc-1dd33504aca8",
+   "evidence": "attach.jsonl Supervision attach",
+   "shared": false,
+   "shutdown": "PauseSlow"
+  },
+  {
+   "node": "CBrakeVariant1",
+   "name": "BrakePressSignalFault",
+   "names": [
+    "/Turbine/BrakeVariant1/BrakePressSignalFaultSx"
+   ],
+   "uuid": "437f9d8d-1db9-467f-8cf5-4287bcd58b5d",
+   "evidence": "combined_datamodel.json only",
+   "shared": false,
+   "shutdown": "PauseSlow"
+  },
+  {
+   "node": "CBrakeVariant1",
+   "name": "BrakePressureTooHigh",
+   "names": [
+    "/Turbine/BrakeVariant1/BrakePressureTooHighSx"
+   ],
+   "uuid": "9726fb07-0ec8-497b-ae9d-96407e244b84",
+   "evidence": "attach.jsonl Supervision attach",
+   "shared": false,
+   "shutdown": "PauseSlow"
+  },
+  {
+   "node": "CBrakeVariant1",
+   "name": "BrakeReleaseError",
+   "names": [
+    "/Turbine/BrakeVariant1/BrakeReleaseErrorSx"
+   ],
+   "uuid": "fb363a06-d602-4b67-9ec9-567c475714eb",
+   "evidence": "attach.jsonl Supervision attach",
+   "shared": false,
+   "shutdown": "StopSlow"
+  },
+  {
+   "node": "CBrakeVariant1",
+   "name": "BrakeWorn",
+   "names": [
+    "/Turbine/BrakeVariant1/BrakeWornSx"
+   ],
+   "uuid": "e5a200d7-6977-4967-953b-4073fec919f4",
+   "evidence": "attach.jsonl Supervision attach",
+   "shared": false,
+   "shutdown": "PauseSlow"
+  }
+ ],
+ "groups": [
+  {
+   "comp": "CBrakeVariant1",
+   "id": "GRP-BRV1-0001",
+   "name": "BrakeStatus",
+   "members": [
+    "BrakeState",
+    "BrakeExpectedState",
+    "BrakeFeedbackApplied",
+    "BrakeFeedbackReleased",
+    "BrakeOperationRequest"
+   ]
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "id": "GRP-BRV1-0002",
+   "name": "BrakePermissions",
+   "members": [
+    "BrakeApplyAllowed",
+    "BrakeReleaseAllowed",
+    "BrakeApplyNotAllowedReason",
+    "BrakeReleaseNotAllowedReason"
+   ]
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "id": "GRP-BRV1-0003",
+   "name": "BrakeValves",
+   "members": [
+    "BrakeApplyValve1Open",
+    "BrakeApplyValve2Open",
+    "BrakeDrainValveOpen",
+    "BrakeSupplyValveOpen"
+   ]
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "id": "GRP-BRV1-0004",
+   "name": "SafetySystemRequests",
+   "members": [
+    "SafetySystemBrakeManualControlRequest",
+    "SafetySystemBrakeApplyRequest",
+    "SafetySystemBrakeApplyValve1ManualOpenRequest",
+    "SafetySystemBrakeApplyValve2ManualOpenRequest",
+    "SafetySystemBrakeDrainValveManualOpenRequest"
+   ]
+  },
+  {
+   "comp": "CBrakeVariant1",
+   "id": "GRP-BRV1-0005",
+   "name": "BrakeDiagnostics",
+   "members": [
+    "ActivationCounter",
+    "BrakeAccDrainingCounter",
+    "RunningNumberOfSupplyValveActivations",
+    "RunningNumberOfBrakeAccDrainingActivations",
+    "AccDrainingActive",
+    "TurbineControlBrakeApplied",
+    "BrakeAccumulatorPressTooHigh"
+   ]
+  },
+  {
+   "comp": "CBrakeApplyAllowedRotorSpeed",
+   "id": "GRP-BRS-0001",
+   "name": "RotorSpeedLimit",
+   "members": [
+    "RotorSpeedTooHigh",
+    "FilteredRotorSpeed",
+    "BrakeApplyRotorSpeedMax"
+   ]
+  }
+ ],
+ "externals": [
+  {
+   "consumer": "Turbine::BrakeVariant1::CBrakeVariant1",
+   "tag": "BrakeApplyValve1CBOk",
+   "resolution": "IO layer (datamodel)",
+   "fqn": "Turbine::IoLayer::BrakeApplyValve1CBOk",
+   "prod": [],
+   "sim": [],
+   "type": "Boolean"
+  },
+  {
+   "consumer": "Turbine::BrakeVariant1::CBrakeVariant1",
+   "tag": "BrakeApplyValve2CBOk",
+   "resolution": "IO layer (datamodel)",
+   "fqn": "Turbine::IoLayer::BrakeApplyValve2CBOk",
+   "prod": [],
+   "sim": [],
+   "type": "Boolean"
+  },
+  {
+   "consumer": "Turbine::BrakeVariant1::CBrakeVariant1",
+   "tag": "BrakeDrainValveCBOk",
+   "resolution": "IO layer (datamodel)",
+   "fqn": "Turbine::IoLayer::BrakeDrainValveCBOk",
+   "prod": [],
+   "sim": [],
+   "type": "Boolean"
+  },
+  {
+   "consumer": "Turbine::BrakeVariant1::CBrakeVariant1",
+   "tag": "BrakeThermistorOK",
+   "resolution": "IO layer (datamodel)",
+   "fqn": "Turbine::IoLayer::BrakeThermistorOK",
+   "prod": [],
+   "sim": [
+    "Sim::Brake::CBrakeSim"
+   ],
+   "type": "Boolean"
+  },
+  {
+   "consumer": "Turbine::BrakeVariant1::CBrakeVariant1",
+   "tag": "BrakeThermistor1Ok",
+   "resolution": "IO layer (datamodel)",
+   "fqn": "Turbine::IoLayer::BrakeThermistor1Ok",
+   "prod": [],
+   "sim": [],
+   "type": "Boolean"
+  },
+  {
+   "consumer": "Turbine::BrakeVariant1::CBrakeVariant1",
+   "tag": "BrakeThermistor2Ok",
+   "resolution": "IO layer (datamodel)",
+   "fqn": "Turbine::IoLayer::BrakeThermistor2Ok",
+   "prod": [],
+   "sim": [],
+   "type": "Boolean"
+  },
+  {
+   "consumer": "Turbine::BrakeVariant1::CBrakeVariant1",
+   "tag": "BrakeWearIndicatorOK",
+   "resolution": "IO layer (datamodel)",
+   "fqn": "Turbine::IoLayer::BrakeWearIndicatorOK",
+   "prod": [],
+   "sim": [],
+   "type": "Boolean"
+  },
+  {
+   "consumer": "Turbine::BrakeVariant1::CBrakeVariant1",
+   "tag": "BrakeWearIndicator1Ok",
+   "resolution": "IO layer (datamodel)",
+   "fqn": "Turbine::IoLayer::BrakeWearIndicator1Ok",
+   "prod": [],
+   "sim": [],
+   "type": "Boolean"
+  },
+  {
+   "consumer": "Turbine::BrakeVariant1::CBrakeVariant1",
+   "tag": "BrakeWearIndicator2Ok",
+   "resolution": "IO layer (datamodel)",
+   "fqn": "Turbine::IoLayer::BrakeWearIndicator2Ok",
+   "prod": [],
+   "sim": [],
+   "type": "Boolean"
+  },
+  {
+   "consumer": "Turbine::BrakeVariant1::CBrakeVariant1",
+   "tag": "BrakeApplyValve1Faulty",
+   "resolution": "IO layer (datamodel)",
+   "fqn": "Turbine::IoLayer::BrakeApplyValve1Faulty",
+   "prod": [],
+   "sim": [],
+   "type": "Boolean"
+  },
+  {
+   "consumer": "Turbine::BrakeVariant1::CBrakeVariant1",
+   "tag": "BrakeApplyValve2Faulty",
+   "resolution": "IO layer (datamodel)",
+   "fqn": "Turbine::IoLayer::BrakeApplyValve2Faulty",
+   "prod": [],
+   "sim": [],
+   "type": "Boolean"
+  },
+  {
+   "consumer": "Turbine::BrakeVariant1::CBrakeVariant1",
+   "tag": "BrakeDrainValveFaulty",
+   "resolution": "IO layer (datamodel)",
+   "fqn": "Turbine::IoLayer::BrakeDrainValveFaulty",
+   "prod": [],
+   "sim": [],
+   "type": "Boolean"
+  },
+  {
+   "consumer": "Turbine::BrakeVariant1::CBrakeVariant1",
+   "tag": "SafetySystemBrakeAppliedEPitchActivate",
+   "resolution": "IO layer (datamodel)",
+   "fqn": "Turbine::IoLayer::SafetySystemBrakeAppliedEPitchActivate",
+   "prod": [],
+   "sim": [],
+   "type": "Boolean"
+  },
+  {
+   "consumer": "Turbine::BrakeVariant1::CBrakeVariant1",
+   "tag": "SafetySystemBrakeApplyAllowed",
+   "resolution": "IO layer (datamodel)",
+   "fqn": "Turbine::IoLayer::SafetySystemBrakeApplyAllowed",
+   "prod": [],
+   "sim": [],
+   "type": "Boolean"
+  },
+  {
+   "consumer": "Turbine::BrakeVariant1::CBrakeVariant1",
+   "tag": "SafetySystemBrakeApplyFailReason",
+   "resolution": "production provider in attach.jsonl",
+   "fqn": "Turbine::Sys8000MissingSignals::SafetySystemBrakeApplyFailReason",
+   "prod": [
+    "Turbine::Sys8000MissingSignals::CSys8000MissingSignals"
+   ],
+   "sim": [
+    "Sim::BrakeVariant1::CBrakeVariant1SafetySystemSim"
+   ],
+   "type": "Natural"
+  },
+  {
+   "consumer": "Turbine::BrakeVariant1::CBrakeVariant1",
+   "tag": "BrakeRotorSpeedTooHigh",
+   "resolution": "IO layer (datamodel)",
+   "fqn": "Turbine::IoLayer::BrakeRotorSpeedTooHigh",
+   "prod": [],
+   "sim": [],
+   "type": "Boolean"
+  },
+  {
+   "consumer": "Turbine::BrakeVariant1::CBrakeVariant1",
+   "tag": "SafetySystemBrakeReleaseAllowed",
+   "resolution": "IO layer (datamodel)",
+   "fqn": "Turbine::IoLayer::SafetySystemBrakeReleaseAllowed",
+   "prod": [],
+   "sim": [],
+   "type": "Boolean"
+  },
+  {
+   "consumer": "Turbine::BrakeVariant1::CBrakeVariant1",
+   "tag": "SafetySystemBrakeReleaseFailReason",
+   "resolution": "IO layer (datamodel)",
+   "fqn": "Turbine::IoLayer::SafetySystemBrakeReleaseFailReason",
+   "prod": [],
+   "sim": [
+    "Sim::BrakeVariant1::CBrakeVariant1SafetySystemSim"
+   ],
+   "type": "Natural"
+  },
+  {
+   "consumer": "Turbine::BrakeVariant1::CBrakeVariant1",
+   "tag": "RotorLockSystemPosition",
+   "resolution": "IO layer (datamodel)",
+   "fqn": "Turbine::IoLayer::RotorLockSystemPosition",
+   "prod": [],
+   "sim": [
+    "Sim::Hydraulics::RotorLock::Variant1Sim::CRotorLockVariant1Sim_dao"
+   ],
+   "type": "Integer"
+  },
+  {
+   "consumer": "Turbine::BrakeVariant1::CBrakeVariant1",
+   "tag": "WindSpeedExpMean100s",
+   "resolution": "production provider in attach.jsonl",
+   "fqn": "Turbine::WIS::WindSpeedExpMean100s",
+   "prod": [
+    "Turbine::WIS::CWIS_dao"
+   ],
+   "sim": [
+    "Sim::BrakeVariant1::CBrakeVariant1TTFStub",
+    "Sim::WindMeasurement::CYawCommonWindMeasurementStub",
+    "Sim::Yaw::YawControlVariant1::CYawControlVariant1WindMeasurementSystemStub"
+   ],
+   "type": "Speed"
+  },
+  {
+   "consumer": "Turbine::BrakeVariant1::CBrakeVariant1",
+   "tag": "BrakeAccumulatorPress",
+   "resolution": "IO layer (datamodel)",
+   "fqn": "Turbine::IoLayer::BrakeAccumulatorPress",
+   "prod": [],
+   "sim": [
+    "Sim::BrakeVariant1::CBrakeVariant1Sim"
+   ],
+   "type": "Pressure"
+  },
+  {
+   "consumer": "Turbine::BrakeVariant1::CBrakeVariant1",
+   "tag": "BrakePress",
+   "resolution": "IO layer (datamodel)",
+   "fqn": "Turbine::IoLayer::BrakePress",
+   "prod": [],
+   "sim": [
+    "Sim::BrakeVariant1::CBrakeVariant1Sim",
+    "Sim::HydraulicStation::CHydraulicStationBrakeSimStub",
+    "Sim::HydraulicStationVariant4::CHydraulicStationVariant4BrakeSimStub"
+   ],
+   "type": "Pressure"
+  },
+  {
+   "consumer": "Turbine::BrakeVariant1::CBrakeVariant1",
+   "tag": "BrakeTestInProgress",
+   "resolution": "unresolved",
+   "fqn": "Turbine::Unresolved::BrakeTestInProgress",
+   "prod": [],
+   "sim": [
+    "Sim::BrakeVariant1::CBrakeVariant1TTFStub",
+    "Turbine::TurbineTestFunctions2::BrakeTestFunction::CBrakeTestFunction"
+   ],
+   "type": "Boolean"
+  },
+  {
+   "consumer": "Turbine::BrakeVariant1::CBrakeVariant1",
+   "tag": "SafetySystemBrakeApplied",
+   "resolution": "IO layer (datamodel)",
+   "fqn": "Turbine::IoLayer::SafetySystemBrakeApplied",
+   "prod": [],
+   "sim": [
+    "Sim::Brake::CBrakeEmergencyStubSim",
+    "Sim::SafetySystem::SafetySim::CSafetySim"
+   ],
+   "type": "Boolean"
+  },
+  {
+   "consumer": "Turbine::BrakeVariant1::CBrakeVariant1",
+   "tag": "BrakeManualSwitchApplied",
+   "resolution": "IO layer (datamodel)",
+   "fqn": "Turbine::IoLayer::BrakeManualSwitchApplied",
+   "prod": [],
+   "sim": [],
+   "type": "Boolean"
+  },
+  {
+   "consumer": "Turbine::BrakeVariant1::CBrakeVariant1",
+   "tag": "BrakeApplyValve1Opened",
+   "resolution": "IO layer (datamodel)",
+   "fqn": "Turbine::IoLayer::BrakeApplyValve1Opened",
+   "prod": [],
+   "sim": [
+    "Sim::SafetySystem::SafetySim::CSafetySim"
+   ],
+   "type": "Boolean"
+  },
+  {
+   "consumer": "Turbine::BrakeVariant1::CBrakeVariant1",
+   "tag": "BrakeApplyValve2Opened",
+   "resolution": "IO layer (datamodel)",
+   "fqn": "Turbine::IoLayer::BrakeApplyValve2Opened",
+   "prod": [],
+   "sim": [
+    "Sim::SafetySystem::SafetySim::CSafetySim"
+   ],
+   "type": "Boolean"
+  },
+  {
+   "consumer": "Turbine::BrakeVariant1::CBrakeVariant1",
+   "tag": "BrakeDrainValveOpened",
+   "resolution": "IO layer (datamodel)",
+   "fqn": "Turbine::IoLayer::BrakeDrainValveOpened",
+   "prod": [],
+   "sim": [
+    "Sim::SafetySystem::SafetySim::CSafetySim"
+   ],
+   "type": "Boolean"
+  },
+  {
+   "consumer": "Turbine::BrakeVariant1::CBrakeVariant1",
+   "tag": "ProductionControllerMainState",
+   "resolution": "production provider in attach.jsonl",
+   "fqn": "Turbine::ProdCtrl::ProductionControllerMainState",
+   "prod": [
+    "Turbine::ProdCtrl::PSC::CPSC_dao"
+   ],
+   "sim": [
+    "Sim::AuxPower::Manager::CPowerSupplyManagerProdCtrlStub",
+    "Sim::BrakeVariant1::CBrakeVariant1ProdCtrlMainStateStub",
+    "Sim::ConverterPanelAirCoolingVariant2::CConverterPanelAirCoolingVariant2ProdCtrlMainStateStub",
+    "Sim::GearLubrOilTempCtrlVariant1::CGearLubrOilTempCtrlVariant1ProdCtrlStub",
+    "Sim::GearboxLubricationVariant2::CGearboxLubricationVariant2ProdCtrlStub",
+    "Sim::GearboxVariant1::CGearboxVariant1ProdCtrlStub",
+    "Sim::GearboxVariant2::CGearboxVariant2ProdCtrlStub",
+    "Sim::NacelleTempCtrlVariant4::CNacelleTempCtrlVariant4ProdCtrlMainStateStub",
+    "Sim::SmokeDetectorVariant3::CSmokeDetectorVariant3PSCStub",
+    "Sim::SmokeDetectorVariant4::CSmokeDetectorVariant4PSCStub",
+    "Sim::SmokeDetectorVariant6::CSmokeDetectorVariant6PSCHVCBSimStub",
+    "Sim::SwitchGearVariant1::CSwitchGearVariant1ProdCtrlStub",
+    "Sim::WatchdogVariant1::CWatchdogVariant1ProdCtrlStub"
+   ],
+   "type": "ProdCtrlMainState"
+  },
+  {
+   "consumer": "Turbine::BrakeVariant1::CBrakeVariant1",
+   "tag": "OperationManager/MainTurbineCommandOutput",
+   "resolution": "production provider in attach.jsonl",
+   "fqn": "OperationManagerImpl::MainTurbineCommandOutput",
+   "prod": [
+    "OperationManagerImpl::COperationManager"
+   ],
+   "sim": [],
+   "type": "MainCommandType"
+  },
+  {
+   "consumer": "Turbine::BrakeVariant1::CBrakeVariant1",
+   "tag": "OperationManager/MainTurbineState",
+   "resolution": "production provider in attach.jsonl",
+   "fqn": "OperationManagerImpl::MainTurbineState",
+   "prod": [
+    "OperationManagerImpl::COperationManager"
+   ],
+   "sim": [],
+   "type": "MainStateType"
+  },
+  {
+   "consumer": "Turbine::BrakeVariant1::CBrakeApplyAllowedRotorSpeed",
+   "tag": "GeneratorTachoSpeed",
+   "resolution": "IO layer (datamodel)",
+   "fqn": "Turbine::IoLayer::GeneratorTachoSpeed",
+   "prod": [],
+   "sim": [
+    "Sim::ArcLightDetectorVariant1::CArcLightDetectorVariant1GeneratorTachoSpeedStub",
+    "Sim::BrakeVariant1::CBrakeVariant1DriveTrainSimStub",
+    "Sim::BrakeVariant::CBrakeDriveTrainStub",
+    "Sim::ConverterCtrl::CConverterCtrlForPCSim",
+    "Sim::DriveTrain::Converter::CConverterCtrl_EXT",
+    "Sim::GearboxInlineFilter::CGearboxInlineFilterGeneratorRPMStubSim",
+    "Sim::GearboxLubrication::CGearboxLubrGeneratorRPMStubSim",
+    "Sim::GearboxLubricationVariant1::CGearboxLubricationVariant1DriveTrainSimStub",
+    "Sim::GearboxLubricationVariant2::CGearboxLubricationVariant2DriveTrainSimStub",
+    "Sim::GeneratorLubrication::CGeneratorLubricationGeneratorStub",
+    "Sim::HubInSafeMode::CHubInSafeModeGeneratorTachoSpeedSimStub",
+    "Sim::HubInSafeModeVariant1::CHubInSafeModeVariant1GeneratorStub",
+    "Sim::HubPowerConnector::HubPowerConnectorGeneratorTachoStub",
+    "Sim::OverspeedGuardVariant2GeneratorRotorTachoStub::OverspeedGuardVariant2GeneratorRotorTachoStub",
+    "Sim::WatchdogMaster::CWatchdogMasterSurround",
+    "Sim::Yaw::YawControlVariant1::CYawControlVariant1DriveTrainSimStub"
+   ],
+   "type": "AngularVelocity"
+  }
+ ],
+ "command_excluded": [
+  "Turbine/BrakeVariant2/HydrPumpCommand/ExtCmdCix"
+ ],
+ "command_candidates": [
+  {
+   "node": "CBrakeVariant1",
+   "id": "CMD-BRV1-0001",
+   "name": "ManCommand",
+   "interface": "Brake/ApplyValve1Command/ExtCmdCix",
+   "dm_id": 187
+  },
+  {
+   "node": "CBrakeVariant1",
+   "id": "CMD-BRV1-0002",
+   "name": "ManCommand",
+   "interface": "Brake/BrakeCommand/ExtCmdCix",
+   "dm_id": 185
+  },
+  {
+   "node": "CBrakeVariant1",
+   "id": "CMD-BRV1-0003",
+   "name": "BrakeApplyBrake",
+   "interface": "Brake/BrakeCommandInterfaceCix",
+   "dm_id": 172
+  },
+  {
+   "node": "CBrakeVariant1",
+   "id": "CMD-BRV1-0004",
+   "name": "BrakeReleaseBrake",
+   "interface": "Brake/BrakeCommandInterfaceCix",
+   "dm_id": 173
+  },
+  {
+   "node": "CBrakeVariant1",
+   "id": "CMD-BRV1-0005",
+   "name": "CloseBrakeApplyValve1",
+   "interface": "Brake/BrakeCommandInterfaceCix",
+   "dm_id": 210
+  },
+  {
+   "node": "CBrakeVariant1",
+   "id": "CMD-BRV1-0006",
+   "name": "CloseBrakeApplyValve2",
+   "interface": "Brake/BrakeCommandInterfaceCix",
+   "dm_id": 212
+  },
+  {
+   "node": "CBrakeVariant1",
+   "id": "CMD-BRV1-0007",
+   "name": "CloseBrakeDrainValve",
+   "interface": "Brake/BrakeCommandInterfaceCix",
+   "dm_id": 214
+  },
+  {
+   "node": "CBrakeVariant1",
+   "id": "CMD-BRV1-0008",
+   "name": "CloseBrakeSupplyValve",
+   "interface": "Brake/BrakeCommandInterfaceCix",
+   "dm_id": 174
+  },
+  {
+   "node": "CBrakeVariant1",
+   "id": "CMD-BRV1-0009",
+   "name": "OpenBrakeApplyValve1",
+   "interface": "Brake/BrakeCommandInterfaceCix",
+   "dm_id": 211
+  },
+  {
+   "node": "CBrakeVariant1",
+   "id": "CMD-BRV1-0010",
+   "name": "OpenBrakeApplyValve2",
+   "interface": "Brake/BrakeCommandInterfaceCix",
+   "dm_id": 213
+  },
+  {
+   "node": "CBrakeVariant1",
+   "id": "CMD-BRV1-0011",
+   "name": "OpenBrakeDrainValve",
+   "interface": "Brake/BrakeCommandInterfaceCix",
+   "dm_id": 215
+  },
+  {
+   "node": "CBrakeVariant1",
+   "id": "CMD-BRV1-0012",
+   "name": "OpenBrakeSupplyValve",
+   "interface": "Brake/BrakeCommandInterfaceCix",
+   "dm_id": 175
+  },
+  {
+   "node": "CBrakeVariant1",
+   "id": "CMD-BRV1-0013",
+   "name": "PerformAccTestValveControl",
+   "interface": "Brake/BrakeCommandInterfaceCix",
+   "dm_id": 246
+  },
+  {
+   "node": "CBrakeVariant1",
+   "id": "CMD-BRV1-0014",
+   "name": "PerformDrainValveTestValveControl",
+   "interface": "Brake/BrakeCommandInterfaceCix",
+   "dm_id": 250
+  },
+  {
+   "node": "CBrakeVariant1",
+   "id": "CMD-BRV1-0015",
+   "name": "StartAccTestValveControl",
+   "interface": "Brake/BrakeCommandInterfaceCix",
+   "dm_id": 245
+  },
+  {
+   "node": "CBrakeVariant1",
+   "id": "CMD-BRV1-0016",
+   "name": "StartApplyValve1TestValveControl",
+   "interface": "Brake/BrakeCommandInterfaceCix",
+   "dm_id": 247
+  },
+  {
+   "node": "CBrakeVariant1",
+   "id": "CMD-BRV1-0017",
+   "name": "StartApplyValve2TestValveControl",
+   "interface": "Brake/BrakeCommandInterfaceCix",
+   "dm_id": 248
+  },
+  {
+   "node": "CBrakeVariant1",
+   "id": "CMD-BRV1-0018",
+   "name": "StartDrainValveTestValveControl",
+   "interface": "Brake/BrakeCommandInterfaceCix",
+   "dm_id": 249
+  },
+  {
+   "node": "CBrakeVariant1",
+   "id": "CMD-BRV1-0019",
+   "name": "StartRebuildPressureValveControl",
+   "interface": "Brake/BrakeCommandInterfaceCix",
+   "dm_id": 371
+  },
+  {
+   "node": "CBrakeVariant1",
+   "id": "CMD-BRV1-0020",
+   "name": "StartSupplyValveTestValveControl",
+   "interface": "Brake/BrakeCommandInterfaceCix",
+   "dm_id": 370
+  },
+  {
+   "node": "CBrakeVariant1",
+   "id": "CMD-BRV1-0021",
+   "name": "ManCommand",
+   "interface": "Brake/DrainValveCommand/ExtCmdCix",
+   "dm_id": 189
+  },
+  {
+   "node": "CBrakeVariant1",
+   "id": "CMD-BRV1-0022",
+   "name": "ManCommand",
+   "interface": "Turbine/BrakeVariant1/ApplyValve2Command/ExtCmdCix",
+   "dm_id": 188
+  },
+  {
+   "node": "CBrakeVariant1",
+   "id": "CMD-BRV1-0023",
+   "name": "ManCommand",
+   "interface": "Turbine/BrakeVariant1/SupplyValveCommand/ExtCmdCix",
+   "dm_id": 186
+  }
+ ],
+ "counts": {
+  "CBrakeVariant1": {
+   "signals": 0,
+   "parameters": 56,
+   "alarms": 26
+  },
+  "CBrakeApplyAllowedRotorSpeed": {
+   "signals": 0,
+   "parameters": 3,
+   "alarms": 0
+  }
+ }
+}
