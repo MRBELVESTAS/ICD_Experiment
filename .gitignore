@@ -1,0 +1,24 @@
+# Python environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Editor / OS metadata
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Local build artifacts
+build/
+dist/
+*.o
+*.so
+*.dll
+*.log
+
+# Proprietary runtime source + DataModel used as evidence by brake/ (553 MB). Never committed:
+# place a checkout of phBrakeVariant1, BrakeVariant1 and DataModel here, see brake/README.md.
+/brake/currentRepo/
