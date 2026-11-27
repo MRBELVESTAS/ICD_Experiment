@@ -4,14 +4,20 @@ Branch `experiment/manual-merge`. The behaviour KDL is **removed**; the model is
 The generator only produces the component skeleton; the logic of `phBrakeVariant1/Source` is merged **by hand**, the way a developer would, into separate files.
 
 ```
-Turbine/BrakeVariant1/CBrakeVariant1/CBrakeVariant1.{h,cpp}                 GENERATED  ports, parameters (PMX defaults), alarms, group publishing, contract metadata, applicationStep() hook
-Turbine/BrakeVariant1/CBrakeApplyAllowedRotorSpeed/...                      GENERATED  same, for the sub-component
-src/BrakeVariant1Impl.{h,cpp}            880 + 216 lines                     MANUAL     class BrakeVariant1Impl : CBrakeVariant1  - the whole legacy Scan() in applicationStep()
-src/BrakeApplyAllowedRotorSpeedImpl.*     24 + 25 lines                       MANUAL     the rotor-speed sub-component
-src/platform_stub.h                      206 lines                           STAND-INS  HSM engine, timers, filters, ConditionMonitor, SubOprCtrl, enums, DontCare constants (all ASSUMED semantics)
-tests/manual_scenarios.cpp               56 checks, 11 scenarios             TEST       builds against the generated skeleton
-build.sh / make build / make scenarios                                       one executable: -Wall -Wextra -Wpedantic -Werror
+Turbine/BrakeVariant1/CBrakeVariant1/
+    CBrakeVariant1.{h,cpp}            GENERATED  ports, parameters (PMX defaults), alarms, group publishing, contract metadata, applicationStep() hook
+    CBrakeVariant1Impl.{h,cpp}        MANUAL     880 + 216 lines: class CBrakeVariant1Impl : CBrakeVariant1 - the whole legacy Scan() in applicationStep()
+Turbine/BrakeVariant1/CBrakeApplyAllowedRotorSpeed/
+    CBrakeApplyAllowedRotorSpeed.{h,cpp}        GENERATED
+    CBrakeApplyAllowedRotorSpeedImpl.{h,cpp}    MANUAL   24 + 25 lines: the rotor-speed sub-component
+runtime/legacy/platform_stub.h        STAND-INS  206 lines: HSM engine, timers, filters, ConditionMonitor, SubOprCtrl, enums, DontCare constants (all ASSUMED semantics)
+tests/manual_scenarios.cpp            TEST       56 checks, 11 scenarios, built against the generated skeleton
+build.sh / make build / make scenarios           one executable: -Wall -Wextra -Wpedantic -Werror
 ```
+
+The hand-written files live **next to the generated ones**, one `*Impl` pair per component, so a component folder is the complete unit:
+generated header, generated source, hand-written logic, its KDL. The generator never touches `*Impl.*` (it writes only the files it owns; the orphan
+check looks at `*.kdl` only), and `tests/test_manual_impl.py` fails if a `C*.cpp` that is not an `Impl` loses its `DO NOT EDIT` banner or an `Impl` gains one.
 
 Result: **builds with zero warnings, 56 of 56 scenario checks pass**, the generated files are untouched (`icd gen --check` clean).
 
@@ -47,7 +53,7 @@ function bodies are ported one to one.
 | M3 | **Optional / feature-gated ports are not reflected.** The class has every port and **publishes every group**, including members the runtime would not attach (protocol requests *and* direct valve outputs) | consumers see two sets of valve signals; verified in the `protocolInterface` scenario | none (the integrator must ignore them); model: gated group members or split groups |
 | M4 | **Publication semantics changed.** Runtime: each output is visible as soon as it is set. Generated: group members are published once at the end of `step()`, gate outputs immediately | same-cycle visibility to other components differs between groups and gates | accepted; needs a decision before consumers migrate |
 | M5 | **Commands are not generated** (`Commands.kdl` commented out): handlers are plain methods, no registration, no role check, no `ExternalCommand` feedback | the 23 commands are invisible to the command layer | public handlers, to be registered by the platform |
-| M6 | **Platform libraries are missing from the repo**: HSM engine (`state`), timers, `RunningMeanFilter`, `bam::ConditionMonitor`, `logsys`, `HydrStation` constants, `SubOprCtrl`. 206 lines of stand-ins with **assumed semantics** | the port is only as right as these guesses; biggest risk: HSM scan order (parent first, stop on transition) and "transition to self re-enters" | every assumption marked `ASSUMED` in `platform_stub.h` |
+| M6 | **Platform libraries are missing from the repo**: HSM engine (`state`), timers, `RunningMeanFilter`, `bam::ConditionMonitor`, `logsys`, `HydrStation` constants, `SubOprCtrl`. 206 lines of stand-ins with **assumed semantics** | the port is only as right as these guesses; biggest risk: HSM scan order (parent first, stop on transition) and "transition to self re-enters" | every assumption marked `ASSUMED` in `runtime/legacy/platform_stub.h` |
 | M7 | **Units are not types**: `halo::si::*` are `double` in the stand-ins; the ICD stores seconds / bar / rpm / L/min | a unit mix-up compiles silently (e.g. `ThermalConditionStabilizeTime` is hours in the PMX, seconds in the ICD) | none; real `si` types needed in the build |
 | M8 | **Parameter-change callbacks** do not exist on generated parameters | polling code in the impl | `pollParameterChanges()` |
 | M9 | **Constructor state beyond inputs** (`Ox_BrakeReleaseAllowed(true)`, expected state `Released`) | set by hand through `edit()` in the constructor | same hack class as M1 |
@@ -70,7 +76,7 @@ Runtime findings made while porting (not caused by the ICD): `BrakeRequest::Manu
 ## 5. What is not proven
 
 * The scenarios were written from the source by the same author as the port; they are not the original **unit tests** (`Test/BrakeVariant1Test.cpp`, 3.2k lines, 17 classes, run in 3 configurations). Porting those is the real validation and needs the real platform (or faithful stand-ins) for timing.
-* All `legacy::` semantics are assumptions (M6). The first thing to do inside the turbine software is to delete `platform_stub.h` and compile against the real headers.
+* All `legacy::` semantics are assumptions (M6). The first thing to do inside the turbine software is to delete `runtime/legacy/platform_stub.h` and compile against the real headers.
 * No differential run against the original `BrakeVariant1.cpp` was possible (it does not build without the platform).
 
 ## 6. Reproduce

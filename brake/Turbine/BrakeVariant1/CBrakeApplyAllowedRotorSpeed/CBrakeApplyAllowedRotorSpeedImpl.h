@@ -5,7 +5,7 @@
 
 namespace Turbine { namespace BrakeVariant1 {
 
-class BrakeApplyAllowedRotorSpeedImpl : public CBrakeApplyAllowedRotorSpeed::CBrakeApplyAllowedRotorSpeed {
+class CBrakeApplyAllowedRotorSpeedImpl : public CBrakeApplyAllowedRotorSpeed::CBrakeApplyAllowedRotorSpeed {
 public:
     using CBrakeApplyAllowedRotorSpeed::CBrakeApplyAllowedRotorSpeed;
 

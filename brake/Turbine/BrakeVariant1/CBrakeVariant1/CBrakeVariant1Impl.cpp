@@ -1,10 +1,10 @@
-#include "BrakeVariant1Impl.h"
+#include "CBrakeVariant1Impl.h"
 
 namespace Turbine { namespace BrakeVariant1 {
 
 #define H(fn) [this] { fn(); }
 
-BrakeVariant1Impl::BrakeVariant1Impl(const halo::string& instanceName)
+CBrakeVariant1Impl::CBrakeVariant1Impl(const halo::string& instanceName)
     : CBrakeVariant1::CBrakeVariant1(instanceName),
       m_BrakeAccDrainingDurationMonitor([this] { return m_BrakeAccDrainingMaxTime.get(); }, [this] { return BrakeAccDrainingDurationMonitor(); }),
       m_BrakePressureHighMonitor([this] { return m_BrakePressureSupervisionTime.get(); }, [this] { return BrakePressureHighMonitor(); }),
@@ -113,13 +113,13 @@ BrakeVariant1Impl::BrakeVariant1Impl(const halo::string& instanceName)
 // ======================================================================================================================================
 // Cycle
 // ======================================================================================================================================
-void BrakeVariant1Impl::start() {  // CBrakeVariant1::Active()
+void CBrakeVariant1Impl::start() {  // CBrakeVariant1::Active()
     m_started = true;
     // handlers attached to parameters run once at start-up in the runtime (parameter load)
     BrakeLeakageSlidingWindowTimeParameterUpdate();
     BrakeAccDrainingTimeParameterUpdate();
     ResetToggleCountFilters();
-    if (m_BrakeApplyRotorSpeedLimitationEnabled.get()) m_rotor = std::make_unique<BrakeApplyAllowedRotorSpeedImpl>("brake.rotorspeed");
+    if (m_BrakeApplyRotorSpeedLimitationEnabled.get()) m_rotor = std::make_unique<CBrakeApplyAllowedRotorSpeedImpl>("brake.rotorspeed");
     // transitions to the initial states
     m_ctrl.start();
     m_expected.start();
@@ -132,7 +132,7 @@ void BrakeVariant1Impl::start() {  // CBrakeVariant1::Active()
     Tx_BrakeManualModeReconnectTimer.reset();
 }
 
-void BrakeVariant1Impl::tickTimers() {
+void CBrakeVariant1Impl::tickTimers() {
     for (auto* c : {&Tx_BrakeSupplyValveActivationSlidingWindowTimer, &Tx_BrakeFeedbackStabilizeTimer, &Tx_BrakeSupplyValvePressStableTimer,
                     &Tx_BrakeAccDrainingActivationSlidingWindowTimer})
         c->tick(kDt);
@@ -141,7 +141,7 @@ void BrakeVariant1Impl::tickTimers() {
         s->tick(kDt);
 }
 
-void BrakeVariant1Impl::pollParameterChanges() {
+void CBrakeVariant1Impl::pollParameterChanges() {
     if (m_seenLeakageWindow != m_BrakeLeakageSlidingWindowTime.get()) BrakeLeakageSlidingWindowTimeParameterUpdate();
     if (m_seenDrainWindow != m_BrakeAccDrainingMaxActivationTime.get()) BrakeAccDrainingTimeParameterUpdate();
     if (m_seenReleasedToggleTime != m_BrakeReleasedToggleCountTime.get() || m_seenAppliedToggleTime != m_BrakeAppliedToggleCountTime.get() ||
@@ -149,7 +149,7 @@ void BrakeVariant1Impl::pollParameterChanges() {
         ResetToggleCountFilters();
 }
 
-void BrakeVariant1Impl::applicationStep() {  // CBrakeVariant1::Scan()
+void CBrakeVariant1Impl::applicationStep() {  // CBrakeVariant1::Scan()
     if (!m_started) start();
     tickTimers();
     pollParameterChanges();
@@ -188,7 +188,7 @@ void BrakeVariant1Impl::applicationStep() {  // CBrakeVariant1::Scan()
 // ======================================================================================================================================
 // Parameter handlers
 // ======================================================================================================================================
-void BrakeVariant1Impl::BrakeLeakageSlidingWindowTimeParameterUpdate() {
+void CBrakeVariant1Impl::BrakeLeakageSlidingWindowTimeParameterUpdate() {
     m_seenLeakageWindow = m_BrakeLeakageSlidingWindowTime.get();
     m_SupplyValveRunningMean.Init(m_BrakeLeakageSlidingWindowBinTime.get(), m_BrakeLeakageSlidingWindowTime.get(), 0.0);
     Tx_BrakeSupplyValveActivationSlidingWindowTimer.start(m_BrakeLeakageSlidingWindowBinTime.get());
@@ -196,7 +196,7 @@ void BrakeVariant1Impl::BrakeLeakageSlidingWindowTimeParameterUpdate() {
     diag().ActivationCounter = 0;
 }
 
-void BrakeVariant1Impl::ResetToggleCountFilters() {
+void CBrakeVariant1Impl::ResetToggleCountFilters() {
     m_seenReleasedToggleTime = m_BrakeReleasedToggleCountTime.get();
     m_seenAppliedToggleTime = m_BrakeAppliedToggleCountTime.get();
     m_seenAppliedToggleCount = m_BrakeAppliedToggleCount.get();
@@ -204,7 +204,7 @@ void BrakeVariant1Impl::ResetToggleCountFilters() {
     m_BrakeApplyCountMean.Init(kDt, m_BrakeAppliedToggleCountTime.get(), 0.0);
 }
 
-void BrakeVariant1Impl::BrakeAccDrainingTimeParameterUpdate() {
+void CBrakeVariant1Impl::BrakeAccDrainingTimeParameterUpdate() {
     m_seenDrainWindow = m_BrakeAccDrainingMaxActivationTime.get();
     m_AccDrainingRunningMean.Init(m_BrakeAccDrainingSlidingWindowBinTime.get(), m_BrakeAccDrainingMaxActivationTime.get(), 0.0);
     Tx_BrakeAccDrainingActivationSlidingWindowTimer.start(m_BrakeAccDrainingSlidingWindowBinTime.get());
@@ -215,47 +215,47 @@ void BrakeVariant1Impl::BrakeAccDrainingTimeParameterUpdate() {
 // ======================================================================================================================================
 // Helpers
 // ======================================================================================================================================
-bool BrakeVariant1Impl::IsBrakeApplyAllowedBySafety() const {
+bool CBrakeVariant1Impl::IsBrakeApplyAllowedBySafety() const {
     return (!m_BrakeApplyAllowedInterfaceUpdated.get() && !m_BrakeRotorSpeedTooHigh.get()) ||
            (m_BrakeApplyAllowedInterfaceUpdated.get() && m_SafetySystemBrakeApplyAllowed.get());
 }
-bool BrakeVariant1Impl::IsBrakeTempOk() const { return !m_alarm_BrakeHotLowBrakePressure.active() && !m_alarm_BrakeHotHighBrakePressure.active(); }
-bool BrakeVariant1Impl::IsRotorSpeedTooHigh() const {
+bool CBrakeVariant1Impl::IsBrakeTempOk() const { return !m_alarm_BrakeHotLowBrakePressure.active() && !m_alarm_BrakeHotHighBrakePressure.active(); }
+bool CBrakeVariant1Impl::IsRotorSpeedTooHigh() const {
     return m_BrakeApplyRotorSpeedLimitationEnabled.get() && m_rotor && m_rotor->RotorSpeedTooHigh();
 }
-bool BrakeVariant1Impl::IsManualApplyRequested() {
+bool CBrakeVariant1Impl::IsManualApplyRequested() {
     return m_BrakePermissions.get().BrakeApplyAllowed && (m_ManualApplyBrake || m_BrakeManualSwitchApplied.get()) &&
            ((opr().IsServiceMode() && m_MainTurbineCommandOutput.get() != OperationManager::ProductionCmd) || opr().IsAutoService());
 }
-bool BrakeVariant1Impl::IsManualReleaseRequested() {
+bool CBrakeVariant1Impl::IsManualReleaseRequested() {
     return ((m_BrakeAccumulatorPress.get() > m_BrakeReleasePressureMinLimit.get()) && (m_ManualReleaseBrake && !m_BrakeManualSwitchApplied.get()) &&
             m_BrakePermissions.get().BrakeReleaseAllowed) ||
            !m_BrakePermissions.get().BrakeApplyAllowed;
 }
-bool BrakeVariant1Impl::IsBrakeApplyConditionOk() {
+bool CBrakeVariant1Impl::IsBrakeApplyConditionOk() {
     return m_BrakePermissions.get().BrakeApplyAllowed && m_BrakeManualSwitchApplied.get() && !IsAccPressTooLowToApply() && opr().IsManInTurbine();
 }
-bool BrakeVariant1Impl::IsBrakeDrainConditionOk() {
+bool CBrakeVariant1Impl::IsBrakeDrainConditionOk() {
     return m_BrakePermissions.get().BrakeApplyAllowed && m_BrakeDiagnostics.get().BrakeAccumulatorPressTooHigh;
 }
-bool BrakeVariant1Impl::IsAccPressLow() const {
+bool CBrakeVariant1Impl::IsAccPressLow() const {
     return m_BrakeAccumulatorPress.get() < (m_BrakeStatus.get().BrakeExpectedState == St::Applied ? m_AccumulatorPressureLimitBrakeApplied.get()
                                                                                                   : m_AccumulatorPressureLimitBrakeReleased.get());
 }
-bool BrakeVariant1Impl::IsAccPressOk() const {
+bool CBrakeVariant1Impl::IsAccPressOk() const {
     return m_BrakeAccumulatorPress.get() > (m_BrakeStatus.get().BrakeExpectedState == St::Applied ? m_AccumulatorPressureLimitBrakeApplied.get()
                                                                                                   : m_AccumulatorPressureLimitBrakeReleased.get()) +
                                                m_AccumulatorPressureHyst.get();
 }
-bool BrakeVariant1Impl::IsAccPressTooLowToApply() const { return m_BrakeAccumulatorPress.get() < m_AccumulatorPressureLimitBrakeApplied.get(); }
-bool BrakeVariant1Impl::IsFeedbackPreconditionValid() const {
+bool CBrakeVariant1Impl::IsAccPressTooLowToApply() const { return m_BrakeAccumulatorPress.get() < m_AccumulatorPressureLimitBrakeApplied.get(); }
+bool CBrakeVariant1Impl::IsFeedbackPreconditionValid() const {
     return !m_BrakeTestInProgress.get() && (!m_BrakeDiagnostics.get().AccDrainingActive || m_BrakeStatus.get().BrakeExpectedState == St::Applied);
 }
-bool BrakeVariant1Impl::CountSupplyValveActivations() const {
+bool CBrakeVariant1Impl::CountSupplyValveActivations() const {
     return !m_BrakeTestInProgress.get() && Tx_BrakeReleaseTimer.value() > m_BrakeLeakageBrakeReleaseStableTime.get();
 }
 
-BrakeApplyNotAllowedReason BrakeVariant1Impl::ApplyNotAllowedReason() const {
+BrakeApplyNotAllowedReason CBrakeVariant1Impl::ApplyNotAllowedReason() const {
     using R = BrakeApplyNotAllowedReason;
     if (IsRotorSpeedTooHigh()) return R::RotorSpeedTooHigh;
     if (!IsBrakeTempOk()) return R::TemperatureTooHigh;
@@ -273,7 +273,7 @@ BrakeApplyNotAllowedReason BrakeVariant1Impl::ApplyNotAllowedReason() const {
     return R::None;
 }
 
-BrakeReleaseNotAllowedReason BrakeVariant1Impl::ReleaseNotAllowedReason() const {
+BrakeReleaseNotAllowedReason CBrakeVariant1Impl::ReleaseNotAllowedReason() const {
     using R = BrakeReleaseNotAllowedReason;
     if (!m_BrakePermissions.get().BrakeReleaseAllowed) {
         if (m_BrakeReleaseAllowedInterfaceUpdated.get() && (m_SafetySystemBrakeReleaseFailReason.get() & 0b01000)) return R::RotorLockInTransit;
@@ -282,7 +282,7 @@ BrakeReleaseNotAllowedReason BrakeVariant1Impl::ReleaseNotAllowedReason() const 
     return R::None;
 }
 
-void BrakeVariant1Impl::SetBrakeValves(bool v1, bool v2, bool drain) {
+void CBrakeVariant1Impl::SetBrakeValves(bool v1, bool v2, bool drain) {
     if (m_BrakeApplyProtocolInterfaceUpdated.get()) {
         requests().SafetySystemBrakeManualControlRequest = true;
         requests().SafetySystemBrakeApplyValve1ManualOpenRequest = v1;
@@ -294,7 +294,7 @@ void BrakeVariant1Impl::SetBrakeValves(bool v1, bool v2, bool drain) {
         valves().BrakeDrainValveOpen = drain;
     }
 }
-void BrakeVariant1Impl::SetBrakeValvesRelease(bool isAutoState) {
+void CBrakeVariant1Impl::SetBrakeValvesRelease(bool isAutoState) {
     if (m_BrakeApplyProtocolInterfaceUpdated.get() && isAutoState) {
         requests().SafetySystemBrakeManualControlRequest = false;
         requests().SafetySystemBrakeApplyRequest = false;
@@ -304,7 +304,7 @@ void BrakeVariant1Impl::SetBrakeValvesRelease(bool isAutoState) {
     diag().TurbineControlBrakeApplied = false;
     diag().AccDrainingActive = false;
 }
-void BrakeVariant1Impl::SetBrakeValvesApply(bool isAutoState) {
+void CBrakeVariant1Impl::SetBrakeValvesApply(bool isAutoState) {
     if (m_BrakeApplyProtocolInterfaceUpdated.get() && isAutoState) {
         requests().SafetySystemBrakeManualControlRequest = false;
         requests().SafetySystemBrakeApplyRequest = true;
@@ -314,29 +314,29 @@ void BrakeVariant1Impl::SetBrakeValvesApply(bool isAutoState) {
     diag().TurbineControlBrakeApplied = true;
     diag().AccDrainingActive = false;
 }
-void BrakeVariant1Impl::SetBrakeValvesDrain() {
+void CBrakeVariant1Impl::SetBrakeValvesDrain() {
     SetBrakeValves(true, false, true);
     diag().TurbineControlBrakeApplied = true;
     diag().AccDrainingActive = true;
 }
 
-void BrakeVariant1Impl::SetBrakeApplySupervision(bool isReported) {
+void CBrakeVariant1Impl::SetBrakeApplySupervision(bool isReported) {
     if (m_BrakeApplyErrorSupervisionType.get() == "WarningMode") m_alarm_BrakeApplyError.set(isReported);
     else if (m_BrakeApplyErrorSupervisionType.get() == "AlarmMode") m_alarm_BrakeApplyError1.set(isReported);
 }
 
-void BrakeVariant1Impl::returnState(bool supplyValve, SubOprCtrl::EState s) {
+void CBrakeVariant1Impl::returnState(bool supplyValve, SubOprCtrl::EState s) {
     if (supplyValve) m_BrakeSupplyValveCtrlReturnState.set(SubOprCtrl::COprState(s));
     else m_BrakeCtrlReturnState.set(SubOprCtrl::COprState(s));
 }
 
-void BrakeVariant1Impl::LogBrakeApplied() {
+void CBrakeVariant1Impl::LogBrakeApplied() {
     m_logs.push_back({"Lx_BrakeApplied", {{"SafetySystemBrakeApplied", double(m_SafetySystemBrakeApplied.get())},
                                           {"TurbineControlBrakeApplied", double(m_BrakeDiagnostics.get().TurbineControlBrakeApplied)},
                                           {"BrakeManualSwitchApplied", double(m_BrakeManualSwitchApplied.get())},
                                           {"WindSpeedExpMean100s", m_WindSpeedExpMean100s.get()}}});
 }
-void BrakeVariant1Impl::LogBrakeReleased() {
+void CBrakeVariant1Impl::LogBrakeReleased() {
     m_logs.push_back({"Lx_BrakeReleased", {{"SafetySystemBrakeApplied", double(m_SafetySystemBrakeApplied.get())},
                                            {"TurbineControlBrakeApplied", double(m_BrakeDiagnostics.get().TurbineControlBrakeApplied)},
                                            {"BrakeManualSwitchApplied", double(m_BrakeManualSwitchApplied.get())},
@@ -346,10 +346,10 @@ void BrakeVariant1Impl::LogBrakeReleased() {
 // ======================================================================================================================================
 // Manual commands
 // ======================================================================================================================================
-void BrakeVariant1Impl::ManualApplyBrakeCmd() { m_ManualApplyBrake = true; m_ManualReleaseBrake = false; }
-void BrakeVariant1Impl::ManualReleaseBrakeCmd() { m_ManualApplyBrake = false; m_ManualReleaseBrake = true; }
+void CBrakeVariant1Impl::ManualApplyBrakeCmd() { m_ManualApplyBrake = true; m_ManualReleaseBrake = false; }
+void CBrakeVariant1Impl::ManualReleaseBrakeCmd() { m_ManualApplyBrake = false; m_ManualReleaseBrake = true; }
 
-void BrakeVariant1Impl::setManualRequest(bool v1, bool v2, bool drain, bool supply, double fmin, double fmax, double pmin, double pmax) {
+void CBrakeVariant1Impl::setManualRequest(bool v1, bool v2, bool drain, bool supply, double fmin, double fmax, double pmin, double pmax) {
     m_ManualValveCtrl = true;
     m_ManualOpenApplyValve1 = v1; m_ManualOpenApplyValve2 = v2; m_ManualOpenDrainValve = drain; m_ManualOpenSupplyValve = supply;
     m_ManualHydrFlowMin = fmin; m_ManualHydrFlowMax = fmax; m_ManualHydrPressMin = pmin; m_ManualHydrPressMax = pmax;
@@ -358,98 +358,98 @@ namespace HS = Hydraulics::HydrStation::Interface;
 
 // The single-valve commands keep the other targets at their CURRENT feedback / outputs (see the runtime). The target of the commanded valve
 // is applied after takeOverCurrentValves().
-void BrakeVariant1Impl::takeOverCurrentValves() {
+void CBrakeVariant1Impl::takeOverCurrentValves() {
     setManualRequest(m_BrakeApplyValve1Opened.get(), m_BrakeApplyValve2Opened.get(), m_BrakeDrainValveOpened.get(), m_BrakeValves.get().BrakeSupplyValveOpen,
                      m_HydrFlowMinRequest.get(), m_HydrFlowMaxRequest.get(), m_HydrPressMinRequest.get(), m_HydrPressMaxRequest.get());
 }
-void BrakeVariant1Impl::ManualOpenSupplyValveCmd() {
+void CBrakeVariant1Impl::ManualOpenSupplyValveCmd() {
     setManualRequest(m_BrakeApplyValve1Opened.get(), m_BrakeApplyValve2Opened.get(), m_BrakeDrainValveOpened.get(), true,
                      m_BrakeAccumulatorFlowRequest.get(), HS::DontCareMaxFlow, m_BrakeAccumulatorPressureMaxLimit.get(), HS::DontCareMaxPress);
 }
-void BrakeVariant1Impl::ManualCloseSupplyValveCmd() {
+void CBrakeVariant1Impl::ManualCloseSupplyValveCmd() {
     setManualRequest(m_BrakeApplyValve1Opened.get(), m_BrakeApplyValve2Opened.get(), m_BrakeDrainValveOpened.get(), false, HS::DontCareMinFlow,
                      HS::DontCareMaxFlow, HS::DontCareMinPress, HS::DontCareMaxPress);
 }
-void BrakeVariant1Impl::ManualOpenApplyValve1Cmd() { takeOverCurrentValves(); m_ManualOpenApplyValve1 = true; }
-void BrakeVariant1Impl::ManualCloseApplyValve1Cmd() { takeOverCurrentValves(); m_ManualOpenApplyValve1 = false; }
-void BrakeVariant1Impl::ManualOpenApplyValve2Cmd() { takeOverCurrentValves(); m_ManualOpenApplyValve2 = true; }
-void BrakeVariant1Impl::ManualCloseApplyValve2Cmd() { takeOverCurrentValves(); m_ManualOpenApplyValve2 = false; }
-void BrakeVariant1Impl::ManualOpenDrainValveCmd() { takeOverCurrentValves(); m_ManualOpenDrainValve = true; }
-void BrakeVariant1Impl::ManualCloseDrainValveCmd() { takeOverCurrentValves(); m_ManualOpenDrainValve = false; }
+void CBrakeVariant1Impl::ManualOpenApplyValve1Cmd() { takeOverCurrentValves(); m_ManualOpenApplyValve1 = true; }
+void CBrakeVariant1Impl::ManualCloseApplyValve1Cmd() { takeOverCurrentValves(); m_ManualOpenApplyValve1 = false; }
+void CBrakeVariant1Impl::ManualOpenApplyValve2Cmd() { takeOverCurrentValves(); m_ManualOpenApplyValve2 = true; }
+void CBrakeVariant1Impl::ManualCloseApplyValve2Cmd() { takeOverCurrentValves(); m_ManualOpenApplyValve2 = false; }
+void CBrakeVariant1Impl::ManualOpenDrainValveCmd() { takeOverCurrentValves(); m_ManualOpenDrainValve = true; }
+void CBrakeVariant1Impl::ManualCloseDrainValveCmd() { takeOverCurrentValves(); m_ManualOpenDrainValve = false; }
 
-void BrakeVariant1Impl::StartAccTestValveControlCmd() {
+void CBrakeVariant1Impl::StartAccTestValveControlCmd() {
     setManualRequest(false, false, false, true, m_BrakeAccumulatorFlowRequest.get(), HS::DontCareMaxFlow, m_BrakeAccumulatorPressureMaxLimit.get(), HS::DontCareMaxPress);
 }
-void BrakeVariant1Impl::PerformAccTestValveControlCmd() {
+void CBrakeVariant1Impl::PerformAccTestValveControlCmd() {
     setManualRequest(true, true, true, false, HS::DontCareMinFlow, HS::DontCareMaxFlow, HS::DontCareMinPress, HS::DontCareMaxPress);
 }
-void BrakeVariant1Impl::StartSupplyValveTestValveControlCmd() {
+void CBrakeVariant1Impl::StartSupplyValveTestValveControlCmd() {
     setManualRequest(false, false, true, false, HS::DontCareMinFlow, HS::DontCareMaxFlow, HS::DontCareMinPress, HS::DontCareMaxPress);
 }
-void BrakeVariant1Impl::StartApplyValve1TestValveControlCmd() {
+void CBrakeVariant1Impl::StartApplyValve1TestValveControlCmd() {
     setManualRequest(true, false, false, false, HS::DontCareMinFlow, HS::DontCareMaxFlow, HS::DontCareMinPress, HS::DontCareMaxPress);
 }
-void BrakeVariant1Impl::StartApplyValve2TestValveControlCmd() {
+void CBrakeVariant1Impl::StartApplyValve2TestValveControlCmd() {
     setManualRequest(false, true, false, false, HS::DontCareMinFlow, HS::DontCareMaxFlow, HS::DontCareMinPress, HS::DontCareMaxPress);
 }
-void BrakeVariant1Impl::StartDrainValveTestValveControlCmd() {
+void CBrakeVariant1Impl::StartDrainValveTestValveControlCmd() {
     setManualRequest(true, true, false, false, HS::DontCareMinFlow, HS::DontCareMaxFlow, HS::DontCareMinPress, HS::DontCareMaxPress);
 }
-void BrakeVariant1Impl::PerformDrainValveTestValveControlCmd() {
+void CBrakeVariant1Impl::PerformDrainValveTestValveControlCmd() {
     setManualRequest(false, false, true, false, HS::DontCareMinFlow, HS::DontCareMaxFlow, HS::DontCareMinPress, HS::DontCareMaxPress);
 }
-void BrakeVariant1Impl::StartRebuildPressureValveControlCmd() {
+void CBrakeVariant1Impl::StartRebuildPressureValveControlCmd() {
     setManualRequest(false, false, true, true, m_BrakeAccumulatorFlowRequest.get(), HS::DontCareMaxFlow, m_BrakeAccumulatorPressureMaxLimit.get(), HS::DontCareMaxPress);
 }
 
 // ======================================================================================================================================
 // BrakeCtrl HSM
 // ======================================================================================================================================
-void BrakeVariant1Impl::BrakeCtrlNormal_entry() { returnState(false, SubOprCtrl::Auto); }
-void BrakeVariant1Impl::BrakeCtrlNormal_scan() {
+void CBrakeVariant1Impl::BrakeCtrlNormal_entry() { returnState(false, SubOprCtrl::Auto); }
+void CBrakeVariant1Impl::BrakeCtrlNormal_scan() {
     if (opr() == SubOprCtrl::StopCmd) returnState(false, SubOprCtrl::Stopped);
     else if (opr() == SubOprCtrl::AutoCmd) returnState(false, SubOprCtrl::Auto);
     else if (opr() == SubOprCtrl::ManCmd) { m_ctrl.trans(Hx_BrakeCtrlManual); return; }
     if (m_BrakeTestInProgress.get()) { m_ctrl.trans(Hx_BrakeCtrlInactive); return; }
 }
-void BrakeVariant1Impl::BrakeCtrlInactive_entry() { SetBrakeValvesRelease(true); }
-void BrakeVariant1Impl::BrakeCtrlInactive_scan() {
+void CBrakeVariant1Impl::BrakeCtrlInactive_entry() { SetBrakeValvesRelease(true); }
+void CBrakeVariant1Impl::BrakeCtrlInactive_scan() {
     if (!m_BrakeTestInProgress.get()) { m_ctrl.trans(Hx_BrakeCtrlNormal); return; }
 }
-void BrakeVariant1Impl::BrakeCtrlNormalRelease_entry() {
+void CBrakeVariant1Impl::BrakeCtrlNormalRelease_entry() {
     status().BrakeOperationRequest = Req::Release;
     SetBrakeValvesRelease(true);
 }
-void BrakeVariant1Impl::BrakeCtrlNormalRelease_scan() {
+void CBrakeVariant1Impl::BrakeCtrlNormalRelease_scan() {
     if (IsBrakeApplyConditionOk()) { m_ctrl.trans(Hx_BrakeCtrlNormalApply); return; }
     else if (IsBrakeDrainConditionOk()) { m_ctrl.trans(Hx_BrakeCtrlNormalDrainAccPress); return; }
 }
-void BrakeVariant1Impl::BrakeCtrlNormalApply_entry() {
+void CBrakeVariant1Impl::BrakeCtrlNormalApply_entry() {
     status().BrakeOperationRequest = Req::Apply;
     SetBrakeValvesApply(true);
 }
-void BrakeVariant1Impl::BrakeCtrlNormalApply_scan() {
+void CBrakeVariant1Impl::BrakeCtrlNormalApply_scan() {
     if (!m_BrakePermissions.get().BrakeApplyAllowed || (!m_BrakeManualSwitchApplied.get() && m_BrakePermissions.get().BrakeReleaseAllowed)) {
         m_ctrl.trans(Hx_BrakeCtrlNormalRelease);
         return;
     }
 }
-void BrakeVariant1Impl::BrakeCtrlNormalDrainAccPress_entry() {
+void CBrakeVariant1Impl::BrakeCtrlNormalDrainAccPress_entry() {
     diag().BrakeAccDrainingCounter += 1;
     status().BrakeOperationRequest = Req::Drain;
     SetBrakeValvesDrain();
 }
-void BrakeVariant1Impl::BrakeCtrlNormalDrainAccPress_scan() {
+void CBrakeVariant1Impl::BrakeCtrlNormalDrainAccPress_scan() {
     if (IsBrakeApplyConditionOk()) { m_ctrl.trans(Hx_BrakeCtrlNormalApply); return; }
     else if (!IsBrakeDrainConditionOk()) { m_ctrl.trans(Hx_BrakeCtrlNormalRelease); return; }
 }
-void BrakeVariant1Impl::BrakeCtrlManual_entry() {
+void CBrakeVariant1Impl::BrakeCtrlManual_entry() {
     returnState(false, SubOprCtrl::Manual);
     diag().AccDrainingActive = false;
     m_ManualWaitingForReconnect = false;
     m_LastServiceMode = opr().ActualServiceMode();
 }
-void BrakeVariant1Impl::BrakeCtrlManual_scan() {
+void CBrakeVariant1Impl::BrakeCtrlManual_scan() {
     // Start timer on falling edge: leaving service mode.
     if (opr() != SubOprCtrl::ManCmd && !m_ManualWaitingForReconnect) {
         if ((m_LastServiceMode != opr().ActualServiceMode() && !opr().IsServiceMode()) && !opr().IsAutoService()) {
@@ -470,8 +470,8 @@ void BrakeVariant1Impl::BrakeCtrlManual_scan() {
     }
     m_LastServiceMode = opr().ActualServiceMode();
 }
-void BrakeVariant1Impl::BrakeCtrlManual_exit() { m_ManualApplyBrake = false; m_ManualReleaseBrake = false; m_ManualValveCtrl = false; }
-void BrakeVariant1Impl::BrakeCtrlManualValveCtrl_scan() {
+void CBrakeVariant1Impl::BrakeCtrlManual_exit() { m_ManualApplyBrake = false; m_ManualReleaseBrake = false; m_ManualValveCtrl = false; }
+void CBrakeVariant1Impl::BrakeCtrlManualValveCtrl_scan() {
     if (IsManualReleaseRequested()) { m_ctrl.trans(Hx_BrakeCtrlManualRelease); return; }
     else if (IsManualApplyRequested() && !IsAccPressTooLowToApply()) { m_ctrl.trans(Hx_BrakeCtrlManualApply); return; }
     if (m_ManualValveCtrl) {
@@ -481,24 +481,24 @@ void BrakeVariant1Impl::BrakeCtrlManualValveCtrl_scan() {
             (!m_ManualOpenDrainValve || (m_BrakeAccumulatorPress.get() > m_BrakeAccumulatorPressureMaxLimit.get()));
     }
 }
-void BrakeVariant1Impl::BrakeCtrlManualValveCtrl_exit() {
+void CBrakeVariant1Impl::BrakeCtrlManualValveCtrl_exit() {
     m_ManualValveCtrl = false;
     if (!m_ManualApplyBrake) SetBrakeValvesRelease(false);
 }
-void BrakeVariant1Impl::BrakeCtrlManualRelease_entry() {
+void CBrakeVariant1Impl::BrakeCtrlManualRelease_entry() {
     status().BrakeOperationRequest = Req::ManualRelease;
     SetBrakeValvesRelease(false);
 }
-void BrakeVariant1Impl::BrakeCtrlManualRelease_scan() {
+void CBrakeVariant1Impl::BrakeCtrlManualRelease_scan() {
     if (!IsManualReleaseRequested() || m_ManualValveCtrl) { m_ctrl.trans(Hx_BrakeCtrlManualValveCtrl); return; }
 }
-void BrakeVariant1Impl::BrakeCtrlManualRelease_exit() { m_ManualReleaseBrake = false; }
-void BrakeVariant1Impl::BrakeCtrlManualApply_entry() {
+void CBrakeVariant1Impl::BrakeCtrlManualRelease_exit() { m_ManualReleaseBrake = false; }
+void CBrakeVariant1Impl::BrakeCtrlManualApply_entry() {
     m_ManualBrakeSwitchValue = m_BrakeManualSwitchApplied.get();
     status().BrakeOperationRequest = Req::ManualApply;
     SetBrakeValvesApply(false);
 }
-void BrakeVariant1Impl::BrakeCtrlManualApply_scan() {
+void CBrakeVariant1Impl::BrakeCtrlManualApply_scan() {
     if (m_ManualBrakeSwitchValue != m_BrakeManualSwitchApplied.get() && !m_BrakeManualSwitchApplied.get() &&
         (m_BrakeAccumulatorPress.get() > m_BrakeReleasePressureMinLimit.get()) && m_BrakePermissions.get().BrakeReleaseAllowed) {
         m_ctrl.trans(Hx_BrakeCtrlManualRelease);
@@ -506,7 +506,7 @@ void BrakeVariant1Impl::BrakeCtrlManualApply_scan() {
     }
     if (!m_ManualWaitingForReconnect && (!IsManualApplyRequested() || m_ManualValveCtrl)) { m_ctrl.trans(Hx_BrakeCtrlManualValveCtrl); return; }
 }
-void BrakeVariant1Impl::BrakeCtrlManualApply_exit() {
+void CBrakeVariant1Impl::BrakeCtrlManualApply_exit() {
     // leaving "Applied": release by closing both apply valves and opening the drain valve, except when going to manual valve control
     if (!m_ManualValveCtrl) SetBrakeValvesRelease(false);
     m_ManualApplyBrake = false;
@@ -515,17 +515,17 @@ void BrakeVariant1Impl::BrakeCtrlManualApply_exit() {
 // ======================================================================================================================================
 // BrakeSupplyValveCtrl HSM
 // ======================================================================================================================================
-void BrakeVariant1Impl::BrakeSupplyValveCtrlNormal_scan() {
+void CBrakeVariant1Impl::BrakeSupplyValveCtrlNormal_scan() {
     if (opr() == SubOprCtrl::ManCmd) returnState(true, SubOprCtrl::Manual);
     else if (opr() == SubOprCtrl::StopCmd) returnState(true, SubOprCtrl::Stopped);
     else if (opr() == SubOprCtrl::AutoCmd) returnState(true, SubOprCtrl::Auto);
     if (m_ManualValveCtrl) { m_supply.trans(Hx_BrakeSupplyValveCtrlManual); return; }
     if (m_BrakeTestInProgress.get()) { m_supply.trans(Hx_BrakeSupplyValveCtrlNormalInactive); return; }
 }
-void BrakeVariant1Impl::BrakeSupplyValveCtrlNormalInactive_scan() {
+void CBrakeVariant1Impl::BrakeSupplyValveCtrlNormalInactive_scan() {
     if (!m_BrakeTestInProgress.get()) { m_supply.trans(Hx_BrakeSupplyValveCtrlNormalClosed); return; }
 }
-void BrakeVariant1Impl::BrakeSupplyValveCtrlNormalClosed_entry() {
+void CBrakeVariant1Impl::BrakeSupplyValveCtrlNormalClosed_entry() {
     valves().BrakeSupplyValveOpen = false;
     m_HydrFlowMinRequest.set(HS::DontCareMinFlow);
     m_HydrFlowMaxRequest.set(HS::DontCareMaxFlow);
@@ -534,7 +534,7 @@ void BrakeVariant1Impl::BrakeSupplyValveCtrlNormalClosed_entry() {
     m_HydrSupplyRequest.set(false);
     Tx_BrakeSupplyValvePressStableTimer.start(m_BrakeSupplyValvePressStableTime.get());
 }
-void BrakeVariant1Impl::BrakeSupplyValveCtrlNormalClosed_scan() {
+void CBrakeVariant1Impl::BrakeSupplyValveCtrlNormalClosed_scan() {
     if (m_BrakeAccumulatorPress.get() > m_BrakeSupplyValvePressReleasedLimit.get()) Tx_BrakeSupplyValvePressStableTimer.restart();
     const St expected = m_BrakeStatus.get().BrakeExpectedState;
     if ((expected == St::Applied && m_BrakeAccumulatorPress.get() <= m_BrakeSupplyValvePressAppliedLimit.get()) ||
@@ -543,11 +543,11 @@ void BrakeVariant1Impl::BrakeSupplyValveCtrlNormalClosed_scan() {
         return;
     }
 }
-void BrakeVariant1Impl::BrakeSupplyValveCtrlNormalClosed_exit() {
+void CBrakeVariant1Impl::BrakeSupplyValveCtrlNormalClosed_exit() {
     Tx_BrakeSupplyValvePressStableTimer.stop();
     Tx_BrakeSupplyValvePressStableTimer.reset();
 }
-void BrakeVariant1Impl::BrakeSupplyValveCtrlNormalOpened_entry() {
+void CBrakeVariant1Impl::BrakeSupplyValveCtrlNormalOpened_entry() {
     valves().BrakeSupplyValveOpen = true;
     m_HydrFlowMinRequest.set(m_BrakeAccumulatorFlowRequest.get());
     m_HydrFlowMaxRequest.set(HS::DontCareMaxFlow);
@@ -556,7 +556,7 @@ void BrakeVariant1Impl::BrakeSupplyValveCtrlNormalOpened_entry() {
     m_HydrSupplyRequest.set(true);
     if (CountSupplyValveActivations()) diag().ActivationCounter++;
 }
-void BrakeVariant1Impl::BrakeSupplyValveCtrlNormalOpened_scan() {
+void CBrakeVariant1Impl::BrakeSupplyValveCtrlNormalOpened_scan() {
     const St expected = m_BrakeStatus.get().BrakeExpectedState;
     if ((expected == St::Applied && m_BrakeAccumulatorPress.get() > m_BrakeSupplyValvePressAppliedLimit.get() + m_BrakeSupplyValvePressHyst.get()) ||
         (expected == St::Released && m_BrakeAccumulatorPress.get() > m_BrakeSupplyValvePressReleasedLimit.get() + m_BrakeSupplyValvePressHyst.get())) {
@@ -564,8 +564,8 @@ void BrakeVariant1Impl::BrakeSupplyValveCtrlNormalOpened_scan() {
         return;
     }
 }
-void BrakeVariant1Impl::BrakeSupplyValveCtrlManual_entry() { returnState(true, SubOprCtrl::Manual); }
-void BrakeVariant1Impl::BrakeSupplyValveCtrlManual_scan() {
+void CBrakeVariant1Impl::BrakeSupplyValveCtrlManual_entry() { returnState(true, SubOprCtrl::Manual); }
+void CBrakeVariant1Impl::BrakeSupplyValveCtrlManual_scan() {
     if (!m_ManualValveCtrl) { m_supply.trans(Hx_BrakeSupplyValveCtrlNormal); return; }
     valves().BrakeSupplyValveOpen = m_ManualOpenSupplyValve;
     m_HydrSupplyRequest.set(m_ManualOpenSupplyValve);
@@ -578,38 +578,38 @@ void BrakeVariant1Impl::BrakeSupplyValveCtrlManual_scan() {
 // ======================================================================================================================================
 // BrakeExpectedState / BrakeActualState HSMs
 // ======================================================================================================================================
-void BrakeVariant1Impl::BrakeExpectedStateCtrlReleased_entry() {
+void CBrakeVariant1Impl::BrakeExpectedStateCtrlReleased_entry() {
     status().BrakeExpectedState = St::Released;
     Tx_BrakeReleaseTimer.restart();
 }
-void BrakeVariant1Impl::BrakeExpectedStateCtrlReleased_scan() {
+void CBrakeVariant1Impl::BrakeExpectedStateCtrlReleased_scan() {
     if (m_BrakeDiagnostics.get().TurbineControlBrakeApplied || m_SafetySystemBrakeApplied.get() || m_BrakeDiagnostics.get().AccDrainingActive) {
         m_expected.trans(Hx_BrakeExpectedStateCtrlApplied);
         return;
     }
 }
-void BrakeVariant1Impl::BrakeExpectedStateCtrlReleased_exit() { Tx_BrakeReleaseTimer.stop(); Tx_BrakeReleaseTimer.reset(); }
-void BrakeVariant1Impl::BrakeExpectedStateCtrlApplied_entry() { status().BrakeExpectedState = St::Applied; }
-void BrakeVariant1Impl::BrakeExpectedStateCtrlApplied_scan() {
+void CBrakeVariant1Impl::BrakeExpectedStateCtrlReleased_exit() { Tx_BrakeReleaseTimer.stop(); Tx_BrakeReleaseTimer.reset(); }
+void CBrakeVariant1Impl::BrakeExpectedStateCtrlApplied_entry() { status().BrakeExpectedState = St::Applied; }
+void CBrakeVariant1Impl::BrakeExpectedStateCtrlApplied_scan() {
     if (!m_BrakeDiagnostics.get().TurbineControlBrakeApplied && !m_SafetySystemBrakeApplied.get() && !m_BrakeDiagnostics.get().AccDrainingActive) {
         m_expected.trans(Hx_BrakeExpectedStateCtrlReleased);
         return;
     }
 }
 
-void BrakeVariant1Impl::BrakeActualStateUndefined_entry() {
+void CBrakeVariant1Impl::BrakeActualStateUndefined_entry() {
     status().BrakeFeedbackApplied = false;
     status().BrakeFeedbackReleased = false;
     status().BrakeState = St::InTransition;
     m_ModeSelectorLEDFlashingRequest.set(true);
     m_MotorModeAllowed.set(false);
 }
-void BrakeVariant1Impl::BrakeActualStateUndefined_scan() {
+void CBrakeVariant1Impl::BrakeActualStateUndefined_scan() {
     const double p = m_BrakePress.get();
     if (p > (m_BrakeFeedbackAppliedPress.get() + m_BrakeFeedbackAppliedPressHyst.get()) && brakePressValid()) { m_actual.trans(Hx_BrakeActualStateApplied); return; }
     else if (p < (m_BrakeFeedbackReleasedPress.get() - m_BrakeFeedbackReleasedPressHyst.get()) && brakePressValid()) { m_actual.trans(Hx_BrakeActualStateReleased); return; }
 }
-void BrakeVariant1Impl::BrakeActualStateReleased_entry() {
+void CBrakeVariant1Impl::BrakeActualStateReleased_entry() {
     status().BrakeFeedbackApplied = false;
     status().BrakeFeedbackReleased = true;
     status().BrakeState = St::Released;
@@ -617,10 +617,10 @@ void BrakeVariant1Impl::BrakeActualStateReleased_entry() {
     m_MotorModeAllowed.set(true);
     LogBrakeReleased();
 }
-void BrakeVariant1Impl::BrakeActualStateReleased_scan() {
+void CBrakeVariant1Impl::BrakeActualStateReleased_scan() {
     if (m_BrakePress.get() > m_BrakeFeedbackReleasedPress.get() || !brakePressValid()) { m_actual.trans(Hx_BrakeActualStateUndefined); return; }
 }
-void BrakeVariant1Impl::BrakeActualStateApplied_entry() {
+void CBrakeVariant1Impl::BrakeActualStateApplied_entry() {
     status().BrakeFeedbackApplied = true;
     status().BrakeFeedbackReleased = false;
     status().BrakeState = St::Applied;
@@ -628,42 +628,42 @@ void BrakeVariant1Impl::BrakeActualStateApplied_entry() {
     m_MotorModeAllowed.set(false);
     LogBrakeApplied();
 }
-void BrakeVariant1Impl::BrakeActualStateApplied_scan() {
+void CBrakeVariant1Impl::BrakeActualStateApplied_scan() {
     if (m_BrakePress.get() < m_BrakeFeedbackAppliedPress.get() || !brakePressValid()) { m_actual.trans(Hx_BrakeActualStateUndefined); return; }
 }
 
 // ======================================================================================================================================
 // BrakeFeedback HSM
 // ======================================================================================================================================
-void BrakeVariant1Impl::BrakeFeedbackIdle_entry() { SetBrakeApplySupervision(false); m_alarm_BrakeReleaseError.set(false); }
-void BrakeVariant1Impl::BrakeFeedbackIdle_scan() {
+void CBrakeVariant1Impl::BrakeFeedbackIdle_entry() { SetBrakeApplySupervision(false); m_alarm_BrakeReleaseError.set(false); }
+void CBrakeVariant1Impl::BrakeFeedbackIdle_scan() {
     if (IsFeedbackPreconditionValid()) { m_feedback.trans(Hx_BrakeFeedbackSupervise); return; }
 }
-void BrakeVariant1Impl::BrakeFeedbackSupervise_entry() {
+void CBrakeVariant1Impl::BrakeFeedbackSupervise_entry() {
     m_BrakeFeedbackCurrent = m_BrakeStatus.get().BrakeExpectedState;
     SetBrakeApplySupervision(false);
     m_alarm_BrakeReleaseError.set(false);
     m_BrakeApplyErrorAcousticSignallingRequest.set(eDeactivateSignalReq);
 }
-void BrakeVariant1Impl::BrakeFeedbackSupervise_scan() {
+void CBrakeVariant1Impl::BrakeFeedbackSupervise_scan() {
     if (!IsFeedbackPreconditionValid()) { m_feedback.trans(Hx_BrakeFeedbackIdle); return; }
     if (m_BrakeFeedbackCurrent != m_BrakeStatus.get().BrakeExpectedState) {
         m_feedback.trans(Hx_BrakeFeedbackSupervise);  // to self: re-initialise and supervise the new expected state
     }
 }
-void BrakeVariant1Impl::BrakeFeedbackSuperviseStabilize_entry() {
+void CBrakeVariant1Impl::BrakeFeedbackSuperviseStabilize_entry() {
     Tx_BrakeFeedbackStabilizeTimer.start(m_BrakeStatus.get().BrakeExpectedState == St::Released ? m_BrakeReleasePressStableTime.get()
                                                                                                  : m_BrakeApplyPressStableTime.get());
 }
-void BrakeVariant1Impl::BrakeFeedbackSuperviseStabilize_scan() {
+void CBrakeVariant1Impl::BrakeFeedbackSuperviseStabilize_scan() {
     if (Tx_BrakeFeedbackStabilizeTimer.timeout()) { m_feedback.trans(Hx_BrakeFeedbackSuperviseCount); return; }
 }
-void BrakeVariant1Impl::BrakeFeedbackSuperviseCount_entry() {
+void CBrakeVariant1Impl::BrakeFeedbackSuperviseCount_entry() {
     m_BrakeReleaseCountMean.Reset(0.0);
     m_BrakeApplyCountMean.Reset(0.0);
     m_BrakeFeedbackInconsistent = false;
 }
-void BrakeVariant1Impl::BrakeFeedbackSuperviseCount_scan() {
+void CBrakeVariant1Impl::BrakeFeedbackSuperviseCount_scan() {
     const St expected = m_BrakeStatus.get().BrakeExpectedState, actual = m_BrakeStatus.get().BrakeState;
     if (!m_BrakeFeedbackInconsistent) {
         if (expected == St::Applied) {
@@ -679,8 +679,8 @@ void BrakeVariant1Impl::BrakeFeedbackSuperviseCount_scan() {
         if ((expected == St::Applied && actual == St::Applied) || (expected == St::Released && actual == St::Released)) m_BrakeFeedbackInconsistent = false;
     }
 }
-void BrakeVariant1Impl::BrakeFeedbackSuperviseCountOk_entry() { Tx_BrakeFeedbackInconsistentTimer.restart(); }
-void BrakeVariant1Impl::BrakeFeedbackSuperviseCountOk_scan() {
+void CBrakeVariant1Impl::BrakeFeedbackSuperviseCountOk_entry() { Tx_BrakeFeedbackInconsistentTimer.restart(); }
+void CBrakeVariant1Impl::BrakeFeedbackSuperviseCountOk_scan() {
     const St expected = m_BrakeStatus.get().BrakeExpectedState, actual = m_BrakeStatus.get().BrakeState;
     if ((expected == St::Applied && actual == St::Applied) || (expected == St::Released && actual == St::Released)) Tx_BrakeFeedbackInconsistentTimer.restart();
     if (Tx_BrakeFeedbackInconsistentTimer.value() > m_BrakeFeedbackErrorStableTime.get() ||
@@ -690,7 +690,7 @@ void BrakeVariant1Impl::BrakeFeedbackSuperviseCountOk_scan() {
         return;
     }
 }
-void BrakeVariant1Impl::BrakeFeedbackSuperviseCountError_entry() {
+void CBrakeVariant1Impl::BrakeFeedbackSuperviseCountError_entry() {
     if (m_BrakeStatus.get().BrakeExpectedState == St::Applied) {
         SetBrakeApplySupervision(true);
         m_alarm_BrakeReleaseError.set(false);
@@ -701,7 +701,7 @@ void BrakeVariant1Impl::BrakeFeedbackSuperviseCountError_entry() {
         m_BrakeApplyErrorAcousticSignallingRequest.set(eDeactivateSignalReq);
     }
 }
-void BrakeVariant1Impl::BrakeFeedbackSuperviseCountError_scan() {
+void CBrakeVariant1Impl::BrakeFeedbackSuperviseCountError_scan() {
     const St expected = m_BrakeStatus.get().BrakeExpectedState, actual = m_BrakeStatus.get().BrakeState;
     if ((expected == St::Applied && actual == St::Applied && std::ceil(static_cast<float>(m_BrakeApplyCountMean.Sum())) < m_BrakeAppliedToggleCount.get()) ||
         (expected == St::Released && actual == St::Released && std::ceil(static_cast<float>(m_BrakeReleaseCountMean.Sum())) < m_BrakeReleasedToggleCount.get())) {
@@ -709,7 +709,7 @@ void BrakeVariant1Impl::BrakeFeedbackSuperviseCountError_scan() {
         return;
     }
 }
-void BrakeVariant1Impl::BrakeFeedbackSuperviseCountError_exit() {
+void CBrakeVariant1Impl::BrakeFeedbackSuperviseCountError_exit() {
     SetBrakeApplySupervision(false);
     m_alarm_BrakeReleaseError.set(false);
     m_BrakeApplyErrorAcousticSignallingRequest.set(eDeactivateSignalReq);
@@ -718,34 +718,34 @@ void BrakeVariant1Impl::BrakeFeedbackSuperviseCountError_exit() {
 // ======================================================================================================================================
 // MonitorLowAccPress HSM
 // ======================================================================================================================================
-void BrakeVariant1Impl::MonitorLowAccPressInactive_entry() {
+void CBrakeVariant1Impl::MonitorLowAccPressInactive_entry() {
     m_BrakeMonitorState = m_BrakeStatus.get().BrakeExpectedState;
     m_alarm_BrakeAccumulatorPressLow.set(false);
     m_alarm_BrakeAccumulatorPressLowManInNacelle.set(false);
     m_BrakePressLowAcousticSignallingRequest.set(eDeactivateSignalReq);
     Tx_LowAccBrakeStateSettleTime.restart();
 }
-void BrakeVariant1Impl::MonitorLowAccPressInactive_scan() {
+void CBrakeVariant1Impl::MonitorLowAccPressInactive_scan() {
     if (m_BrakeStatus.get().BrakeExpectedState != m_BrakeMonitorState) { m_monitor.trans(Hx_MonitorLowAccPressInactive); return; }
     if (!m_BrakeTestInProgress.get() && Tx_LowAccBrakeStateSettleTime.value() > m_BrakeStateSettleTime.get()) m_monitor.trans(Hx_MonitorLowAccPressSuperviseOk);
 }
-void BrakeVariant1Impl::MonitorLowAccPressSuperviseOk_entry() {
+void CBrakeVariant1Impl::MonitorLowAccPressSuperviseOk_entry() {
     m_alarm_BrakeAccumulatorPressLow.set(false);
     m_alarm_BrakeAccumulatorPressLowManInNacelle.set(false);
     m_BrakePressLowAcousticSignallingRequest.set(eDeactivateSignalReq);
     Tx_LowAccPressStableTime.restart();
 }
-void BrakeVariant1Impl::MonitorLowAccPressSuperviseOk_scan() {
+void CBrakeVariant1Impl::MonitorLowAccPressSuperviseOk_scan() {
     if (m_BrakeTestInProgress.get() || m_BrakeStatus.get().BrakeExpectedState != m_BrakeMonitorState) { m_monitor.trans(Hx_MonitorLowAccPressInactive); return; }
     if (!IsAccPressLow()) Tx_LowAccPressStableTime.restart();
     else if (Tx_LowAccPressStableTime.value() > m_PressureSupervisionTime.get()) { m_monitor.trans(Hx_MonitorLowAccPressSuperviseLow); return; }
 }
-void BrakeVariant1Impl::MonitorLowAccPressSuperviseLow_entry() {
+void CBrakeVariant1Impl::MonitorLowAccPressSuperviseLow_entry() {
     m_alarm_BrakeAccumulatorPressLow.set(true);
     m_alarm_BrakeAccumulatorPressLowManInNacelle.set(false);
     m_BrakePressLowAcousticSignallingRequest.set(eDeactivateSignalReq);
 }
-void BrakeVariant1Impl::MonitorLowAccPressSuperviseLow_scan() {
+void CBrakeVariant1Impl::MonitorLowAccPressSuperviseLow_scan() {
     if (m_BrakeTestInProgress.get() || m_BrakeStatus.get().BrakeExpectedState != m_BrakeMonitorState) { m_monitor.trans(Hx_MonitorLowAccPressInactive); return; }
     if (IsAccPressOk()) { m_monitor.trans(Hx_MonitorLowAccPressSuperviseOk); return; }
     if (opr().ActualPointOfOperation() == SubOprCtrl::ePointOfOperationLocalNacelle) {
@@ -760,7 +760,7 @@ void BrakeVariant1Impl::MonitorLowAccPressSuperviseLow_scan() {
 // ======================================================================================================================================
 // Supervisions
 // ======================================================================================================================================
-void BrakeVariant1Impl::SuperviseCircuitBreakers() {
+void CBrakeVariant1Impl::SuperviseCircuitBreakers() {
     if (m_BrakeValvesCBFeedbackInstalled.get()) {
         m_alarm_BrakeDrainValveCBActivated.set(!m_BrakeDrainValveCBOk.get());
         m_alarm_BrakeApplyValve1CBActivated.set(!m_BrakeApplyValve1CBOk.get());
@@ -768,7 +768,7 @@ void BrakeVariant1Impl::SuperviseCircuitBreakers() {
         m_BrakeApplyValvesCBAcousticSignallingRequest.set((!m_BrakeApplyValve1CBOk.get() && !m_BrakeApplyValve2CBOk.get()) ? eCautionSignalReq : eDeactivateSignalReq);
     }
 }
-void BrakeVariant1Impl::SuperviseThermistor() {
+void CBrakeVariant1Impl::SuperviseThermistor() {
     const bool two = m_BrakeThermistorTwoSignalsInstalled.get();
     if ((!m_BrakeThermistorOK.get() && !two) || ((!m_BrakeThermistor1Ok.get() || !m_BrakeThermistor2Ok.get()) && two)) {
         m_BrakeHotAcousticSignallingRequest.set(eCautionSignalReq);
@@ -780,7 +780,7 @@ void BrakeVariant1Impl::SuperviseThermistor() {
         m_BrakeHotAcousticSignallingRequest.set(eDeactivateSignalReq);
     }
 }
-void BrakeVariant1Impl::SuperviseBrakeWearIndicator() {
+void CBrakeVariant1Impl::SuperviseBrakeWearIndicator() {
     const bool two = m_BrakeWearIndicatorTwoSignalsInstalled.get();
     if ((!two && !m_BrakeWearIndicatorOK.get()) || (two && (!m_BrakeWearIndicator1Ok.get() || !m_BrakeWearIndicator2Ok.get()))) {
         m_alarm_BrakeWorn.set(true);
@@ -790,7 +790,7 @@ void BrakeVariant1Impl::SuperviseBrakeWearIndicator() {
         m_BrakeWornAcousticSignallingRequest.set(eDeactivateSignalReq);
     }
 }
-void BrakeVariant1Impl::SuperviseHighAccumulatorPressure() {
+void CBrakeVariant1Impl::SuperviseHighAccumulatorPressure() {
     if (m_BrakeAccumulatorPress.get() <= m_BrakeAccumulatorPressureMaxLimit.get()) {
         Tx_HighAccumulatorPressDelayTimer.restart();
         if (m_BrakeAccumulatorPress.get() < (m_BrakeAccumulatorPressureMaxLimit.get() - m_BrakeAccumulatorPressureMaxLimitHyst.get())) {
@@ -802,27 +802,27 @@ void BrakeVariant1Impl::SuperviseHighAccumulatorPressure() {
         diag().BrakeAccumulatorPressTooHigh = true;
     }
 }
-legacy::ECondition BrakeVariant1Impl::BrakePressureHighMonitor() {
+legacy::ECondition CBrakeVariant1Impl::BrakePressureHighMonitor() {
     if (m_BrakePress.get() > m_BrakePressureHigh.get()) return legacy::eError;
     else if (m_BrakePress.get() < (m_BrakePressureHigh.get() - m_BrakePressureHighHyst.get())) return legacy::eOkImmediate;
     return legacy::eUnchanged;
 }
-legacy::ECondition BrakeVariant1Impl::BrakeAccDrainingDurationMonitor() {
+legacy::ECondition CBrakeVariant1Impl::BrakeAccDrainingDurationMonitor() {
     return m_BrakeDiagnostics.get().AccDrainingActive ? legacy::eError : legacy::eOkImmediate;
 }
-void BrakeVariant1Impl::SuperviseHighBrakePressure() {
+void CBrakeVariant1Impl::SuperviseHighBrakePressure() {
     m_BrakePressureHighMonitor.Scan(kDt);
     m_alarm_BrakePressureTooHigh.set(m_BrakePressureHighMonitor.Error());
 }
-void BrakeVariant1Impl::SuperviseBrakeAppliedInProduction() {
+void CBrakeVariant1Impl::SuperviseBrakeAppliedInProduction() {
     m_alarm_BrakeAppliedInProductionState.set(m_BrakeStatus.get().BrakeExpectedState == St::Applied &&
                                               m_MainTurbineState.get() == OperationManager::Production);
 }
-void BrakeVariant1Impl::SuperviseBrakeApplyTimeout() {
+void CBrakeVariant1Impl::SuperviseBrakeApplyTimeout() {
     m_BrakeSafetySystemAlarmDetected.set(m_SafetySystemBrakeAppliedEPitchActivate.get());
     m_alarm_BrakeEmergencyPitchActivated.set(m_BrakeSafetySystemAlarmDetected.get());
 }
-void BrakeVariant1Impl::SuperviseBrakeLeakage() {
+void CBrakeVariant1Impl::SuperviseBrakeLeakage() {
     // activations are counted in bins to be able to use the running mean filter (it holds at most 1000 values)
     if (Tx_BrakeSupplyValveActivationSlidingWindowTimer.timeout()) {
         m_SupplyValveRunningMean.Scan(static_cast<double>(diag().ActivationCounter));
@@ -844,7 +844,7 @@ void BrakeVariant1Impl::SuperviseBrakeLeakage() {
         m_alarm_BrakeLeakageLevel2.set(false);
     }
 }
-void BrakeVariant1Impl::SuperviseAccumulatorDrainingTooOften() {
+void CBrakeVariant1Impl::SuperviseAccumulatorDrainingTooOften() {
     if (Tx_BrakeAccDrainingActivationSlidingWindowTimer.timeout()) {
         m_AccDrainingRunningMean.Scan(static_cast<double>(diag().BrakeAccDrainingCounter));
         diag().RunningNumberOfBrakeAccDrainingActivations = static_cast<std::uint32_t>(m_AccDrainingRunningMean.Sum() + 0.5);
@@ -853,7 +853,7 @@ void BrakeVariant1Impl::SuperviseAccumulatorDrainingTooOften() {
     }
     m_alarm_BrakeAccDrainingTooOften.set(diag().RunningNumberOfBrakeAccDrainingActivations > m_BrakeAccDrainingMaxCount.get());
 }
-void BrakeVariant1Impl::SuperviseBrakeValves() {
+void CBrakeVariant1Impl::SuperviseBrakeValves() {
     m_alarm_BrakeApplyValve1Faulty.set(m_BrakeApplyValve1Faulty.get());
     m_BrakeApplyValve1FaultyAcousticSignallingRequest.set(m_BrakeApplyValve1Faulty.get() ? eCautionSignalReq : eDeactivateSignalReq);
     m_alarm_BrakeApplyValve2Faulty.set(m_BrakeApplyValve2Faulty.get());
@@ -861,7 +861,7 @@ void BrakeVariant1Impl::SuperviseBrakeValves() {
     m_alarm_BrakeDrainValveFaulty.set(m_BrakeDrainValveFaulty.get());
     m_BrakeDrainValveFaultyAcousticSignallingRequest.set(m_BrakeDrainValveFaulty.get() ? eCautionSignalReq : eDeactivateSignalReq);
 }
-void BrakeVariant1Impl::DetermineBrakeAppliedTooLong() {
+void CBrakeVariant1Impl::DetermineBrakeAppliedTooLong() {
     if (m_RotorLockFeedbackSignalAvailable.get()) {
         if (m_BrakeStatus.get().BrakeState != St::Applied || m_RotorLockSystemPosition.get() == 2)  // 2 = rotor lock inserted
             Tx_BrakeApplyTime.restart();

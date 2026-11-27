@@ -1,15 +1,15 @@
-// Scenario tests of the hand-written BrakeVariant1Impl running on the GENERATED skeleton (stand-in runtime, 100 ms cycle).
+// Scenario tests of the hand-written CBrakeVariant1Impl running on the GENERATED skeleton (stand-in runtime, 100 ms cycle).
 // Each scenario builds a fresh component, sets parameters through the parameter tags, publishes inputs on the bus and steps cycles.
 #include <cstdio>
 #include <string>
-#include "BrakeVariant1Impl.h"
+#include "Turbine/BrakeVariant1/CBrakeVariant1/CBrakeVariant1Impl.h"
 
 namespace B = Turbine::BrakeVariant1;
 static int g_fail = 0, g_checks = 0;
 #define CHECK(c) do { ++g_checks; if (!(c)) { ++g_fail; std::printf("FAIL %s:%d  %s\n", __FILE__, __LINE__, #c); } } while (0)
 
-struct Probe : B::BrakeVariant1Impl {
-    using BrakeVariant1Impl::BrakeVariant1Impl;
+struct Probe : B::CBrakeVariant1Impl {
+    using CBrakeVariant1Impl::CBrakeVariant1Impl;
     bool brakePressValidFlag = true;
     bool brakePressValid() const override { return brakePressValidFlag; }
     const B::BrakeStatus& st() { return m_BrakeStatus.get(); }

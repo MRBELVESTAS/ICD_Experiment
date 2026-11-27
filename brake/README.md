@@ -17,7 +17,7 @@ generated C++ (component .h/.cpp, Datatypes.h) · releases/*.contract.kdl · exp
 | [Brake-ICD-Analysis.md](Brake-ICD-Analysis.md) | stage 1: inventory, interfaces, signal groups, alarms, dependency graph, gap analysis, FireProtection compliance review, tooling changes (§0.1 several components per node, §0.2 signal groups) |
 | [Brake-ICD-Delta.md](Brake-ICD-Delta.md) | stage 2: what the runtime confirmed, corrected, added, removed, and what is still open |
 | [analysis/INVENTORY.md](analysis/INVENTORY.md) | per-tag tables from `attach.jsonl` |
-| [Brake-ICD-Manual-Merge.md](Brake-ICD-Manual-Merge.md) | (branch `experiment/manual-merge`) generated skeleton + hand-written logic in `src/`: what was merged, 10 friction points, comparison with the behaviour-KDL route |
+| [Brake-ICD-Manual-Merge.md](Brake-ICD-Manual-Merge.md) | (branch `experiment/manual-merge`) generated skeleton + hand-written logic next to it (`C*Impl.*`): what was merged, 10 friction points, comparison with the behaviour-KDL route |
 
 ## Model
 

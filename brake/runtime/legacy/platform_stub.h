@@ -2,7 +2,7 @@
 //
 // In the turbine software these come from `system/dao`, `phTurbineCommon` (app.h), `filters/running_mean`, `logsys`, `SubOprCtrl`, `OperationManager`,
 // `bam::ConditionMonitor` and `state` (HSM). Every behaviour below is an ASSUMPTION reconstructed from how BrakeVariant1.cpp uses it; each is marked
-// `ASSUMED`. Replace this header by the real includes when building inside the turbine software. Force-included into every translation unit
+// `ASSUMED`. Replace this header by the real includes when building inside the turbine software. Lives next to the dao stand-in (runtime/). Force-included into every translation unit
 // (`-include`) because the GENERATED headers also name these types (halo::si::*, EAcousticSignallingRequest, SubOprCtrl::COprState ...).
 #pragma once
 

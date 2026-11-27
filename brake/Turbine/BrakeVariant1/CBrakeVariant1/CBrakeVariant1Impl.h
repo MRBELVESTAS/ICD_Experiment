@@ -1,20 +1,20 @@
 // Hand-written logic of CBrakeVariant1, merged into the GENERATED skeleton by subclassing it.
 //
 //   generated  Turbine/BrakeVariant1/CBrakeVariant1/CBrakeVariant1.{h,cpp}   ports, parameters, alarms, contract metadata, group publishing
-//   manual     src/BrakeVariant1Impl.{h,cpp}  (this)                           the logic of phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp
+//   manual     CBrakeVariant1Impl.{h,cpp}  (this, same folder)                         the logic of phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp
 //
 // The generated class exposes one extension point, applicationStep(), which runs first in every cycle; the whole legacy Scan() goes there.
 // Names of the private functions follow the runtime so a diff against BrakeVariant1.cpp stays readable.
 #pragma once
 #include <memory>
 #include "Turbine/BrakeVariant1/CBrakeVariant1/CBrakeVariant1.h"
-#include "BrakeApplyAllowedRotorSpeedImpl.h"
+#include "Turbine/BrakeVariant1/CBrakeApplyAllowedRotorSpeed/CBrakeApplyAllowedRotorSpeedImpl.h"
 
 namespace Turbine { namespace BrakeVariant1 {
 
-class BrakeVariant1Impl : public CBrakeVariant1::CBrakeVariant1 {
+class CBrakeVariant1Impl : public CBrakeVariant1::CBrakeVariant1 {
 public:
-    explicit BrakeVariant1Impl(const halo::string& instanceName);
+    explicit CBrakeVariant1Impl(const halo::string& instanceName);
 
     // ---- command handlers (Cix_BrakeManualCtrl / ExternalCommand). The generator emits NO command code (Commands.kdl is commented out
     //      until Security.kdl roles exist), so the platform command layer must call these directly.
@@ -39,7 +39,7 @@ public:
 
     const std::vector<legacy::LogEvent>& logs() const { return m_logs; }
     /// The component a sub-component call goes to (null while Px_BrakeApplyRotorSpeedLimitationEnabled is false).
-    BrakeApplyAllowedRotorSpeedImpl* rotorSpeed() { return m_rotor.get(); }
+    CBrakeApplyAllowedRotorSpeedImpl* rotorSpeed() { return m_rotor.get(); }
 
 protected:
     void applicationStep() override;
@@ -179,7 +179,7 @@ private:
 
     // ---- state of the legacy component
     bool m_started = false;
-    std::unique_ptr<BrakeApplyAllowedRotorSpeedImpl> m_rotor;
+    std::unique_ptr<CBrakeApplyAllowedRotorSpeedImpl> m_rotor;
     std::vector<legacy::LogEvent> m_logs;
 
     bool m_ManualApplyBrake = false, m_ManualReleaseBrake = false, m_ManualOpenSupplyValve = false, m_ManualOpenApplyValve1 = false,

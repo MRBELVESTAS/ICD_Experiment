@@ -1,15 +1,15 @@
-#include "BrakeApplyAllowedRotorSpeedImpl.h"
+#include "CBrakeApplyAllowedRotorSpeedImpl.h"
 
 namespace Turbine { namespace BrakeVariant1 {
 
-void BrakeApplyAllowedRotorSpeedImpl::filterSetup() {
+void CBrakeApplyAllowedRotorSpeedImpl::filterSetup() {
     const double sampleRate = kCycleMs / 1000.0;
     const double meanPeriod = std::max(m_RotorSpeedMeanTime.get(), sampleRate);  // never below the scan time (or zero)
     m_generatorTachoSpeedFilter.Init(sampleRate, meanPeriod, m_GeneratorTachoSpeed.get());
     m_cachedMeanTime = m_RotorSpeedMeanTime.get();
 }
 
-void BrakeApplyAllowedRotorSpeedImpl::applicationStep() {
+void CBrakeApplyAllowedRotorSpeedImpl::applicationStep() {
     if (!m_initialised || m_cachedMeanTime != m_RotorSpeedMeanTime.get()) {  // Px_RotorSpeedMeanTime.attach(this, &FilterSetup)
         filterSetup();
         m_initialised = true;

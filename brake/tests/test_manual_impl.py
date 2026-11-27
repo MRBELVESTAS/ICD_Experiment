@@ -1,4 +1,4 @@
-"""The hand-written logic (src/) merged into the GENERATED skeleton (Turbine/): builds and runs the scenario tests.
+"""The hand-written logic (next to it, `C*Impl.*`) merged into the GENERATED skeleton (Turbine/): builds and runs the scenario tests.
 Needs only a C++ compiler. Run: <python> -m unittest tests.test_manual_impl -v"""
 import shutil
 import subprocess
@@ -25,8 +25,12 @@ class ManualMerge(unittest.TestCase):
 
     def test_the_generated_files_were_not_edited_by_hand(self):
         # the manual route is only valid if the skeleton is regenerated, never edited: no hand-written marker may appear in it
-        for f in (ROOT / 'Turbine').rglob('C*.cpp'):
+        generated = [f for f in (ROOT / 'Turbine').rglob('C*.cpp') if not f.name.endswith('Impl.cpp')]
+        self.assertEqual(len(generated), 2)
+        for f in generated:
             self.assertIn('DO NOT EDIT', f.read_text(), f.name)
+        for f in (ROOT / 'Turbine').rglob('C*Impl.*'):  # and the hand-written files must not claim to be generated
+            self.assertNotIn('DO NOT EDIT', f.read_text(), f.name)
 
 
 if __name__ == '__main__':
