@@ -1,0 +1,56 @@
+// Behaviour of CFireSuppressionVariant3 (code is generated from this file).
+//   transition  first matching transition (file order) wins, evaluated once per cycle
+//   on          "step" = every cycle, or the name of a command = the command arrived this cycle
+//   guard       C++-like expression over signals, parameters, alarms, enum literals (Enum::Value)
+//               and the built-in `stateTimeMs` (time spent in the current state)
+//   output      value driven while in the state; outputs not named fall back to `default-output`
+statemachine "SuppressionControl" id="BEH-FS3-0001" since="1.0.0" initial="Idle" {
+    description "Detection-driven discharge sequence with pre-discharge delay, inhibit and fault latching"
+
+    default-output "FS_DischargeActive" #false
+    default-output "FS3_NacelleZoneArmed" #false
+    default-output "FS3_TowerBaseZoneArmed" #false
+
+    state "Idle"         { output "FS_SuppressionState" "Idle" }
+    state "Armed"        {
+        output "FS_SuppressionState" "Armed"
+        output "FS3_NacelleZoneArmed" #true
+        output "FS3_TowerBaseZoneArmed" expr="FS3_TowerBaseZoneEnabled"
+    }
+    state "PreDischarge" {
+        output "FS_SuppressionState" "PreDischarge"
+        output "FS3_NacelleZoneArmed" #true
+        output "FS3_TowerBaseZoneArmed" expr="FS3_TowerBaseZoneEnabled"
+    }
+    state "Discharging"  {
+        output "FS_SuppressionState" "Discharging"
+        output "FS_DischargeActive" #true
+        output "FS3_NacelleZoneArmed" #true
+        output "FS3_TowerBaseZoneArmed" expr="FS3_TowerBaseZoneEnabled"
+    }
+    state "Discharged"   { output "FS_SuppressionState" "Discharged" }
+    state "Inhibited"    { output "FS_SuppressionState" "Inhibited" }
+    state "Fault"        { output "FS_SuppressionState" "Fault" }
+
+    transition from="Idle,Armed" to="Fault" on="step" guard="AgentPressureLowFault"
+    transition from="Fault" to="Idle" on="FS3_ResetFault" guard="!AgentPressureLowFault"
+    transition from="Idle,Armed" to="Inhibited" on="FS3_InhibitDischarge"
+    transition from="Inhibited" to="Idle" on="FS3_ReleaseInhibit"
+    transition from="Idle,Armed,PreDischarge" to="Discharging" on="FS3_ManualDischarge" guard="FS3_AgentPressure >= FS3_AgentPressureLowLimit"
+    transition from="Idle" to="Armed" on="step" guard="FD_NacelleSmokeDetected || FD_TowerBaseSmokeDetected || FD_NacelleHeatAlarm"
+    transition from="Armed" to="Idle" on="step" guard="!FD_NacelleSmokeDetected && !FD_TowerBaseSmokeDetected && !FD_NacelleHeatAlarm"
+    transition from="Armed" to="PreDischarge" on="step" guard="(FS3_ConfirmationMode == ConfirmationMode::SingleDetector && (FD_NacelleSmokeDetected || FD_NacelleHeatAlarm)) || (FS3_ConfirmationMode == ConfirmationMode::DualDetector && FD_NacelleSmokeDetected && FD_NacelleHeatAlarm)"
+    transition from="PreDischarge" to="Armed" on="step" guard="!FD_NacelleSmokeDetected && !FD_NacelleHeatAlarm"
+    transition from="PreDischarge" to="Discharging" on="step" guard="stateTimeMs >= FS3_PreDischargeDelay * 1000.0 && FS3_AgentPressure >= FS3_AgentPressureLowLimit"
+    transition from="Discharging" to="Discharged" on="step" guard="stateTimeMs >= FS3_DischargeDuration * 1000.0"
+    transition from="Discharged" to="Idle" on="FS3_ResetFault" guard="FS3_AgentPressure >= FS3_AgentPressureLowLimit"
+
+    trace requirement="REQ-FP-033" hazard="HAZ-FP-003" test="TC-FS3-030"
+}
+
+supervision "AgentPressureLowFault" when="FS3_AgentPressure < FS3_AgentPressureLowLimit" hold="FS3_SignalInvalidDelay" {
+    trace requirement="REQ-FP-042"
+}
+supervision "SuppressionDischarged" when="FS_SuppressionState == SuppressionState::Discharged" {
+    trace requirement="REQ-FP-032"
+}

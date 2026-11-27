@@ -1,0 +1,77 @@
+parameter "FS3_PreDischargeDelay" id="PAR-FS3-0001" since="1.0.0" {
+    description "Delay between fire confirmation and agent release (evacuation time)"
+    internalName "FS3_PreDischargeDelayPx"
+    type "Duration"
+    unit "s"
+    range min=0.0 max=60.0
+    default 30.0
+    access "RestrictedWrite"
+    persistent #true
+    auditRequired #true
+    activation "immediate"
+    trace requirement="REQ-FP-034" hazard="HAZ-FP-003"
+}
+
+parameter "FS3_DischargeDuration" id="PAR-FS3-0002" since="1.0.0" {
+    description "Time the discharge valves stay open"
+    internalName "FS3_DischargeDurationPx"
+    type "Duration"
+    unit "s"
+    range min=10.0 max=300.0
+    default 60.0
+    access "RestrictedWrite"
+    persistent #true
+    auditRequired #true
+    trace requirement="REQ-FP-035"
+}
+
+parameter "FS3_AgentPressureLowLimit" id="PAR-FS3-0003" since="1.0.0" {
+    description "Cylinder pressure below which the system cannot discharge"
+    internalName "FS3_AgentPressureLowLimitPx"
+    type "Pressure"
+    unit "bar"
+    range min=80.0 max=200.0
+    default 140.0
+    access "RestrictedWrite"
+    persistent #true
+    auditRequired #true
+    trace requirement="REQ-FP-040"
+}
+
+parameter "FS3_SignalInvalidDelay" id="PAR-FS3-0004" since="1.0.0" {
+    description "Time a low pressure must persist before AgentPressureLowFault is raised"
+    internalName "FS3_SignalInvalidDelayPx"
+    type "Duration"
+    unit "s"
+    range min=0.0 max=60.0
+    default 5.0
+    access "ReadOnly"
+    persistent #true
+    trace requirement="REQ-FP-040"
+}
+
+parameter "FS3_ConfirmationMode" id="PAR-FS3-0005" since="1.0.0" {
+    description "Number of independent detectors required to confirm a fire"
+    internalName "FS3_ConfirmationModePx"
+    type "ConfirmationMode"
+    unit "none"
+    default "DualDetector"
+    access "RestrictedWrite"
+    persistent #true
+    auditRequired #true
+    feature "DualDetectorConfirmation"
+    trace requirement="REQ-FP-036" hazard="HAZ-FP-003"
+}
+
+parameter "FS3_TowerBaseZoneEnabled" id="PAR-FS3-0006" since="1.0.0" {
+    description "Include the tower base zone in the discharge"
+    internalName "FS3_TowerBaseZoneEnabledPx"
+    type "Boolean"
+    unit "none"
+    default #true
+    access "RestrictedWrite"
+    persistent #true
+    auditRequired #true
+    feature "TowerBaseZone"
+    trace requirement="REQ-FP-037"
+}

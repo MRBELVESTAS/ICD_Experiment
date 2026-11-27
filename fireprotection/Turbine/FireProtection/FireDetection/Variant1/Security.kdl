@@ -1,0 +1,8 @@
+security {
+    profile "IEC62443-3-3 SL2"
+    role "FireOfficer"
+    role "ServiceTechnician"
+    authorize command="FD_TestDetectors" roles="FireOfficer,ServiceTechnician" audit=#true
+    authorize parameter="FD_SmokeConfirmTime"   write="FireOfficer"
+    authorize parameter="FD_HeatAlarmThreshold" write="FireOfficer"
+}

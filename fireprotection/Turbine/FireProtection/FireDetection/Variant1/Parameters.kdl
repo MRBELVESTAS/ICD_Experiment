@@ -1,0 +1,26 @@
+parameter "FD_SmokeConfirmTime" id="PAR-FD1-0001" since="1.0.0" {
+    description "Time smoke must be present before FD_*SmokeDetected is set"
+    internalName "FD_SmokeConfirmTimePx"
+    type "Duration"
+    unit "s"
+    range min=0.5 max=30.0
+    default 3.0
+    access "RestrictedWrite"
+    persistent #true
+    auditRequired #true
+    activation "immediate"
+    trace requirement="REQ-FP-014"
+}
+
+parameter "FD_HeatAlarmThreshold" id="PAR-FD1-0002" since="1.0.0" {
+    description "Nacelle temperature that sets FD_NacelleHeatAlarm"
+    internalName "FD_HeatAlarmThresholdPx"
+    type "Temperature"
+    unit "degC"
+    range min=60.0 max=120.0
+    default 85.0
+    access "RestrictedWrite"
+    persistent #true
+    auditRequired #true
+    trace requirement="REQ-FP-014"
+}

@@ -1,0 +1,34 @@
+# Python environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+.coverage
+htmlcov/
+
+# Editor metadata and swap files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Operating-system metadata
+.DS_Store
+Thumbs.db
+
+# Local build artifacts
+build/
+dist/
+*.o
+*.obj
+*.a
+*.so
+*.dll
+*.exe
+*.log
+
+# Generated ICD source files and exports are intentionally versioned.

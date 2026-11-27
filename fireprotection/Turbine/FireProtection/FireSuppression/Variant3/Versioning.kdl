@@ -1,0 +1,15 @@
+// Release history of the interfaces owned by this node. `icd check` compares the current model with the
+// baseline snapshot of the previous release and fails if the declared version is too low.
+versioning scheme="MAJOR.MINOR" {
+    interface "IFireSuppressionVariant3" {
+        release "1.0.0" date="2026-09-15" baseline=#true {
+            note "Initial release"
+        }
+        release "1.1.0" date="2026-11-02" baseline-of="1.0.0" {
+            change "add"          element="FS3_CylinderTemperature"  class="minor"
+            change "widen-range"  element="FS3_AgentPressure"        class="minor" note="range max 200 -> 250 bar"
+            change "deprecate"    element="FS3_AgentPressureLowFlag" class="none"  note="use alarm AgentPressureLowFault; removal in 2.0"
+            change "binding"      element="FS3_AgentPressure"        class="none"  note="internalPath moved below Cylinder/"
+        }
+    }
+}

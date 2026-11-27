@@ -1,0 +1,9 @@
+command "FD_TestDetectors" id="CMD-FD1-0001" since="1.0.0" {
+    description "Start the detector self-test sequence"
+    internalName "FD_TestDetectors"
+    internalSource "Turbine/FireProtection/FireDetection/Variant1/ManualCommandCix"
+    internalPath "Nacelle.Commands.FD_TestDetectors"
+    preconditions "Turbine not in production; no active fire alarm"
+    response "Accepted or rejected with reason"
+    trace requirement="REQ-FP-015" test="TC-FD1-010"
+}

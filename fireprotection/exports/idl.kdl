@@ -1,0 +1,35 @@
+namespace Turbine::FireProtection {
+    namespace FireDetection::Variant1::CFireDetectionVariant1 {
+        component CFireDetectionVariant1 { // Turbine/FireProtection/FireDetection/Variant1/CFireDetectionVariant1.h:24:7
+            input double RawNacelleSmokeObscuration
+            output Turbine::FireProtection::DetectorHealth FD_DetectorHealth
+            output bool FD_NacelleHeatAlarm
+            output bool FD_NacelleSmokeDetected
+            output halo::si::temperature FD_NacelleTemperature
+            output bool FD_TowerBaseSmokeDetected
+            parameter halo::si::temperature "/Turbine/FireProtection/FireDetection/Variant1/FD_HeatAlarmThresholdPx"
+            parameter halo::si::time "/Turbine/FireProtection/FireDetection/Variant1/FD_SmokeConfirmTimePx"
+        }
+    }
+    namespace FireSuppression::Variant3::CFireSuppressionVariant3 {
+        component CFireSuppressionVariant3 { // Turbine/FireProtection/FireSuppression/Variant3/CFireSuppressionVariant3.h:24:7
+            input Turbine::FireProtection::DetectorHealth FD_DetectorHealth
+            input bool FD_NacelleHeatAlarm
+            input bool FD_NacelleSmokeDetected
+            input bool FD_TowerBaseSmokeDetected
+            output halo::si::pressure FS3_AgentPressure
+            output bool FS3_AgentPressureLowFlag
+            output halo::si::temperature FS3_CylinderTemperature
+            output bool FS3_NacelleZoneArmed
+            output bool FS3_TowerBaseZoneArmed
+            output bool FS_DischargeActive
+            output Turbine::FireProtection::SuppressionState FS_SuppressionState
+            parameter halo::si::pressure "/Turbine/FireProtection/FireSuppression/Variant3/FS3_AgentPressureLowLimitPx"
+            parameter Turbine::FireProtection::ConfirmationMode "/Turbine/FireProtection/FireSuppression/Variant3/FS3_ConfirmationModePx"
+            parameter halo::si::time "/Turbine/FireProtection/FireSuppression/Variant3/FS3_DischargeDurationPx"
+            parameter halo::si::time "/Turbine/FireProtection/FireSuppression/Variant3/FS3_PreDischargeDelayPx"
+            parameter halo::si::time "/Turbine/FireProtection/FireSuppression/Variant3/FS3_SignalInvalidDelayPx"
+            parameter bool "/Turbine/FireProtection/FireSuppression/Variant3/FS3_TowerBaseZoneEnabledPx"
+        }
+    }
+}

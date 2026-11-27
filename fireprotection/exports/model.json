@@ -1,0 +1,1307 @@
+{
+  "tree": {
+    "name": "Turbine",
+    "namespace": "Turbine",
+    "kind": "system",
+    "version": "1.0.0",
+    "description": "Wind turbine software architecture (ICD example: FireProtection slice)",
+    "folder": "Turbine",
+    "counts": {
+      "signal": 0,
+      "parameter": 0,
+      "command": 0,
+      "alarm": 0
+    },
+    "subtreeCounts": {
+      "signal": 12,
+      "parameter": 8,
+      "command": 5,
+      "alarm": 4
+    },
+    "interfaces": {},
+    "elements": {
+      "signal": {},
+      "parameter": {},
+      "command": {},
+      "alarm": {}
+    },
+    "children": [
+      {
+        "name": "FireProtection",
+        "namespace": "Turbine::FireProtection",
+        "kind": "subsystem",
+        "version": "1.0.0",
+        "description": "Detects fires in the nacelle and tower base and discharges extinguishing agent",
+        "folder": "Turbine/FireProtection",
+        "counts": {
+          "signal": 0,
+          "parameter": 0,
+          "command": 0,
+          "alarm": 0
+        },
+        "subtreeCounts": {
+          "signal": 12,
+          "parameter": 8,
+          "command": 5,
+          "alarm": 4
+        },
+        "interfaces": {
+          "IFireProtection": {
+            "version": "1.0.0",
+            "id": "IF-FP",
+            "extends": null,
+            "items": [
+              {
+                "direction": "provided",
+                "kind": "signal",
+                "name": "FS_SuppressionState",
+                "optional": false,
+                "external": false,
+                "inheritedFrom": null,
+                "element": "Turbine::FireProtection::FireSuppression::FS_SuppressionState"
+              },
+              {
+                "direction": "provided",
+                "kind": "signal",
+                "name": "FS_DischargeActive",
+                "optional": false,
+                "external": false,
+                "inheritedFrom": null,
+                "element": "Turbine::FireProtection::FireSuppression::FS_DischargeActive"
+              },
+              {
+                "direction": "provided",
+                "kind": "signal",
+                "name": "FD_DetectorHealth",
+                "optional": false,
+                "external": false,
+                "inheritedFrom": null,
+                "element": "Turbine::FireProtection::FireDetection::Variant1::FD_DetectorHealth"
+              },
+              {
+                "direction": "provided",
+                "kind": "alarm",
+                "name": "FireDetected",
+                "optional": false,
+                "external": false,
+                "inheritedFrom": null,
+                "element": "Turbine::FireProtection::FireDetection::Variant1::FireDetected"
+              },
+              {
+                "direction": "provided",
+                "kind": "alarm",
+                "name": "SuppressionDischarged",
+                "optional": false,
+                "external": false,
+                "inheritedFrom": null,
+                "element": "Turbine::FireProtection::FireSuppression::SuppressionDischarged"
+              }
+            ]
+          }
+        },
+        "elements": {
+          "signal": {},
+          "parameter": {},
+          "command": {},
+          "alarm": {}
+        },
+        "children": [
+          {
+            "name": "FireDetection",
+            "namespace": "Turbine::FireProtection::FireDetection",
+            "kind": "function",
+            "version": "1.0.0",
+            "description": "Smoke, heat and detector-health monitoring of the fire zones",
+            "folder": "Turbine/FireProtection/FireDetection",
+            "counts": {
+              "signal": 0,
+              "parameter": 0,
+              "command": 0,
+              "alarm": 0
+            },
+            "subtreeCounts": {
+              "signal": 5,
+              "parameter": 2,
+              "command": 1,
+              "alarm": 2
+            },
+            "interfaces": {},
+            "elements": {
+              "signal": {},
+              "parameter": {},
+              "command": {},
+              "alarm": {}
+            },
+            "children": [
+              {
+                "name": "Variant1",
+                "namespace": "Turbine::FireProtection::FireDetection::Variant1",
+                "kind": "variant",
+                "version": "1.0.0",
+                "description": "Addressable optical smoke detectors plus a nacelle heat detector",
+                "folder": "Turbine/FireProtection/FireDetection/Variant1",
+                "counts": {
+                  "signal": 5,
+                  "parameter": 2,
+                  "command": 1,
+                  "alarm": 2
+                },
+                "subtreeCounts": {
+                  "signal": 5,
+                  "parameter": 2,
+                  "command": 1,
+                  "alarm": 2
+                },
+                "interfaces": {
+                  "IFireDetectionVariant1": {
+                    "version": "1.0.0",
+                    "id": "IF-FD1",
+                    "extends": null,
+                    "items": [
+                      {
+                        "direction": "provided",
+                        "kind": "signal",
+                        "name": "FD_NacelleSmokeDetected",
+                        "optional": false,
+                        "external": false,
+                        "inheritedFrom": null,
+                        "element": "Turbine::FireProtection::FireDetection::Variant1::FD_NacelleSmokeDetected"
+                      },
+                      {
+                        "direction": "provided",
+                        "kind": "signal",
+                        "name": "FD_TowerBaseSmokeDetected",
+                        "optional": false,
+                        "external": false,
+                        "inheritedFrom": null,
+                        "element": "Turbine::FireProtection::FireDetection::Variant1::FD_TowerBaseSmokeDetected"
+                      },
+                      {
+                        "direction": "provided",
+                        "kind": "signal",
+                        "name": "FD_NacelleHeatAlarm",
+                        "optional": false,
+                        "external": false,
+                        "inheritedFrom": null,
+                        "element": "Turbine::FireProtection::FireDetection::Variant1::FD_NacelleHeatAlarm"
+                      },
+                      {
+                        "direction": "provided",
+                        "kind": "signal",
+                        "name": "FD_NacelleTemperature",
+                        "optional": false,
+                        "external": false,
+                        "inheritedFrom": null,
+                        "element": "Turbine::FireProtection::FireDetection::Variant1::FD_NacelleTemperature"
+                      },
+                      {
+                        "direction": "provided",
+                        "kind": "signal",
+                        "name": "FD_DetectorHealth",
+                        "optional": false,
+                        "external": false,
+                        "inheritedFrom": null,
+                        "element": "Turbine::FireProtection::FireDetection::Variant1::FD_DetectorHealth"
+                      },
+                      {
+                        "direction": "provided",
+                        "kind": "parameter",
+                        "name": "FD_SmokeConfirmTime",
+                        "optional": false,
+                        "external": false,
+                        "inheritedFrom": null,
+                        "element": "Turbine::FireProtection::FireDetection::Variant1::FD_SmokeConfirmTime"
+                      },
+                      {
+                        "direction": "provided",
+                        "kind": "parameter",
+                        "name": "FD_HeatAlarmThreshold",
+                        "optional": false,
+                        "external": false,
+                        "inheritedFrom": null,
+                        "element": "Turbine::FireProtection::FireDetection::Variant1::FD_HeatAlarmThreshold"
+                      },
+                      {
+                        "direction": "provided",
+                        "kind": "command",
+                        "name": "FD_TestDetectors",
+                        "optional": false,
+                        "external": false,
+                        "inheritedFrom": null,
+                        "element": "Turbine::FireProtection::FireDetection::Variant1::FD_TestDetectors"
+                      },
+                      {
+                        "direction": "provided",
+                        "kind": "alarm",
+                        "name": "FireDetected",
+                        "optional": false,
+                        "external": false,
+                        "inheritedFrom": null,
+                        "element": "Turbine::FireProtection::FireDetection::Variant1::FireDetected"
+                      },
+                      {
+                        "direction": "provided",
+                        "kind": "alarm",
+                        "name": "SmokeDetectorFault",
+                        "optional": false,
+                        "external": false,
+                        "inheritedFrom": null,
+                        "element": "Turbine::FireProtection::FireDetection::Variant1::SmokeDetectorFault"
+                      },
+                      {
+                        "direction": "required",
+                        "kind": "signal",
+                        "name": "RawNacelleSmokeObscuration",
+                        "optional": false,
+                        "external": true,
+                        "inheritedFrom": null,
+                        "element": null
+                      }
+                    ]
+                  }
+                },
+                "elements": {
+                  "signal": {
+                    "FD_NacelleSmokeDetected": {
+                      "id": "SIG-FD1-0001",
+                      "since": "1.0.0",
+                      "attributes": {
+                        "description": "Confirmed smoke in the nacelle (debounced by FD_SmokeConfirmTime)",
+                        "internalName": "FD_NacelleSmokeDetected",
+                        "internalPath": "Turbine/FireProtection/FireDetection/Variant1/NacelleSmoke",
+                        "iecPath": "WNAC.FireSmokeNac",
+                        "type": "Boolean",
+                        "unit": "none",
+                        "timestamp": true,
+                        "quality": [
+                          "good",
+                          "invalid",
+                          "substituted"
+                        ],
+                        "sampleRateHz": 10,
+                        "timeoutMs": 500,
+                        "ipProtected": false,
+                        "recordedLocally": true
+                      },
+                      "trace": {
+                        "requirement": "REQ-FP-010",
+                        "hazard": "HAZ-FP-001",
+                        "test": "TC-FD1-001"
+                      }
+                    },
+                    "FD_TowerBaseSmokeDetected": {
+                      "id": "SIG-FD1-0002",
+                      "since": "1.0.0",
+                      "attributes": {
+                        "description": "Confirmed smoke in the tower base (converter and transformer cabinets)",
+                        "internalName": "FD_TowerBaseSmokeDetected",
+                        "internalPath": "Turbine/FireProtection/FireDetection/Variant1/TowerBaseSmoke",
+                        "iecPath": "WTOW.FireSmokeTwr",
+                        "type": "Boolean",
+                        "unit": "none",
+                        "timestamp": true,
+                        "quality": [
+                          "good",
+                          "invalid",
+                          "substituted"
+                        ],
+                        "sampleRateHz": 10,
+                        "timeoutMs": 500,
+                        "recordedLocally": true,
+                        "ipProtected": false
+                      },
+                      "trace": {
+                        "requirement": "REQ-FP-011",
+                        "hazard": "HAZ-FP-002",
+                        "test": "TC-FD1-002"
+                      }
+                    },
+                    "FD_NacelleHeatAlarm": {
+                      "id": "SIG-FD1-0003",
+                      "since": "1.0.0",
+                      "attributes": {
+                        "description": "Nacelle temperature above FD_HeatAlarmThreshold",
+                        "internalName": "FD_NacelleHeatAlarm",
+                        "internalPath": "Turbine/FireProtection/FireDetection/Variant1/NacelleHeat",
+                        "iecPath": "WNAC.FireHeatNac",
+                        "type": "Boolean",
+                        "unit": "none",
+                        "timestamp": true,
+                        "quality": [
+                          "good",
+                          "invalid"
+                        ],
+                        "sampleRateHz": 1,
+                        "timeoutMs": 2000,
+                        "recordedLocally": true,
+                        "ipProtected": false
+                      },
+                      "trace": {
+                        "requirement": "REQ-FP-012",
+                        "hazard": "HAZ-FP-001",
+                        "test": "TC-FD1-003"
+                      }
+                    },
+                    "FD_NacelleTemperature": {
+                      "id": "SIG-FD1-0004",
+                      "since": "1.0.0",
+                      "attributes": {
+                        "description": "Nacelle air temperature at the heat detector",
+                        "internalName": "FD_NacelleTemperature",
+                        "internalPath": "Turbine/FireProtection/FireDetection/Variant1/NacelleTemp",
+                        "iecPath": "WNAC.TmpNac",
+                        "type": "Temperature",
+                        "unit": "degC",
+                        "resolution": 0.1,
+                        "range": {
+                          "min": -40.0,
+                          "max": 150.0
+                        },
+                        "quality": [
+                          "good",
+                          "invalid",
+                          "substituted"
+                        ],
+                        "sampleRateHz": 1,
+                        "timeoutMs": 5000,
+                        "recordedLocally": true,
+                        "timestamp": false,
+                        "ipProtected": false
+                      },
+                      "trace": {
+                        "requirement": "REQ-FP-012"
+                      }
+                    },
+                    "FD_DetectorHealth": {
+                      "id": "SIG-FD1-0005",
+                      "since": "1.0.0",
+                      "attributes": {
+                        "description": "Aggregated self-test result of all detectors",
+                        "internalName": "FD_DetectorHealth",
+                        "internalPath": "Turbine/FireProtection/FireDetection/Variant1/Health",
+                        "iecPath": "WNAC.FireDetHealth",
+                        "type": "DetectorHealth",
+                        "unit": "none",
+                        "quality": [
+                          "good",
+                          "invalid"
+                        ],
+                        "sampleRateHz": 1,
+                        "timeoutMs": 5000,
+                        "recordedLocally": true,
+                        "timestamp": false,
+                        "ipProtected": false
+                      },
+                      "trace": {
+                        "requirement": "REQ-FP-013"
+                      }
+                    }
+                  },
+                  "parameter": {
+                    "FD_SmokeConfirmTime": {
+                      "id": "PAR-FD1-0001",
+                      "since": "1.0.0",
+                      "attributes": {
+                        "description": "Time smoke must be present before FD_*SmokeDetected is set",
+                        "internalName": "FD_SmokeConfirmTimePx",
+                        "type": "Duration",
+                        "unit": "s",
+                        "range": {
+                          "min": 0.5,
+                          "max": 30.0
+                        },
+                        "default": 3.0,
+                        "access": "RestrictedWrite",
+                        "persistent": true,
+                        "auditRequired": true,
+                        "activation": "immediate"
+                      },
+                      "trace": {
+                        "requirement": "REQ-FP-014"
+                      }
+                    },
+                    "FD_HeatAlarmThreshold": {
+                      "id": "PAR-FD1-0002",
+                      "since": "1.0.0",
+                      "attributes": {
+                        "description": "Nacelle temperature that sets FD_NacelleHeatAlarm",
+                        "internalName": "FD_HeatAlarmThresholdPx",
+                        "type": "Temperature",
+                        "unit": "degC",
+                        "range": {
+                          "min": 60.0,
+                          "max": 120.0
+                        },
+                        "default": 85.0,
+                        "access": "RestrictedWrite",
+                        "persistent": true,
+                        "auditRequired": true
+                      },
+                      "trace": {
+                        "requirement": "REQ-FP-014"
+                      }
+                    }
+                  },
+                  "command": {
+                    "FD_TestDetectors": {
+                      "id": "CMD-FD1-0001",
+                      "since": "1.0.0",
+                      "attributes": {
+                        "description": "Start the detector self-test sequence",
+                        "internalName": "FD_TestDetectors",
+                        "internalSource": "Turbine/FireProtection/FireDetection/Variant1/ManualCommandCix",
+                        "internalPath": "Nacelle.Commands.FD_TestDetectors",
+                        "preconditions": "Turbine not in production; no active fire alarm",
+                        "response": "Accepted or rejected with reason"
+                      },
+                      "trace": {
+                        "requirement": "REQ-FP-015",
+                        "test": "TC-FD1-010"
+                      }
+                    }
+                  },
+                  "alarm": {
+                    "FireDetected": {
+                      "id": "ALM-FD1-0001",
+                      "since": "1.0.0",
+                      "attributes": {
+                        "vmp-global-id": 5001,
+                        "vmp-classic-id": 5001,
+                        "uuid": "1f4e6e32-e463-4f64-a918-8cf6de8ae3f9",
+                        "description": "Smoke or heat detected. Alarm is active when any of the following holds: FD_NacelleSmokeDetected, FD_TowerBaseSmokeDetected, FD_NacelleHeatAlarm.",
+                        "parameters": [
+                          "FD_SmokeConfirmTime",
+                          "FD_HeatAlarmThreshold"
+                        ],
+                        "signals": [
+                          "FD_NacelleSmokeDetected",
+                          "FD_TowerBaseSmokeDetected",
+                          "FD_NacelleHeatAlarm"
+                        ],
+                        "initial-type": "alarm",
+                        "ack-type-required": "manual",
+                        "warning-timeout": "1 hour",
+                        "stabilize-period": "10 seconds",
+                        "iec-category": "forced-outage",
+                        "iec-optional-category": "fire",
+                        "trigger-time-trace": true,
+                        "paneltext": "Fire detected",
+                        "logtext": "Fire Protection - Fire Detected",
+                        "shutdown-type": "emergency-stop",
+                        "engineering-system": "TCS_FireProtection"
+                      },
+                      "trace": {
+                        "requirement": "REQ-FP-020",
+                        "hazard": "HAZ-FP-001"
+                      }
+                    },
+                    "SmokeDetectorFault": {
+                      "id": "ALM-FD1-0002",
+                      "since": "1.0.0",
+                      "attributes": {
+                        "vmp-global-id": 5002,
+                        "vmp-classic-id": 5002,
+                        "uuid": "a093c7fe-7ffc-460e-b6ff-2b30ef6aae3e",
+                        "description": "A smoke detector reports a failed self-test. Alarm is active when FD_DetectorHealth is not Ok for more than 60 seconds.",
+                        "signals": "FD_DetectorHealth",
+                        "initial-type": "warning",
+                        "ack-type-required": "auto",
+                        "warning-timeout": "1 hour",
+                        "max-auto-count": 5,
+                        "max-auto-period": "1 hour",
+                        "stabilize-period": "1 minute",
+                        "iec-category": "forced-outage",
+                        "iec-optional-category": "sensor-error",
+                        "trigger-time-trace": false,
+                        "paneltext": "Smoke detector fault",
+                        "logtext": "Fire Protection - Smoke Detector Fault",
+                        "shutdown-type": "pause-slow",
+                        "engineering-system": "TCS_FireProtection"
+                      },
+                      "trace": {
+                        "requirement": "REQ-FP-021"
+                      }
+                    }
+                  }
+                },
+                "children": [],
+                "component": {
+                  "name": "CFireDetectionVariant1",
+                  "namespace": "Turbine::FireProtection::FireDetection::Variant1::CFireDetectionVariant1",
+                  "implements": "IFireDetectionVariant1"
+                }
+              }
+            ]
+          },
+          {
+            "name": "FireSuppression",
+            "namespace": "Turbine::FireProtection::FireSuppression",
+            "kind": "function",
+            "version": "1.0.0",
+            "description": "Extinguishing agent discharge; variant-neutral contract in this folder, variants below",
+            "folder": "Turbine/FireProtection/FireSuppression",
+            "counts": {
+              "signal": 2,
+              "parameter": 0,
+              "command": 0,
+              "alarm": 1
+            },
+            "subtreeCounts": {
+              "signal": 7,
+              "parameter": 6,
+              "command": 4,
+              "alarm": 2
+            },
+            "interfaces": {
+              "IFireSuppression": {
+                "version": "1.0.0",
+                "id": "IF-FS",
+                "extends": null,
+                "items": [
+                  {
+                    "direction": "provided",
+                    "kind": "signal",
+                    "name": "FS_SuppressionState",
+                    "optional": false,
+                    "external": false,
+                    "inheritedFrom": null,
+                    "element": "Turbine::FireProtection::FireSuppression::FS_SuppressionState"
+                  },
+                  {
+                    "direction": "provided",
+                    "kind": "signal",
+                    "name": "FS_DischargeActive",
+                    "optional": false,
+                    "external": false,
+                    "inheritedFrom": null,
+                    "element": "Turbine::FireProtection::FireSuppression::FS_DischargeActive"
+                  },
+                  {
+                    "direction": "provided",
+                    "kind": "alarm",
+                    "name": "SuppressionDischarged",
+                    "optional": false,
+                    "external": false,
+                    "inheritedFrom": null,
+                    "element": "Turbine::FireProtection::FireSuppression::SuppressionDischarged"
+                  }
+                ]
+              }
+            },
+            "elements": {
+              "signal": {
+                "FS_SuppressionState": {
+                  "id": "SIG-FS-0001",
+                  "since": "1.0.0",
+                  "attributes": {
+                    "description": "State of the suppression control",
+                    "internalName": "FS_SuppressionState",
+                    "internalPath": "Turbine/FireProtection/FireSuppression/State",
+                    "iecPath": "WNAC.FireSupprState",
+                    "type": "SuppressionState",
+                    "unit": "none",
+                    "timestamp": true,
+                    "quality": [
+                      "good",
+                      "invalid"
+                    ],
+                    "sampleRateHz": 10,
+                    "timeoutMs": 500,
+                    "recordedLocally": true,
+                    "ipProtected": false
+                  },
+                  "trace": {
+                    "requirement": "REQ-FP-030",
+                    "test": "TC-FS-001"
+                  }
+                },
+                "FS_DischargeActive": {
+                  "id": "SIG-FS-0002",
+                  "since": "1.0.0",
+                  "attributes": {
+                    "description": "Extinguishing agent is being discharged",
+                    "internalName": "FS_DischargeActive",
+                    "internalPath": "Turbine/FireProtection/FireSuppression/DischargeActive",
+                    "iecPath": "WNAC.FireSupprActv",
+                    "type": "Boolean",
+                    "unit": "none",
+                    "timestamp": true,
+                    "quality": [
+                      "good",
+                      "invalid"
+                    ],
+                    "sampleRateHz": 10,
+                    "timeoutMs": 500,
+                    "recordedLocally": true,
+                    "ipProtected": false
+                  },
+                  "trace": {
+                    "requirement": "REQ-FP-031",
+                    "hazard": "HAZ-FP-003",
+                    "test": "TC-FS-002"
+                  }
+                }
+              },
+              "parameter": {},
+              "command": {},
+              "alarm": {
+                "SuppressionDischarged": {
+                  "id": "ALM-FS-0001",
+                  "since": "1.0.0",
+                  "attributes": {
+                    "vmp-global-id": 5100,
+                    "vmp-classic-id": 5100,
+                    "uuid": "3603bf16-53b5-4bd5-91ec-e3b7761b3057",
+                    "description": "Extinguishing agent has been discharged. Alarm is active while FS_SuppressionState is Discharged.",
+                    "signals": "FS_SuppressionState",
+                    "initial-type": "alarm",
+                    "ack-type-required": "manual",
+                    "warning-timeout": "1 hour",
+                    "stabilize-period": "1 minute",
+                    "iec-category": "forced-outage",
+                    "iec-optional-category": "fire",
+                    "trigger-time-trace": true,
+                    "paneltext": "Fire suppression discharged",
+                    "logtext": "Fire Protection - Suppression Discharged",
+                    "shutdown-type": "emergency-stop",
+                    "engineering-system": "TCS_FireProtection"
+                  },
+                  "trace": {
+                    "requirement": "REQ-FP-032"
+                  }
+                }
+              }
+            },
+            "children": [
+              {
+                "name": "Variant3",
+                "namespace": "Turbine::FireProtection::FireSuppression::Variant3",
+                "kind": "variant",
+                "version": "1.1.0",
+                "description": "Clean-agent cylinder system with nacelle and tower base zones, dual detector confirmation",
+                "folder": "Turbine/FireProtection/FireSuppression/Variant3",
+                "counts": {
+                  "signal": 5,
+                  "parameter": 6,
+                  "command": 4,
+                  "alarm": 1
+                },
+                "subtreeCounts": {
+                  "signal": 5,
+                  "parameter": 6,
+                  "command": 4,
+                  "alarm": 1
+                },
+                "interfaces": {
+                  "IFireSuppressionVariant3": {
+                    "version": "1.1.0",
+                    "id": "IF-FS3",
+                    "extends": "FireSuppression::IFireSuppression",
+                    "items": [
+                      {
+                        "direction": "provided",
+                        "kind": "signal",
+                        "name": "FS_SuppressionState",
+                        "optional": false,
+                        "external": false,
+                        "inheritedFrom": "Turbine::FireProtection::FireSuppression::IFireSuppression",
+                        "element": "Turbine::FireProtection::FireSuppression::FS_SuppressionState"
+                      },
+                      {
+                        "direction": "provided",
+                        "kind": "signal",
+                        "name": "FS_DischargeActive",
+                        "optional": false,
+                        "external": false,
+                        "inheritedFrom": "Turbine::FireProtection::FireSuppression::IFireSuppression",
+                        "element": "Turbine::FireProtection::FireSuppression::FS_DischargeActive"
+                      },
+                      {
+                        "direction": "provided",
+                        "kind": "alarm",
+                        "name": "SuppressionDischarged",
+                        "optional": false,
+                        "external": false,
+                        "inheritedFrom": "Turbine::FireProtection::FireSuppression::IFireSuppression",
+                        "element": "Turbine::FireProtection::FireSuppression::SuppressionDischarged"
+                      },
+                      {
+                        "direction": "provided",
+                        "kind": "signal",
+                        "name": "FS3_AgentPressure",
+                        "optional": false,
+                        "external": false,
+                        "inheritedFrom": null,
+                        "element": "Turbine::FireProtection::FireSuppression::Variant3::FS3_AgentPressure"
+                      },
+                      {
+                        "direction": "provided",
+                        "kind": "signal",
+                        "name": "FS3_CylinderTemperature",
+                        "optional": false,
+                        "external": false,
+                        "inheritedFrom": null,
+                        "element": "Turbine::FireProtection::FireSuppression::Variant3::FS3_CylinderTemperature"
+                      },
+                      {
+                        "direction": "provided",
+                        "kind": "signal",
+                        "name": "FS3_NacelleZoneArmed",
+                        "optional": false,
+                        "external": false,
+                        "inheritedFrom": null,
+                        "element": "Turbine::FireProtection::FireSuppression::Variant3::FS3_NacelleZoneArmed"
+                      },
+                      {
+                        "direction": "provided",
+                        "kind": "signal",
+                        "name": "FS3_TowerBaseZoneArmed",
+                        "optional": false,
+                        "external": false,
+                        "inheritedFrom": null,
+                        "element": "Turbine::FireProtection::FireSuppression::Variant3::FS3_TowerBaseZoneArmed"
+                      },
+                      {
+                        "direction": "provided",
+                        "kind": "signal",
+                        "name": "FS3_AgentPressureLowFlag",
+                        "optional": false,
+                        "external": false,
+                        "inheritedFrom": null,
+                        "element": "Turbine::FireProtection::FireSuppression::Variant3::FS3_AgentPressureLowFlag"
+                      },
+                      {
+                        "direction": "provided",
+                        "kind": "parameter",
+                        "name": "FS3_PreDischargeDelay",
+                        "optional": false,
+                        "external": false,
+                        "inheritedFrom": null,
+                        "element": "Turbine::FireProtection::FireSuppression::Variant3::FS3_PreDischargeDelay"
+                      },
+                      {
+                        "direction": "provided",
+                        "kind": "parameter",
+                        "name": "FS3_DischargeDuration",
+                        "optional": false,
+                        "external": false,
+                        "inheritedFrom": null,
+                        "element": "Turbine::FireProtection::FireSuppression::Variant3::FS3_DischargeDuration"
+                      },
+                      {
+                        "direction": "provided",
+                        "kind": "parameter",
+                        "name": "FS3_AgentPressureLowLimit",
+                        "optional": false,
+                        "external": false,
+                        "inheritedFrom": null,
+                        "element": "Turbine::FireProtection::FireSuppression::Variant3::FS3_AgentPressureLowLimit"
+                      },
+                      {
+                        "direction": "provided",
+                        "kind": "parameter",
+                        "name": "FS3_SignalInvalidDelay",
+                        "optional": false,
+                        "external": false,
+                        "inheritedFrom": null,
+                        "element": "Turbine::FireProtection::FireSuppression::Variant3::FS3_SignalInvalidDelay"
+                      },
+                      {
+                        "direction": "provided",
+                        "kind": "parameter",
+                        "name": "FS3_ConfirmationMode",
+                        "optional": false,
+                        "external": false,
+                        "inheritedFrom": null,
+                        "element": "Turbine::FireProtection::FireSuppression::Variant3::FS3_ConfirmationMode"
+                      },
+                      {
+                        "direction": "provided",
+                        "kind": "parameter",
+                        "name": "FS3_TowerBaseZoneEnabled",
+                        "optional": false,
+                        "external": false,
+                        "inheritedFrom": null,
+                        "element": "Turbine::FireProtection::FireSuppression::Variant3::FS3_TowerBaseZoneEnabled"
+                      },
+                      {
+                        "direction": "provided",
+                        "kind": "command",
+                        "name": "FS3_ManualDischarge",
+                        "optional": false,
+                        "external": false,
+                        "inheritedFrom": null,
+                        "element": "Turbine::FireProtection::FireSuppression::Variant3::FS3_ManualDischarge"
+                      },
+                      {
+                        "direction": "provided",
+                        "kind": "command",
+                        "name": "FS3_InhibitDischarge",
+                        "optional": false,
+                        "external": false,
+                        "inheritedFrom": null,
+                        "element": "Turbine::FireProtection::FireSuppression::Variant3::FS3_InhibitDischarge"
+                      },
+                      {
+                        "direction": "provided",
+                        "kind": "command",
+                        "name": "FS3_ReleaseInhibit",
+                        "optional": false,
+                        "external": false,
+                        "inheritedFrom": null,
+                        "element": "Turbine::FireProtection::FireSuppression::Variant3::FS3_ReleaseInhibit"
+                      },
+                      {
+                        "direction": "provided",
+                        "kind": "command",
+                        "name": "FS3_ResetFault",
+                        "optional": false,
+                        "external": false,
+                        "inheritedFrom": null,
+                        "element": "Turbine::FireProtection::FireSuppression::Variant3::FS3_ResetFault"
+                      },
+                      {
+                        "direction": "provided",
+                        "kind": "alarm",
+                        "name": "AgentPressureLowFault",
+                        "optional": false,
+                        "external": false,
+                        "inheritedFrom": null,
+                        "element": "Turbine::FireProtection::FireSuppression::Variant3::AgentPressureLowFault"
+                      },
+                      {
+                        "direction": "required",
+                        "kind": "signal",
+                        "name": "FD_NacelleSmokeDetected",
+                        "optional": false,
+                        "external": false,
+                        "inheritedFrom": null,
+                        "element": "Turbine::FireProtection::FireDetection::Variant1::FD_NacelleSmokeDetected"
+                      },
+                      {
+                        "direction": "required",
+                        "kind": "signal",
+                        "name": "FD_TowerBaseSmokeDetected",
+                        "optional": true,
+                        "external": false,
+                        "inheritedFrom": null,
+                        "element": "Turbine::FireProtection::FireDetection::Variant1::FD_TowerBaseSmokeDetected"
+                      },
+                      {
+                        "direction": "required",
+                        "kind": "signal",
+                        "name": "FD_NacelleHeatAlarm",
+                        "optional": false,
+                        "external": false,
+                        "inheritedFrom": null,
+                        "element": "Turbine::FireProtection::FireDetection::Variant1::FD_NacelleHeatAlarm"
+                      },
+                      {
+                        "direction": "required",
+                        "kind": "signal",
+                        "name": "FD_DetectorHealth",
+                        "optional": false,
+                        "external": false,
+                        "inheritedFrom": null,
+                        "element": "Turbine::FireProtection::FireDetection::Variant1::FD_DetectorHealth"
+                      }
+                    ]
+                  }
+                },
+                "elements": {
+                  "signal": {
+                    "FS3_AgentPressure": {
+                      "id": "SIG-FS3-0001",
+                      "since": "1.0.0",
+                      "attributes": {
+                        "description": "Extinguishing agent cylinder pressure",
+                        "internalName": "FS3_AgentPressure",
+                        "internalPath": "Turbine/FireProtection/FireSuppression/Variant3/Cylinder/Pressure",
+                        "iecPath": "WNAC.FireSupprPres",
+                        "type": "Pressure",
+                        "unit": "bar",
+                        "resolution": 0.1,
+                        "range": {
+                          "min": 0.0,
+                          "max": 250.0
+                        },
+                        "timestamp": true,
+                        "quality": [
+                          "good",
+                          "invalid",
+                          "substituted"
+                        ],
+                        "sampleRateHz": 10,
+                        "timeoutMs": 500,
+                        "ipProtected": false,
+                        "recordedLocally": true
+                      },
+                      "trace": {
+                        "requirement": "REQ-FP-040",
+                        "test": "TC-FS3-001"
+                      }
+                    },
+                    "FS3_CylinderTemperature": {
+                      "id": "SIG-FS3-0002",
+                      "since": "1.1.0",
+                      "attributes": {
+                        "description": "Extinguishing agent cylinder temperature",
+                        "internalName": "FS3_CylinderTemperature",
+                        "internalPath": "Turbine/FireProtection/FireSuppression/Variant3/Cylinder/Temperature",
+                        "iecPath": "WNAC.FireSupprTmp",
+                        "type": "Temperature",
+                        "unit": "degC",
+                        "resolution": 0.5,
+                        "range": {
+                          "min": -40.0,
+                          "max": 80.0
+                        },
+                        "quality": [
+                          "good",
+                          "invalid"
+                        ],
+                        "sampleRateHz": 1,
+                        "timeoutMs": 5000,
+                        "recordedLocally": true,
+                        "timestamp": false,
+                        "ipProtected": false
+                      },
+                      "trace": {
+                        "requirement": "REQ-FP-041"
+                      }
+                    },
+                    "FS3_NacelleZoneArmed": {
+                      "id": "SIG-FS3-0003",
+                      "since": "1.0.0",
+                      "attributes": {
+                        "description": "Nacelle zone is armed for discharge",
+                        "internalName": "FS3_NacelleZoneArmed",
+                        "internalPath": "Turbine/FireProtection/FireSuppression/Variant3/Zone/Nacelle/Armed",
+                        "iecPath": "WNAC.FireSupprArmNac",
+                        "type": "Boolean",
+                        "unit": "none",
+                        "timestamp": true,
+                        "quality": [
+                          "good",
+                          "invalid"
+                        ],
+                        "sampleRateHz": 10,
+                        "timeoutMs": 500,
+                        "ipProtected": false,
+                        "recordedLocally": false
+                      },
+                      "trace": {
+                        "requirement": "REQ-FP-033",
+                        "test": "TC-FS3-003"
+                      }
+                    },
+                    "FS3_TowerBaseZoneArmed": {
+                      "id": "SIG-FS3-0004",
+                      "since": "1.0.0",
+                      "attributes": {
+                        "description": "Tower base zone is armed for discharge",
+                        "internalName": "FS3_TowerBaseZoneArmed",
+                        "internalPath": "Turbine/FireProtection/FireSuppression/Variant3/Zone/TowerBase/Armed",
+                        "iecPath": "WTOW.FireSupprArmTwr",
+                        "type": "Boolean",
+                        "unit": "none",
+                        "timestamp": true,
+                        "quality": [
+                          "good",
+                          "invalid"
+                        ],
+                        "sampleRateHz": 10,
+                        "timeoutMs": 500,
+                        "ipProtected": false,
+                        "recordedLocally": false
+                      },
+                      "trace": {
+                        "requirement": "REQ-FP-033",
+                        "test": "TC-FS3-004"
+                      }
+                    },
+                    "FS3_AgentPressureLowFlag": {
+                      "id": "SIG-FS3-0005",
+                      "since": "1.0.0",
+                      "attributes": {
+                        "description": "DEPRECATED: use alarm AgentPressureLowFault. Agent pressure below FS3_AgentPressureLowLimit",
+                        "internalName": "FS3_AgentPressureLowFlag",
+                        "internalPath": "Turbine/FireProtection/FireSuppression/Variant3/Cylinder/PressureLow",
+                        "type": "Boolean",
+                        "unit": "none",
+                        "quality": [
+                          "good",
+                          "invalid"
+                        ],
+                        "sampleRateHz": 1,
+                        "timeoutMs": 2000,
+                        "timestamp": false,
+                        "ipProtected": false,
+                        "recordedLocally": false
+                      },
+                      "trace": {
+                        "requirement": "REQ-FP-040"
+                      }
+                    }
+                  },
+                  "parameter": {
+                    "FS3_PreDischargeDelay": {
+                      "id": "PAR-FS3-0001",
+                      "since": "1.0.0",
+                      "attributes": {
+                        "description": "Delay between fire confirmation and agent release (evacuation time)",
+                        "internalName": "FS3_PreDischargeDelayPx",
+                        "type": "Duration",
+                        "unit": "s",
+                        "range": {
+                          "min": 0.0,
+                          "max": 60.0
+                        },
+                        "default": 30.0,
+                        "access": "RestrictedWrite",
+                        "persistent": true,
+                        "auditRequired": true,
+                        "activation": "immediate"
+                      },
+                      "trace": {
+                        "requirement": "REQ-FP-034",
+                        "hazard": "HAZ-FP-003"
+                      }
+                    },
+                    "FS3_DischargeDuration": {
+                      "id": "PAR-FS3-0002",
+                      "since": "1.0.0",
+                      "attributes": {
+                        "description": "Time the discharge valves stay open",
+                        "internalName": "FS3_DischargeDurationPx",
+                        "type": "Duration",
+                        "unit": "s",
+                        "range": {
+                          "min": 10.0,
+                          "max": 300.0
+                        },
+                        "default": 60.0,
+                        "access": "RestrictedWrite",
+                        "persistent": true,
+                        "auditRequired": true
+                      },
+                      "trace": {
+                        "requirement": "REQ-FP-035"
+                      }
+                    },
+                    "FS3_AgentPressureLowLimit": {
+                      "id": "PAR-FS3-0003",
+                      "since": "1.0.0",
+                      "attributes": {
+                        "description": "Cylinder pressure below which the system cannot discharge",
+                        "internalName": "FS3_AgentPressureLowLimitPx",
+                        "type": "Pressure",
+                        "unit": "bar",
+                        "range": {
+                          "min": 80.0,
+                          "max": 200.0
+                        },
+                        "default": 140.0,
+                        "access": "RestrictedWrite",
+                        "persistent": true,
+                        "auditRequired": true
+                      },
+                      "trace": {
+                        "requirement": "REQ-FP-040"
+                      }
+                    },
+                    "FS3_SignalInvalidDelay": {
+                      "id": "PAR-FS3-0004",
+                      "since": "1.0.0",
+                      "attributes": {
+                        "description": "Time a low pressure must persist before AgentPressureLowFault is raised",
+                        "internalName": "FS3_SignalInvalidDelayPx",
+                        "type": "Duration",
+                        "unit": "s",
+                        "range": {
+                          "min": 0.0,
+                          "max": 60.0
+                        },
+                        "default": 5.0,
+                        "access": "ReadOnly",
+                        "persistent": true,
+                        "auditRequired": false
+                      },
+                      "trace": {
+                        "requirement": "REQ-FP-040"
+                      }
+                    },
+                    "FS3_ConfirmationMode": {
+                      "id": "PAR-FS3-0005",
+                      "since": "1.0.0",
+                      "attributes": {
+                        "description": "Number of independent detectors required to confirm a fire",
+                        "internalName": "FS3_ConfirmationModePx",
+                        "type": "ConfirmationMode",
+                        "unit": "none",
+                        "default": "DualDetector",
+                        "access": "RestrictedWrite",
+                        "persistent": true,
+                        "auditRequired": true
+                      },
+                      "trace": {
+                        "requirement": "REQ-FP-036",
+                        "hazard": "HAZ-FP-003"
+                      }
+                    },
+                    "FS3_TowerBaseZoneEnabled": {
+                      "id": "PAR-FS3-0006",
+                      "since": "1.0.0",
+                      "attributes": {
+                        "description": "Include the tower base zone in the discharge",
+                        "internalName": "FS3_TowerBaseZoneEnabledPx",
+                        "type": "Boolean",
+                        "unit": "none",
+                        "default": true,
+                        "access": "RestrictedWrite",
+                        "persistent": true,
+                        "auditRequired": true
+                      },
+                      "trace": {
+                        "requirement": "REQ-FP-037"
+                      }
+                    }
+                  },
+                  "command": {
+                    "FS3_ManualDischarge": {
+                      "id": "CMD-FS3-0001",
+                      "since": "1.0.0",
+                      "attributes": {
+                        "description": "Manually release the extinguishing agent into a zone",
+                        "internalName": "FS3_ManualDischarge",
+                        "internalSource": "Turbine/FireProtection/FireSuppression/Variant3/ManualCommandCix",
+                        "internalPath": "Nacelle.Commands.FS3_ManualDischarge",
+                        "preconditions": "Cylinder pressure at or above FS3_AgentPressureLowLimit; not Fault or Discharged",
+                        "response": "Accepted or rejected with reason"
+                      },
+                      "trace": {
+                        "requirement": "REQ-FP-050",
+                        "hazard": "HAZ-FP-003",
+                        "test": "TC-FS3-010"
+                      }
+                    },
+                    "FS3_InhibitDischarge": {
+                      "id": "CMD-FS3-0002",
+                      "since": "1.0.0",
+                      "attributes": {
+                        "description": "Inhibit automatic discharge while personnel are in the nacelle",
+                        "internalName": "FS3_InhibitDischarge",
+                        "internalSource": "Turbine/FireProtection/FireSuppression/Variant3/ManualCommandCix",
+                        "internalPath": "Nacelle.Commands.FS3_InhibitDischarge",
+                        "preconditions": "State is Idle or Armed",
+                        "response": "Accepted or rejected with reason"
+                      },
+                      "trace": {
+                        "requirement": "REQ-FP-051",
+                        "test": "TC-FS3-011"
+                      }
+                    },
+                    "FS3_ReleaseInhibit": {
+                      "id": "CMD-FS3-0003",
+                      "since": "1.0.0",
+                      "attributes": {
+                        "description": "Remove the discharge inhibit",
+                        "internalName": "FS3_ReleaseInhibit",
+                        "internalSource": "Turbine/FireProtection/FireSuppression/Variant3/ManualCommandCix",
+                        "internalPath": "Nacelle.Commands.FS3_ReleaseInhibit",
+                        "preconditions": "State is Inhibited",
+                        "response": "Accepted or rejected with reason"
+                      },
+                      "trace": {
+                        "requirement": "REQ-FP-051",
+                        "test": "TC-FS3-012"
+                      }
+                    },
+                    "FS3_ResetFault": {
+                      "id": "CMD-FS3-0004",
+                      "since": "1.0.0",
+                      "attributes": {
+                        "description": "Reset a latched fault or return to Idle after the cylinder has been replaced",
+                        "internalName": "FS3_ResetFault",
+                        "internalSource": "Turbine/FireProtection/FireSuppression/Variant3/ManualCommandCix",
+                        "internalPath": "Nacelle.Commands.FS3_ResetFault",
+                        "preconditions": "State is Fault or Discharged; pressure at or above FS3_AgentPressureLowLimit",
+                        "response": "Accepted or rejected with reason"
+                      },
+                      "trace": {
+                        "requirement": "REQ-FP-052",
+                        "test": "TC-FS3-013"
+                      }
+                    }
+                  },
+                  "alarm": {
+                    "AgentPressureLowFault": {
+                      "id": "ALM-FS3-0001",
+                      "since": "1.0.0",
+                      "attributes": {
+                        "vmp-global-id": 5101,
+                        "vmp-classic-id": 5101,
+                        "uuid": "d57182a1-f020-4ffc-8fa6-d0efc801704c",
+                        "description": "This supervision checks that the extinguishing agent cylinder can still discharge. An alarm is activated if FS3_AgentPressure is below FS3_AgentPressureLowLimit for more than FS3_SignalInvalidDelay seconds.",
+                        "parameters": [
+                          "FS3_AgentPressureLowLimit",
+                          "FS3_SignalInvalidDelay"
+                        ],
+                        "signals": "FS3_AgentPressure",
+                        "initial-type": "alarm",
+                        "ack-type-required": "manual",
+                        "warning-timeout": "1 hour",
+                        "max-auto-count": 5,
+                        "max-auto-period": "1 hour",
+                        "stabilize-period": "1 minute",
+                        "iec-category": "forced-outage",
+                        "iec-optional-category": "fire",
+                        "trigger-time-trace": true,
+                        "paneltext": "Fire suppression agent pressure low",
+                        "logtext": "Fire Protection - Suppression Agent Pressure Low",
+                        "shutdown-type": "pause-slow",
+                        "engineering-system": "TCS_FireProtection"
+                      },
+                      "trace": {
+                        "requirement": "REQ-FP-042",
+                        "test": "TC-FS3-020"
+                      }
+                    }
+                  }
+                },
+                "children": [],
+                "component": {
+                  "name": "CFireSuppressionVariant3",
+                  "namespace": "Turbine::FireProtection::FireSuppression::Variant3::CFireSuppressionVariant3",
+                  "implements": "IFireSuppressionVariant3"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "connections": [
+    {
+      "signal": "Turbine::FireProtection::FireDetection::Variant1::FD_NacelleSmokeDetected",
+      "provider": "Turbine::FireProtection::FireDetection::Variant1::CFireDetectionVariant1",
+      "consumer": "Turbine::FireProtection::FireSuppression::Variant3::CFireSuppressionVariant3"
+    },
+    {
+      "signal": "Turbine::FireProtection::FireDetection::Variant1::FD_TowerBaseSmokeDetected",
+      "provider": "Turbine::FireProtection::FireDetection::Variant1::CFireDetectionVariant1",
+      "consumer": "Turbine::FireProtection::FireSuppression::Variant3::CFireSuppressionVariant3"
+    },
+    {
+      "signal": "Turbine::FireProtection::FireDetection::Variant1::FD_NacelleHeatAlarm",
+      "provider": "Turbine::FireProtection::FireDetection::Variant1::CFireDetectionVariant1",
+      "consumer": "Turbine::FireProtection::FireSuppression::Variant3::CFireSuppressionVariant3"
+    },
+    {
+      "signal": "Turbine::FireProtection::FireDetection::Variant1::FD_DetectorHealth",
+      "provider": "Turbine::FireProtection::FireDetection::Variant1::CFireDetectionVariant1",
+      "consumer": "Turbine::FireProtection::FireSuppression::Variant3::CFireSuppressionVariant3"
+    }
+  ]
+}

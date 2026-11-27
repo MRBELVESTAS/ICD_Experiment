@@ -1,0 +1,19 @@
+alarm "SuppressionDischarged" id="ALM-FS-0001" since="1.0.0" {
+    vmp-global-id 5100
+    vmp-classic-id 5100
+    uuid "3603bf16-53b5-4bd5-91ec-e3b7761b3057"
+    description "Extinguishing agent has been discharged. Alarm is active while FS_SuppressionState is Discharged."
+    signals "FS_SuppressionState"
+    initial-type "alarm"
+    ack-type-required "manual"
+    warning-timeout "1 hour"
+    stabilize-period "1 minute"
+    iec-category "forced-outage"
+    iec-optional-category "fire"
+    trigger-time-trace #true
+    paneltext "Fire suppression discharged"
+    logtext "Fire Protection - Suppression Discharged"
+    shutdown-type "emergency-stop"
+    engineering-system "TCS_FireProtection"
+    trace requirement="REQ-FP-032"
+}

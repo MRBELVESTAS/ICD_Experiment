@@ -1,0 +1,16 @@
+flowchart LR
+subgraph Turbine["Turbine"]
+  subgraph Turbine__FireProtection["FireProtection"]
+    subgraph Turbine__FireProtection__FireDetection["FireDetection"]
+      subgraph Turbine__FireProtection__FireDetection__Variant1["Variant1"]
+        Turbine__FireProtection__FireDetection__Variant1__CFireDetectionVariant1["CFireDetectionVariant1"]
+      end
+    end
+    subgraph Turbine__FireProtection__FireSuppression["FireSuppression"]
+      subgraph Turbine__FireProtection__FireSuppression__Variant3["Variant3"]
+        Turbine__FireProtection__FireSuppression__Variant3__CFireSuppressionVariant3["CFireSuppressionVariant3"]
+      end
+    end
+  end
+end
+  Turbine__FireProtection__FireDetection__Variant1__CFireDetectionVariant1 -->|"FD_DetectorHealth, FD_NacelleHeatAlarm, FD_NacelleSmokeDetected, FD_TowerBaseSmokeDetected"| Turbine__FireProtection__FireSuppression__Variant3__CFireSuppressionVariant3

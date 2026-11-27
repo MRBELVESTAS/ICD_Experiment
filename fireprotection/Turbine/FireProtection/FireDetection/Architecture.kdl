@@ -1,0 +1,4 @@
+node "FireDetection" kind="function" version="1.0.0" {
+    description "Smoke, heat and detector-health monitoring of the fire zones"
+    include "Variant1/Architecture.kdl"
+}

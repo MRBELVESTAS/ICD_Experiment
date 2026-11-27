@@ -1,0 +1,17 @@
+// Who may use what. Roles are enforced by the generated command handlers and recorded for audit.
+security {
+    profile "IEC62443-3-3 SL2"
+    role "FireOfficer"
+    role "ServiceTechnician"
+    role "RemoteOperator"
+
+    authorize command="FS3_ManualDischarge"  roles="FireOfficer,ServiceTechnician"  audit=#true
+    authorize command="FS3_InhibitDischarge" roles="ServiceTechnician"              audit=#true
+    authorize command="FS3_ReleaseInhibit"   roles="ServiceTechnician"              audit=#true
+    authorize command="FS3_ResetFault"       roles="FireOfficer,ServiceTechnician,RemoteOperator" audit=#true
+    authorize parameter="FS3_PreDischargeDelay"       write="FireOfficer"
+    authorize parameter="FS3_DischargeDuration"       write="FireOfficer"
+    authorize parameter="FS3_AgentPressureLowLimit"   write="FireOfficer"
+    authorize parameter="FS3_ConfirmationMode"        write="FireOfficer"
+    authorize parameter="FS3_TowerBaseZoneEnabled"    write="FireOfficer"
+}

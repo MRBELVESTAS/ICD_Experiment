@@ -1,0 +1,8 @@
+node "FireSuppression" kind="function" version="1.0.0" {
+    description "Extinguishing agent discharge; variant-neutral contract in this folder, variants below"
+    include "Variants.kdl"
+    include "Interface.kdl"
+    include "Signals.kdl"
+    include "Alarms.kdl"
+    include "Variant3/Architecture.kdl"
+}

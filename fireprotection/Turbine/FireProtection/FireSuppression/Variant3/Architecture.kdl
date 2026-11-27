@@ -1,0 +1,16 @@
+node "Variant3" kind="variant" version="1.1.0" {
+    description "Clean-agent cylinder system with nacelle and tower base zones, dual detector confirmation"
+    component "CFireSuppressionVariant3" {
+        implements "IFireSuppressionVariant3"
+        behavior "SuppressionControl"
+        cycleMs 100
+    }
+    include "Interface.kdl"
+    include "Signals.kdl"
+    include "Parameters.kdl"
+    include "Commands.kdl"
+    include "Alarms.kdl"
+    include "Behavior.kdl"
+    include "Security.kdl"
+    include "Versioning.kdl"
+}
