@@ -310,8 +310,12 @@ class Model:
             elif kind == 'interface':
                 self._add_interface(node, n, where)
             elif kind == 'statemachine':
+                if n.args[0] in node.statemachines:
+                    self.issue('error', 'DUP004', where, f'statemachine "{n.args[0]}" is defined twice in {node.ns}')
                 node.statemachines[n.args[0]] = self._statemachine(n)
             elif kind == 'supervision':
+                if n.args[0] in node.supervisions:
+                    self.issue('error', 'DUP004', where, f'supervision "{n.args[0]}" is defined twice in {node.ns}')
                 node.supervisions[n.args[0]] = {**n.properties, 'trace': self._trace(n)}
             elif kind == 'variant-point':
                 node.variant_points[n.args[0]] = self._variant_point(n)

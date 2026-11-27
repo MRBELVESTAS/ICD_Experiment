@@ -56,13 +56,19 @@ class Scope:
 
     @classmethod
     def for_node(cls, model: Model, node: Node) -> 'Scope':
-        return cls(model, node, None)
+        sc = cls(model, node, None)
+        # required EXTERNAL inputs of the node's interfaces are not elements: without this an abstract machine cannot read them
+        sc.externals = {it.name: 'signal' for i in node.interfaces.values() for it in model.effective_items(i)
+                        if it.external and it.direction == 'required'}
+        return sc
+
+    externals: dict = {}
 
     def kind_of(self, name: str) -> str | None:
         if self.symbols is not None:
             return self.symbols.get(name)
         hit = self.model.find_symbol(self.node, name)
-        return hit.kind if hit else None
+        return hit.kind if hit else self.externals.get(name)
 
     def read(self, name: str) -> str:
         """C++ expression that reads a signal or parameter; a group member is read from the group the DAO carries."""

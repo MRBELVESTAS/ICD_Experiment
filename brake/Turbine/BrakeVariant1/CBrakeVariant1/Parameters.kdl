@@ -3,7 +3,7 @@
 
 parameter "BrakeReleasePressureMinLimit" id="PAR-BRV1-0001" since="1.0.0" {
     description "Minimum brake accumulator pressure required to release the brake manually (IsManualReleaseRequested)."
-    internalName "Turbine/BrakeVariant1/BrakeReleasePressureMinLimitPx"
+    internalName "BrakeReleasePressureMinLimitPx"
     type "Pressure"
     unit "bar"
     default 0.0  // no single default: PMX relation TurbineType sets it per turbine type (45..130 bar); 0.0 is a placeholder
@@ -15,7 +15,7 @@ parameter "BrakeReleasePressureMinLimit" id="PAR-BRV1-0001" since="1.0.0" {
 
 parameter "BrakeAccDrainingPressLimit" id="PAR-BRV1-0002" since="1.0.0" {
     description "Brake pressure limit used while draining the brake accumulator (BrakeCtrl DrainAccPress state)."
-    internalName "Turbine/BrakeVariant1/BrakeAccDrainingPressLimitPx"
+    internalName "BrakeAccDrainingPressLimitPx"
     type "Pressure"
     unit "bar"
     default 0.0  // no single default: PMX relation TurbineType sets it per turbine type (60..189 bar); 0.0 is a placeholder
@@ -27,7 +27,7 @@ parameter "BrakeAccDrainingPressLimit" id="PAR-BRV1-0002" since="1.0.0" {
 
 parameter "BrakeSupplyValvePressAppliedLimit" id="PAR-BRV1-0003" since="1.0.0" {
     description "Brake pressure limit for the supply valve control when the brake is applied (valve closes above the limit + hysteresis)."
-    internalName "Turbine/BrakeVariant1/BrakeSupplyValvePressAppliedLimitPx"
+    internalName "BrakeSupplyValvePressAppliedLimitPx"
     type "Pressure"
     unit "bar"
     default 0.0  // no single default: PMX relation TurbineType sets it per turbine type (54..148 bar); 0.0 is a placeholder
@@ -39,7 +39,7 @@ parameter "BrakeSupplyValvePressAppliedLimit" id="PAR-BRV1-0003" since="1.0.0" {
 
 parameter "BrakeSupplyValvePressReleasedLimit" id="PAR-BRV1-0004" since="1.0.0" {
     description "Brake pressure limit for the supply valve control when the brake is released (valve opens below the limit - hysteresis)."
-    internalName "Turbine/BrakeVariant1/BrakeSupplyValvePressReleasedLimitPx"
+    internalName "BrakeSupplyValvePressReleasedLimitPx"
     type "Pressure"
     unit "bar"
     default 0.0  // no single default: PMX relation TurbineType sets it per turbine type (62..188 bar); 0.0 is a placeholder
@@ -51,7 +51,7 @@ parameter "BrakeSupplyValvePressReleasedLimit" id="PAR-BRV1-0004" since="1.0.0" 
 
 parameter "BrakeSupplyValvePressHyst" id="PAR-BRV1-0005" since="1.0.0" {
     description "Pressure hysteresis of the brake supply valve pressure limits."
-    internalName "Turbine/BrakeVariant1/BrakeSupplyValvePressHystPx"
+    internalName "BrakeSupplyValvePressHystPx"
     type "Pressure"
     unit "bar"
     default 1.0  // runtime: PMX TargetParameters.BrakeSupplyValvePressHystPx ConstValue=1 bar (bar)
@@ -63,7 +63,7 @@ parameter "BrakeSupplyValvePressHyst" id="PAR-BRV1-0005" since="1.0.0" {
 
 parameter "AccumulatorPressureLimitBrakeReleased" id="PAR-BRV1-0006" since="1.0.0" {
     description "Brake accumulator pressure limit for reporting the BrakeAccumulatorPressLow warning, and the BrakeAccumulatorPressLowManInNacelle alarm, when the brake is released."
-    internalName "Turbine/BrakeVariant1/AccumulatorPressureLimitBrakeReleasedPx"
+    internalName "AccumulatorPressureLimitBrakeReleasedPx"
     type "Pressure"
     unit "bar"
     default 0.0  // no single default: PMX relation TurbineType sets it per turbine type (53..170 bar); 0.0 is a placeholder
@@ -75,7 +75,7 @@ parameter "AccumulatorPressureLimitBrakeReleased" id="PAR-BRV1-0006" since="1.0.
 
 parameter "AccumulatorPressureLimitBrakeApplied" id="PAR-BRV1-0007" since="1.0.0" {
     description "Brake accumulator pressure limit for reporting the BrakeAccumulatorPressLow warning, and the BrakeAccumulatorPressLowManInNacelle alarm, when the brake is applied."
-    internalName "Turbine/BrakeVariant1/AccumulatorPressureLimitBrakeAppliedPx"
+    internalName "AccumulatorPressureLimitBrakeAppliedPx"
     type "Pressure"
     unit "bar"
     default 0.0  // no single default: PMX relation TurbineType sets it per turbine type (45..140 bar); 0.0 is a placeholder
@@ -87,7 +87,7 @@ parameter "AccumulatorPressureLimitBrakeApplied" id="PAR-BRV1-0007" since="1.0.0
 
 parameter "AccumulatorPressureHyst" id="PAR-BRV1-0008" since="1.0.0" {
     description "Hysterisis pressure value for the parameters AccumulatorPressureLimitBrakeReleased and AccumulatorPressureLimitBrakeApplied."
-    internalName "Turbine/BrakeVariant1/AccumulatorPressureHystPx"
+    internalName "AccumulatorPressureHystPx"
     type "Pressure"
     unit "bar"
     default 2.0  // runtime: PMX TargetParameters.AccumulatorPressureHystPx ConstValue=2 bar (bar)
@@ -99,7 +99,7 @@ parameter "AccumulatorPressureHyst" id="PAR-BRV1-0008" since="1.0.0" {
 
 parameter "ThermistorPressureLimit" id="PAR-BRV1-0009" since="1.0.0" {
     description "The brake pressure limit used when monitoring brake temperature (brake thermistor)."
-    internalName "Turbine/BrakeVariant1/ThermistorPressureLimitPx"
+    internalName "ThermistorPressureLimitPx"
     type "Pressure"
     unit "bar"
     default 3.0  // runtime: PMX TargetParameters.ThermistorPressureLimitPx ConstValue=3 bar (bar)
@@ -111,7 +111,7 @@ parameter "ThermistorPressureLimit" id="PAR-BRV1-0009" since="1.0.0" {
 
 parameter "BrakeAccumulatorPressureMaxLimit" id="PAR-BRV1-0010" since="1.0.0" {
     description "The brake accumulator pressure limit when monitoring the BrakeAccumulatorPressTooHigh alarm."
-    internalName "Turbine/BrakeVariant1/BrakeAccumulatorPressureMaxLimitPx"
+    internalName "BrakeAccumulatorPressureMaxLimitPx"
     type "Pressure"
     unit "bar"
     default 0.0  // no single default: PMX relation TurbineType sets it per turbine type (70..200 bar); 0.0 is a placeholder
@@ -123,7 +123,7 @@ parameter "BrakeAccumulatorPressureMaxLimit" id="PAR-BRV1-0010" since="1.0.0" {
 
 parameter "BrakeAccumulatorPressureMaxLimitHyst" id="PAR-BRV1-0011" since="1.0.0" {
     description "Pressure hysteresis for the accumulator brake pressure limit when monitoring BrakeAccumulatorPressTooHigh alarm."
-    internalName "Turbine/BrakeVariant1/BrakeAccumulatorPressureMaxLimitHystPx"
+    internalName "BrakeAccumulatorPressureMaxLimitHystPx"
     type "Pressure"
     unit "bar"
     default 2.0  // runtime: PMX TargetParameters.BrakeAccumulatorPressureMaxLimitHystPx ConstValue=2 bar (bar)
@@ -135,7 +135,7 @@ parameter "BrakeAccumulatorPressureMaxLimitHyst" id="PAR-BRV1-0011" since="1.0.0
 
 parameter "BrakeAccumulatorFlowRequest" id="PAR-BRV1-0012" since="1.0.0" {
     description "Minimum flow requested from the hydraulic station while the supply valve is opened to charge the brake accumulator."
-    internalName "Turbine/BrakeVariant1/BrakeAccumulatorFlowRequestPx"
+    internalName "BrakeAccumulatorFlowRequestPx"
     type "VolumeFlowRate"
     unit "L/min"
     default 20.0  // runtime: PMX TargetParameters.BrakeAccumulatorFlowRequestPx ConstValue=20 liter per minute (L/min)
@@ -147,7 +147,7 @@ parameter "BrakeAccumulatorFlowRequest" id="PAR-BRV1-0012" since="1.0.0" {
 
 parameter "BrakePressureHigh" id="PAR-BRV1-0013" since="1.0.0" {
     description "The brake pressure limit when monitoring the BrakePressureTooHigh warning."
-    internalName "Turbine/BrakeVariant1/BrakePressureHighPx"
+    internalName "BrakePressureHighPx"
     type "Pressure"
     unit "bar"
     default 0.0  // no single default: PMX relation TurbineType sets it per turbine type (65..165 bar); 0.0 is a placeholder
@@ -159,7 +159,7 @@ parameter "BrakePressureHigh" id="PAR-BRV1-0013" since="1.0.0" {
 
 parameter "BrakePressureHighHyst" id="PAR-BRV1-0014" since="1.0.0" {
     description "Pressure hysteresis for the brake pressure limit when monitoring BrakePressureTooHigh warning."
-    internalName "Turbine/BrakeVariant1/BrakePressureHighHystPx"
+    internalName "BrakePressureHighHystPx"
     type "Pressure"
     unit "bar"
     default 3.0  // runtime: PMX TargetParameters.BrakePressureHighHystPx ConstValue=3 bar (bar)
@@ -171,7 +171,7 @@ parameter "BrakePressureHighHyst" id="PAR-BRV1-0014" since="1.0.0" {
 
 parameter "BrakePressureSupervisionTime" id="PAR-BRV1-0015" since="1.0.0" {
     description "Time the brake pressure must exceed BrakePressureHigh before the high-pressure condition monitor reports."
-    internalName "Turbine/BrakeVariant1/BrakePressureSupervisionTimePx"
+    internalName "BrakePressureSupervisionTimePx"
     type "Duration"
     unit "s"
     default 1.0  // runtime: PMX TargetParameters.BrakePressureSupervisionTimePx ConstValue=1 second (s)
@@ -183,7 +183,7 @@ parameter "BrakePressureSupervisionTime" id="PAR-BRV1-0015" since="1.0.0" {
 
 parameter "PressureSupervisionTime" id="PAR-BRV1-0016" since="1.0.0" {
     description "Pressure must be detected for this time interval before the warning is reported."
-    internalName "Turbine/BrakeVariant1/PressureSupervisionTimePx"
+    internalName "PressureSupervisionTimePx"
     type "Duration"
     unit "s"
     default 1.0  // runtime: PMX TargetParameters.PressureSupervisionTimePx ConstValue=1 second (s)
@@ -195,7 +195,7 @@ parameter "PressureSupervisionTime" id="PAR-BRV1-0016" since="1.0.0" {
 
 parameter "BrakeStateSettleTime" id="PAR-BRV1-0017" since="1.0.0" {
     description "Time the brake state must be stable before the low accumulator pressure supervision evaluates it."
-    internalName "Turbine/BrakeVariant1/BrakeStateSettleTimePx"
+    internalName "BrakeStateSettleTimePx"
     type "Duration"
     unit "s"
     default 5.0  // runtime: PMX TargetParameters.BrakeStateSettleTimePx ConstValue=5 second (s)
@@ -207,7 +207,7 @@ parameter "BrakeStateSettleTime" id="PAR-BRV1-0017" since="1.0.0" {
 
 parameter "BrakeThermistorTwoSignalsInstalled" id="PAR-BRV1-0018" since="1.0.0" {
     description "True if the brake has two thermistor signals (BrakeThermistor1Ok/2Ok) instead of one (BrakeThermistorOK)."
-    internalName "Turbine/BrakeVariant1/BrakeThermistorTwoSignalsInstalledPx"
+    internalName "BrakeThermistorTwoSignalsInstalledPx"
     type "Boolean"
     unit "none"
     default #false  // no single default: PMX relation 'BrakeThermistorTwoSignalsInstalled' sets it from BrakeThermistorTwoSignalsInstalled
@@ -219,7 +219,7 @@ parameter "BrakeThermistorTwoSignalsInstalled" id="PAR-BRV1-0018" since="1.0.0" 
 
 parameter "BrakeWearIndicatorTwoSignalsInstalled" id="PAR-BRV1-0019" since="1.0.0" {
     description "True if the brake has two wear indicator signals (BrakeWearIndicator1Ok/2Ok) instead of one (BrakeWearIndicatorOK)."
-    internalName "Turbine/BrakeVariant1/BrakeWearIndicatorTwoSignalsInstalledPx"
+    internalName "BrakeWearIndicatorTwoSignalsInstalledPx"
     type "Boolean"
     unit "none"
     default #false  // no single default: PMX relation 'BrakeWearIndicatorTwoSignalsInstalled' sets it from BrakeWearIndicatorConnection
@@ -231,7 +231,7 @@ parameter "BrakeWearIndicatorTwoSignalsInstalled" id="PAR-BRV1-0019" since="1.0.
 
 parameter "BrakeValvesCBFeedbackInstalled" id="PAR-BRV1-0020" since="1.0.0" {
     description "True if circuit-breaker feedback of the brake valves is installed (BrakeApplyValve1/2CBOk, BrakeDrainValveCBOk)."
-    internalName "Turbine/BrakeVariant1/BrakeValvesCBFeedbackInstalledPx"
+    internalName "BrakeValvesCBFeedbackInstalledPx"
     type "Boolean"
     unit "none"
     default #false  // no single default: PMX relation 'BrakeValvesCBFeedbackInstalled' sets it from BrakeValvesCBFeedbackInstalled
@@ -243,7 +243,7 @@ parameter "BrakeValvesCBFeedbackInstalled" id="PAR-BRV1-0020" since="1.0.0" {
 
 parameter "BrakeFeedbackAppliedPress" id="PAR-BRV1-0021" since="1.0.0" {
     description "Brake pressure above which (plus hysteresis) the brake is regarded as applied."
-    internalName "Turbine/BrakeVariant1/BrakeFeedbackAppliedPressPx"
+    internalName "BrakeFeedbackAppliedPressPx"
     type "Pressure"
     unit "bar"
     default 0.0  // no single default: PMX relation TurbineType sets it per turbine type (45..140 bar); 0.0 is a placeholder
@@ -255,7 +255,7 @@ parameter "BrakeFeedbackAppliedPress" id="PAR-BRV1-0021" since="1.0.0" {
 
 parameter "BrakeFeedbackAppliedPressHyst" id="PAR-BRV1-0022" since="1.0.0" {
     description "Hysteresis of the applied-brake pressure limit."
-    internalName "Turbine/BrakeVariant1/BrakeFeedbackAppliedPressHystPx"
+    internalName "BrakeFeedbackAppliedPressHystPx"
     type "Pressure"
     unit "bar"
     default 3.0  // runtime: PMX TargetParameters.BrakeFeedbackAppliedPressHystPx ConstValue=3.0 bar (bar)
@@ -267,7 +267,7 @@ parameter "BrakeFeedbackAppliedPressHyst" id="PAR-BRV1-0022" since="1.0.0" {
 
 parameter "BrakeFeedbackReleasedPress" id="PAR-BRV1-0023" since="1.0.0" {
     description "Brake pressure below which (minus hysteresis) the brake is regarded as released."
-    internalName "Turbine/BrakeVariant1/BrakeFeedbackReleasedPressPx"
+    internalName "BrakeFeedbackReleasedPressPx"
     type "Pressure"
     unit "bar"
     default 1.7  // runtime: PMX TargetParameters.BrakeFeedbackReleasedPressPx ConstValue=1.7 bar (bar)
@@ -279,7 +279,7 @@ parameter "BrakeFeedbackReleasedPress" id="PAR-BRV1-0023" since="1.0.0" {
 
 parameter "BrakeFeedbackReleasedPressHyst" id="PAR-BRV1-0024" since="1.0.0" {
     description "Hysteresis of the released-brake pressure limit."
-    internalName "Turbine/BrakeVariant1/BrakeFeedbackReleasedPressHystPx"
+    internalName "BrakeFeedbackReleasedPressHystPx"
     type "Pressure"
     unit "bar"
     default 0.2  // runtime: PMX TargetParameters.BrakeFeedbackReleasedPressHystPx ConstValue=0.2 bar (bar)
@@ -291,7 +291,7 @@ parameter "BrakeFeedbackReleasedPressHyst" id="PAR-BRV1-0024" since="1.0.0" {
 
 parameter "BrakeLeakageBrakeReleaseStableTime" id="PAR-BRV1-0025" since="1.0.0" {
     description "Time the brake must have been released before supply valve activations are counted for the leakage supervision."
-    internalName "Turbine/BrakeVariant1/BrakeLeakageBrakeReleaseStableTimePx"
+    internalName "BrakeLeakageBrakeReleaseStableTimePx"
     type "Duration"
     unit "s"
     default 60.0  // runtime: PMX TargetParameters.BrakeLeakageBrakeReleaseStableTimePx ConstValue=60 second (s)
@@ -303,7 +303,7 @@ parameter "BrakeLeakageBrakeReleaseStableTime" id="PAR-BRV1-0025" since="1.0.0" 
 
 parameter "BrakeLeakageSlidingWindowTime" id="PAR-BRV1-0026" since="1.0.0" {
     description "The sliding window time for calculating number of activation of brake supply valve."
-    internalName "Turbine/BrakeVariant1/BrakeLeakageSlidingWindowTimePx"
+    internalName "BrakeLeakageSlidingWindowTimePx"
     type "Duration"
     unit "s"
     default 3600.0  // runtime: PMX TargetParameters.BrakeLeakageSlidingWindowTimePx ConstValue=3600 second (s)
@@ -315,7 +315,7 @@ parameter "BrakeLeakageSlidingWindowTime" id="PAR-BRV1-0026" since="1.0.0" {
 
 parameter "BrakeLeakageSlidingWindowBinTime" id="PAR-BRV1-0027" since="1.0.0" {
     description "Bin size of the sliding window that counts brake supply valve activations."
-    internalName "Turbine/BrakeVariant1/BrakeLeakageSlidingWindowBinTimePx"
+    internalName "BrakeLeakageSlidingWindowBinTimePx"
     type "Duration"
     unit "s"
     default 60.0  // runtime: PMX TargetParameters.BrakeLeakageSlidingWindowBinTimePx ConstValue=60 second (s)
@@ -327,7 +327,7 @@ parameter "BrakeLeakageSlidingWindowBinTime" id="PAR-BRV1-0027" since="1.0.0" {
 
 parameter "BrakeLeakageLevel1" id="PAR-BRV1-0028" since="1.0.0" {
     description "Number of opening of brake supply valve within a sliding window level 1 (warning limit)."
-    internalName "Turbine/BrakeVariant1/BrakeLeakageLevel1Px"
+    internalName "BrakeLeakageLevel1Px"
     type "Natural"
     unit "none"
     default 50  // runtime: PMX TargetParameters.BrakeLeakageLevel1Px ConstValue=50
@@ -339,7 +339,7 @@ parameter "BrakeLeakageLevel1" id="PAR-BRV1-0028" since="1.0.0" {
 
 parameter "BrakeLeakageLevel1Hyst" id="PAR-BRV1-0029" since="1.0.0" {
     description "Number of opening of brake supply valve hysteresis level 1."
-    internalName "Turbine/BrakeVariant1/BrakeLeakageLevel1HystPx"
+    internalName "BrakeLeakageLevel1HystPx"
     type "Natural"
     unit "none"
     default 1  // runtime: PMX TargetParameters.BrakeLeakageLevel1HystPx ConstValue=1
@@ -351,7 +351,7 @@ parameter "BrakeLeakageLevel1Hyst" id="PAR-BRV1-0029" since="1.0.0" {
 
 parameter "BrakeLeakageLevel2" id="PAR-BRV1-0030" since="1.0.0" {
     description "Number of opening of brake supply valve within a sliding window level 2 (alarm limit)."
-    internalName "Turbine/BrakeVariant1/BrakeLeakageLevel2Px"
+    internalName "BrakeLeakageLevel2Px"
     type "Natural"
     unit "none"
     default 60  // runtime: PMX TargetParameters.BrakeLeakageLevel2Px ConstValue=60
@@ -363,7 +363,7 @@ parameter "BrakeLeakageLevel2" id="PAR-BRV1-0030" since="1.0.0" {
 
 parameter "BrakeLeakageLevel2Hyst" id="PAR-BRV1-0031" since="1.0.0" {
     description "Number of opening of brake supply valve hysteresis level 2."
-    internalName "Turbine/BrakeVariant1/BrakeLeakageLevel2HystPx"
+    internalName "BrakeLeakageLevel2HystPx"
     type "Natural"
     unit "none"
     default 30  // runtime: PMX TargetParameters.BrakeLeakageLevel2HystPx ConstValue=30
@@ -375,7 +375,7 @@ parameter "BrakeLeakageLevel2Hyst" id="PAR-BRV1-0031" since="1.0.0" {
 
 parameter "BrakeValveSupervisionEnabled" id="PAR-BRV1-0032" since="1.0.0" {
     description "True if the safety system reports valve faults (BrakeApplyValve1/2Faulty, BrakeDrainValveFaulty) and the valve supervisions are active."
-    internalName "Turbine/BrakeVariant1/BrakeValveSupervisionEnabledPx"
+    internalName "BrakeValveSupervisionEnabledPx"
     type "Boolean"
     unit "none"
     default #false  // no single default: PMX relation 'BrakeValveSupervisionEnabled' sets it from SafetyHardware
@@ -387,7 +387,7 @@ parameter "BrakeValveSupervisionEnabled" id="PAR-BRV1-0032" since="1.0.0" {
 
 parameter "BrakeReleasedToggleCount" id="PAR-BRV1-0033" since="1.0.0" {
     description "Limit for the amount of times the brake is allowed to leave the released state"
-    internalName "Turbine/BrakeVariant1/BrakeReleasedToggleCountPx"
+    internalName "BrakeReleasedToggleCountPx"
     type "Natural"
     unit "none"
     default 2  // runtime: PMX TargetParameters.BrakeReleasedToggleCountPx ConstValue=2
@@ -399,7 +399,7 @@ parameter "BrakeReleasedToggleCount" id="PAR-BRV1-0033" since="1.0.0" {
 
 parameter "BrakeReleasedToggleCountTime" id="PAR-BRV1-0034" since="1.0.0" {
     description "Size of the sliding time window for measuring the toggle count"
-    internalName "Turbine/BrakeVariant1/BrakeReleasedToggleCountTimePx"
+    internalName "BrakeReleasedToggleCountTimePx"
     type "Duration"
     unit "s"
     default 60.0  // runtime: PMX TargetParameters.BrakeReleasedToggleCountTimePx ConstValue=60 second (s)
@@ -411,7 +411,7 @@ parameter "BrakeReleasedToggleCountTime" id="PAR-BRV1-0034" since="1.0.0" {
 
 parameter "BrakeAppliedToggleCount" id="PAR-BRV1-0035" since="1.0.0" {
     description "Limit for the amount of times the brake is allowed to leave the applied state"
-    internalName "Turbine/BrakeVariant1/BrakeAppliedToggleCountPx"
+    internalName "BrakeAppliedToggleCountPx"
     type "Natural"
     unit "none"
     default 5  // runtime: PMX TargetParameters.BrakeAppliedToggleCountPx ConstValue=5
@@ -423,7 +423,7 @@ parameter "BrakeAppliedToggleCount" id="PAR-BRV1-0035" since="1.0.0" {
 
 parameter "BrakeAppliedToggleCountTime" id="PAR-BRV1-0036" since="1.0.0" {
     description "Size of the sliding time window for measuring the toggle count"
-    internalName "Turbine/BrakeVariant1/BrakeAppliedToggleCountTimePx"
+    internalName "BrakeAppliedToggleCountTimePx"
     type "Duration"
     unit "s"
     default 60.0  // runtime: PMX TargetParameters.BrakeAppliedToggleCountTimePx ConstValue=60 second (s)
@@ -435,7 +435,7 @@ parameter "BrakeAppliedToggleCountTime" id="PAR-BRV1-0036" since="1.0.0" {
 
 parameter "BrakeReleasePressStableTime" id="PAR-BRV1-0037" since="1.0.0" {
     description "Time before supervisiong break release feedback"
-    internalName "Turbine/BrakeVariant1/BrakeReleasePressStableTimePx"
+    internalName "BrakeReleasePressStableTimePx"
     type "Duration"
     unit "s"
     default 8.0  // runtime: PMX TargetParameters.BrakeReleasePressStableTimePx ConstValue=8 second (s)
@@ -447,7 +447,7 @@ parameter "BrakeReleasePressStableTime" id="PAR-BRV1-0037" since="1.0.0" {
 
 parameter "BrakeApplyPressStableTime" id="PAR-BRV1-0038" since="1.0.0" {
     description "Time before supervisiong break apply feedback"
-    internalName "Turbine/BrakeVariant1/BrakeApplyPressStableTimePx"
+    internalName "BrakeApplyPressStableTimePx"
     type "Duration"
     unit "s"
     default 3.0  // runtime: PMX TargetParameters.BrakeApplyPressStableTimePx ConstValue=3 second (s)
@@ -459,7 +459,7 @@ parameter "BrakeApplyPressStableTime" id="PAR-BRV1-0038" since="1.0.0" {
 
 parameter "BrakeFeedbackErrorStableTime" id="PAR-BRV1-0039" since="1.0.0" {
     description "Time before reporting brake feedback error"
-    internalName "Turbine/BrakeVariant1/BrakeFeedbackErrorStableTimePx"
+    internalName "BrakeFeedbackErrorStableTimePx"
     type "Duration"
     unit "s"
     default 3.0  // runtime: PMX TargetParameters.BrakeFeedbackErrorStableTimePx ConstValue=3 second (s)
@@ -471,7 +471,7 @@ parameter "BrakeFeedbackErrorStableTime" id="PAR-BRV1-0039" since="1.0.0" {
 
 parameter "BrakeSupplyValvePressStableTime" id="PAR-BRV1-0040" since="1.0.0" {
     description "Time the brake pressure must be stable before the supply valve control changes state."
-    internalName "Turbine/BrakeVariant1/BrakeSupplyValvePressStableTimePx"
+    internalName "BrakeSupplyValvePressStableTimePx"
     type "Duration"
     unit "s"
     default 1.0  // runtime: PMX TargetParameters.BrakeSupplyValvePressStableTimePx ConstValue=1 second (s)
@@ -483,7 +483,7 @@ parameter "BrakeSupplyValvePressStableTime" id="PAR-BRV1-0040" since="1.0.0" {
 
 parameter "BrakeAccDrainingSlidingWindowBinTime" id="PAR-BRV1-0041" since="1.0.0" {
     description "Bin size of the sliding window that counts brake accumulator draining activations."
-    internalName "Turbine/BrakeVariant1/BrakeAccDrainingSlidingWindowBinTimePx"
+    internalName "BrakeAccDrainingSlidingWindowBinTimePx"
     type "Duration"
     unit "s"
     default 60.0  // runtime: PMX TargetParameters.BrakeAccDrainingSlidingWindowBinTimePx ConstValue=60 second (s)
@@ -495,7 +495,7 @@ parameter "BrakeAccDrainingSlidingWindowBinTime" id="PAR-BRV1-0041" since="1.0.0
 
 parameter "BrakeAccDrainingMaxActivationTime" id="PAR-BRV1-0042" since="1.0.0" {
     description "Size of the sliding time window for counting the number of brake accumulator draining activation."
-    internalName "Turbine/BrakeVariant1/BrakeAccDrainingMaxActivationTimePx"
+    internalName "BrakeAccDrainingMaxActivationTimePx"
     type "Duration"
     unit "s"
     default 360.0  // runtime: PMX TargetParameters.BrakeAccDrainingMaxActivationTimePx ConstValue=360 second (s)
@@ -507,7 +507,7 @@ parameter "BrakeAccDrainingMaxActivationTime" id="PAR-BRV1-0042" since="1.0.0" {
 
 parameter "BrakeAccDrainingBrakeReleaseStableTime" id="PAR-BRV1-0043" since="1.0.0" {
     description "Time the brake must have been released before accumulator draining may be activated."
-    internalName "Turbine/BrakeVariant1/BrakeAccDrainingBrakeReleaseStableTimePx"
+    internalName "BrakeAccDrainingBrakeReleaseStableTimePx"
     type "Duration"
     unit "s"
     default 60.0  // runtime: PMX TargetParameters.BrakeAccDrainingBrakeReleaseStableTimePx ConstValue=60 second (s)
@@ -519,7 +519,7 @@ parameter "BrakeAccDrainingBrakeReleaseStableTime" id="PAR-BRV1-0043" since="1.0
 
 parameter "BrakeAccDrainingMaxCount" id="PAR-BRV1-0044" since="1.0.0" {
     description "Limit for the amaount of times the brake accumulator is allowed to drain before the warning is reported."
-    internalName "Turbine/BrakeVariant1/BrakeAccDrainingMaxCountPx"
+    internalName "BrakeAccDrainingMaxCountPx"
     type "Natural"
     unit "none"
     default 3  // runtime: PMX TargetParameters.BrakeAccDrainingMaxCountPx ConstValue=3
@@ -531,7 +531,7 @@ parameter "BrakeAccDrainingMaxCount" id="PAR-BRV1-0044" since="1.0.0" {
 
 parameter "BrakeAccDrainingMaxTime" id="PAR-BRV1-0045" since="1.0.0" {
     description "The max limit for brake accumulator draining time."
-    internalName "Turbine/BrakeVariant1/BrakeAccDrainingMaxTimePx"
+    internalName "BrakeAccDrainingMaxTimePx"
     type "Duration"
     unit "s"
     default 30.0  // runtime: PMX TargetParameters.BrakeAccDrainingMaxTimePx ConstValue=30 second (s)
@@ -543,7 +543,7 @@ parameter "BrakeAccDrainingMaxTime" id="PAR-BRV1-0045" since="1.0.0" {
 
 parameter "BrakeEPitchBySafetyEnabled" id="PAR-BRV1-0046" since="1.0.0" {
     description "This parameter indicates if the feature that activates the the E-Pitch when the break is applied for too long time is supported by the safety system."
-    internalName "Turbine/BrakeVariant1/BrakeEPitchBySafetyEnabledPx"
+    internalName "BrakeEPitchBySafetyEnabledPx"
     type "Boolean"
     unit "none"
     default #false  // no single default: PMX relation 'BrakeEPitchBySafetyEnabled' sets it from BrakeEPitchBySafetyEnabled
@@ -555,7 +555,7 @@ parameter "BrakeEPitchBySafetyEnabled" id="PAR-BRV1-0046" since="1.0.0" {
 
 parameter "ThermalConditionStabilizeTime" id="PAR-BRV1-0047" since="1.0.0" {
     description "Time interval that is used to supervise the accumulator pressure."
-    internalName "Turbine/BrakeVariant1/ThermalConditionStabilizeTimePx"
+    internalName "ThermalConditionStabilizeTimePx"
     type "Duration"
     unit "s"
     default 3600.0  // runtime: PMX TargetParameters.ThermalConditionStabilizeTimePx ConstValue=1 hour (h)
@@ -567,7 +567,7 @@ parameter "ThermalConditionStabilizeTime" id="PAR-BRV1-0047" since="1.0.0" {
 
 parameter "BrakeApplyAllowedInterfaceUpdated" id="PAR-BRV1-0048" since="1.0.0" {
     description "True if the safety system provides SafetySystemBrakeApplyAllowed / ApplyFailReason; false: the hardware signal BrakeRotorSpeedTooHigh is used."
-    internalName "Turbine/BrakeVariant1/BrakeApplyAllowedInterfaceUpdatedPx"
+    internalName "BrakeApplyAllowedInterfaceUpdatedPx"
     type "Boolean"
     unit "none"
     default #false  // no single default: PMX relation 'BrakeApplyAllowedInterfaceUpdated' sets it from SafetyHardware
@@ -579,7 +579,7 @@ parameter "BrakeApplyAllowedInterfaceUpdated" id="PAR-BRV1-0048" since="1.0.0" {
 
 parameter "BrakeReleaseAllowedInterfaceUpdated" id="PAR-BRV1-0049" since="1.0.0" {
     description "True if the safety system provides SafetySystemBrakeReleaseAllowed / ReleaseFailReason; false: release is always allowed."
-    internalName "Turbine/BrakeVariant1/BrakeReleaseAllowedInterfaceUpdatedPx"
+    internalName "BrakeReleaseAllowedInterfaceUpdatedPx"
     type "Boolean"
     unit "none"
     default #false  // no single default: PMX relation 'BrakeReleaseAllowedInterfaceUpdated' sets it from SafetyHardware
@@ -591,7 +591,7 @@ parameter "BrakeReleaseAllowedInterfaceUpdated" id="PAR-BRV1-0049" since="1.0.0"
 
 parameter "BrakeApplyErrorSupervisionType" id="PAR-BRV1-0050" since="1.0.0" {
     description "How a brake apply error is reported: \"WarningMode\" raises BrakeApplyError, \"AlarmMode\" raises BrakeApplyError1."
-    internalName "Turbine/BrakeVariant1/BrakeApplyErrorSupervisionTypePx"
+    internalName "BrakeApplyErrorSupervisionTypePx"
     type "String"
     unit "none"
     default ""  // no single default: PMX relation 'BrakeApplyErrorSupervisionTypeRecommendation' sets it from SafetyHardware
@@ -603,7 +603,7 @@ parameter "BrakeApplyErrorSupervisionType" id="PAR-BRV1-0050" since="1.0.0" {
 
 parameter "BrakeApplyRotorSpeedLimitationEnabled" id="PAR-BRV1-0051" since="1.0.0" {
     description "Enables the optional rotor-speed limitation of brake apply (attaches CBrakeApplyAllowedRotorSpeed)."
-    internalName "Turbine/BrakeVariant1/BrakeApplyRotorSpeedLimitationEnabledPx"
+    internalName "BrakeApplyRotorSpeedLimitationEnabledPx"
     type "Boolean"
     unit "none"
     default #false  // runtime: PMX TargetParameters.BrakeApplyRotorSpeedLimitationEnabledPx ConstValue=false
@@ -615,7 +615,7 @@ parameter "BrakeApplyRotorSpeedLimitationEnabled" id="PAR-BRV1-0051" since="1.0.
 
 parameter "SafetyProtocolInterface" id="PAR-BRV1-0052" since="1.0.0" {
     description "True if the brake valves are connected to the safety system through a protocol instead of hardware signals."
-    internalName "Turbine/BrakeVariant1/SafetyProtocolInterfacePx"
+    internalName "SafetyProtocolInterfacePx"
     type "Boolean"
     unit "none"
     default #false  // no single default: PMX relation 'SafetyProtocolInterface' sets it from SafetyHardware, SafetyApplicationVariant
@@ -627,7 +627,7 @@ parameter "SafetyProtocolInterface" id="PAR-BRV1-0052" since="1.0.0" {
 
 parameter "BrakeApplyProtocolInterfaceUpdated" id="PAR-BRV1-0053" since="1.0.0" {
     description "True if the brake is commanded through the SafetySystemBrake*Request protocol signals (requires SafetyProtocolInterface)."
-    internalName "Turbine/BrakeVariant1/BrakeApplyProtocolInterfaceUpdatedPx"
+    internalName "BrakeApplyProtocolInterfaceUpdatedPx"
     type "Boolean"
     unit "none"
     default #false  // no single default: PMX relation 'BrakeApplyProtocolInterfaceUpdated' sets it from SafetyHardware, SafetyApplicationVariant
@@ -639,7 +639,7 @@ parameter "BrakeApplyProtocolInterfaceUpdated" id="PAR-BRV1-0053" since="1.0.0" 
 
 parameter "BrakeApplyMaxTime" id="PAR-BRV1-0054" since="1.0.0" {
     description "The max limit for brake applied time."
-    internalName "Turbine/BrakeVariant1/BrakeApplyMaxTimePx"
+    internalName "BrakeApplyMaxTimePx"
     type "Duration"
     unit "s"
     default 3600.0  // runtime: PMX TargetParameters.BrakeApplyMaxTimePx ConstValue=60 minute (min)
@@ -651,7 +651,7 @@ parameter "BrakeApplyMaxTime" id="PAR-BRV1-0054" since="1.0.0" {
 
 parameter "RotorLockFeedbackSignalAvailable" id="PAR-BRV1-0055" since="1.0.0" {
     description "This parameter indicates if the feedback signal from the rotor lock indicating its position is available."
-    internalName "Turbine/BrakeVariant1/RotorLockFeedbackSignalAvailablePx"
+    internalName "RotorLockFeedbackSignalAvailablePx"
     type "Boolean"
     unit "none"
     default #false  // no single default: PMX relation 'RotorLockSignalRecommendation' sets it from RotorLockType
@@ -663,7 +663,7 @@ parameter "RotorLockFeedbackSignalAvailable" id="PAR-BRV1-0055" since="1.0.0" {
 
 parameter "BrakeManualModeReconnectTime" id="PAR-BRV1-0056" since="1.0.0" {
     description "Time allowed to re-enter service mode after leaving it before the manual brake control returns to normal."
-    internalName "Turbine/BrakeVariant1/BrakeManualModeReconnectTimePx"
+    internalName "BrakeManualModeReconnectTimePx"
     type "Duration"
     unit "s"
     default 2.0  // runtime: PMX TargetParameters.BrakeManualModeReconnectTimePx ConstValue=2.0 second (s)

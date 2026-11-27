@@ -137,4 +137,48 @@ inline const char* to_string(ShutdownType v)
     return "?";
 }
 
+enum class MainStateType : std::uint8_t {
+    PendingInit = 0,
+    Emergency = 1,
+    PendingStop = 2,
+    Stopped = 3,
+    PendingIdle = 4,
+    Idle = 5,
+    PendingProduction = 6,
+    Production = 7,
+};
+
+inline const char* to_string(MainStateType v)
+{
+    switch (v) {
+    case MainStateType::PendingInit: return "PendingInit";
+    case MainStateType::Emergency: return "Emergency";
+    case MainStateType::PendingStop: return "PendingStop";
+    case MainStateType::Stopped: return "Stopped";
+    case MainStateType::PendingIdle: return "PendingIdle";
+    case MainStateType::Idle: return "Idle";
+    case MainStateType::PendingProduction: return "PendingProduction";
+    case MainStateType::Production: return "Production";
+    }
+    return "?";
+}
+
+enum class OprCmd : std::uint8_t {
+    InitCmd = 0,
+    AutoCmd = 1,
+    ManCmd = 2,
+    StopCmd = 3,
+};
+
+inline const char* to_string(OprCmd v)
+{
+    switch (v) {
+    case OprCmd::InitCmd: return "InitCmd";
+    case OprCmd::AutoCmd: return "AutoCmd";
+    case OprCmd::ManCmd: return "ManCmd";
+    case OprCmd::StopCmd: return "StopCmd";
+    }
+    return "?";
+}
+
 }  // namespace Turbine

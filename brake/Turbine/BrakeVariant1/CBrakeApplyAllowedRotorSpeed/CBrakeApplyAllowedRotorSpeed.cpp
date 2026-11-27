@@ -17,9 +17,9 @@ const icd::SignalInfo CBrakeApplyAllowedRotorSpeed::kSignals[CBrakeApplyAllowedR
 };
 
 const icd::ParameterInfo CBrakeApplyAllowedRotorSpeed::kParameters[CBrakeApplyAllowedRotorSpeed::kParameterCount] = {
-    {"GearRatio", "/Turbine/BrakeVariant1/Turbine/BrakeVariant1/GearRatioPx", "none", "RestrictedWrite", true, false, false, 0.0, 0.0, "1.0.0"},
-    {"BrakeApplyRotorSpeedMax", "/Turbine/BrakeVariant1/Turbine/BrakeVariant1/BrakeApplyRotorSpeedMaxPx", "rpm", "RestrictedWrite", true, false, false, 0.0, 0.0, "1.0.0"},
-    {"RotorSpeedMeanTime", "/Turbine/BrakeVariant1/Turbine/BrakeVariant1/RotorSpeedMeanTimePx", "s", "RestrictedWrite", true, false, false, 0.0, 0.0, "1.0.0"},
+    {"GearRatio", "/Turbine/BrakeVariant1/GearRatioPx", "none", "RestrictedWrite", true, false, false, 0.0, 0.0, "1.0.0"},
+    {"BrakeApplyRotorSpeedMax", "/Turbine/BrakeVariant1/BrakeApplyRotorSpeedMaxPx", "rpm", "RestrictedWrite", true, false, false, 0.0, 0.0, "1.0.0"},
+    {"RotorSpeedMeanTime", "/Turbine/BrakeVariant1/RotorSpeedMeanTimePx", "s", "RestrictedWrite", true, false, false, 0.0, 0.0, "1.0.0"},
 };
 
 CBrakeApplyAllowedRotorSpeed::CBrakeApplyAllowedRotorSpeed(const halo::string& instanceName)
@@ -27,9 +27,9 @@ CBrakeApplyAllowedRotorSpeed::CBrakeApplyAllowedRotorSpeed(const halo::string& i
 {
     attach(m_GeneratorTachoSpeed, "GeneratorTachoSpeed");
     attach(m_RotorSpeedLimit, "Turbine/BrakeVariant1/RotorSpeedLimit");
-    attach(m_GearRatio, "/Turbine/BrakeVariant1/Turbine/BrakeVariant1/GearRatioPx");
-    attach(m_BrakeApplyRotorSpeedMax, "/Turbine/BrakeVariant1/Turbine/BrakeVariant1/BrakeApplyRotorSpeedMaxPx");
-    attach(m_RotorSpeedMeanTime, "/Turbine/BrakeVariant1/Turbine/BrakeVariant1/RotorSpeedMeanTimePx");
+    attach(m_GearRatio, "/Turbine/BrakeVariant1/GearRatioPx");
+    attach(m_BrakeApplyRotorSpeedMax, "/Turbine/BrakeVariant1/BrakeApplyRotorSpeedMaxPx");
+    attach(m_RotorSpeedMeanTime, "/Turbine/BrakeVariant1/RotorSpeedMeanTimePx");
 }
 
 void CBrakeApplyAllowedRotorSpeed::step()

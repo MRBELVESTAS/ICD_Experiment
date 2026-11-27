@@ -17,6 +17,7 @@ generated C++ (component .h/.cpp, Datatypes.h) · releases/*.contract.kdl · exp
 | [Brake-ICD-Analysis.md](Brake-ICD-Analysis.md) | stage 1: inventory, interfaces, signal groups, alarms, dependency graph, gap analysis, FireProtection compliance review, tooling changes (§0.1 several components per node, §0.2 signal groups) |
 | [Brake-ICD-Delta.md](Brake-ICD-Delta.md) | stage 2: what the runtime confirmed, corrected, added, removed, and what is still open |
 | [analysis/INVENTORY.md](analysis/INVENTORY.md) | per-tag tables from `attach.jsonl` |
+| [Brake-ICD-Behavior-Experiment.md](Brake-ICD-Behavior-Experiment.md) | (branch `experiment/behavior`) merging the runtime **logic** into `Behavior.kdl`: what carries over, 19 language gaps, 6 tooling defects found |
 
 ## Model
 
@@ -37,7 +38,7 @@ model is unchanged (verified when the extensions were made).
 PY=/home/mrbel/software-interface-management/model/.venv/bin/python     # any python with ckdl + jinja2 (+ pyyaml for analysis/)
 make evidence                                  # stage 1 + stage 2 (needs currentRepo/, see below)
 $PY tools/icd.py validate && $PY tools/icd.py gen --check && $PY tools/icd.py check
-$PY -m unittest discover -s tests              # 47 tests
+$PY -m unittest discover -s tests              # 53 tests on the experiment branch (47 on main)
 ```
 
 Expected: `validate` 0 errors and 26 `ALM002` warnings (no `Behavior.kdl` yet); `check` passes.

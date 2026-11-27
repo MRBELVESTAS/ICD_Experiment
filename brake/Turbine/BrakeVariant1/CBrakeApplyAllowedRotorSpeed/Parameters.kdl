@@ -3,7 +3,7 @@
 
 parameter "GearRatio" id="PAR-BRS-0001" since="1.0.0" {
     description "Gear ratio between generator and rotor; FilteredRotorSpeed = filtered GeneratorTachoSpeed / GearRatio. Set per turbine type (PMX HelperParameters.GearRatioValue)."
-    internalName "Turbine/BrakeVariant1/GearRatioPx"
+    internalName "GearRatioPx"
     type "Real"
     unit "none"
     default 0.0  // no single default: PMX ConstValue is a formula over HelperParameters.GearRatioValue (per turbine type)
@@ -15,7 +15,7 @@ parameter "GearRatio" id="PAR-BRS-0001" since="1.0.0" {
 
 parameter "BrakeApplyRotorSpeedMax" id="PAR-BRS-0002" since="1.0.0" {
     description "Echo of parameter Px_BrakeApplyRotorSpeedMax, the rotor speed above which the brake must not be applied."
-    internalName "Turbine/BrakeVariant1/BrakeApplyRotorSpeedMaxPx"
+    internalName "BrakeApplyRotorSpeedMaxPx"
     type "AngularVelocity"
     unit "rpm"
     default 0.5  // runtime: PMX TargetParameters.BrakeApplyRotorSpeedMaxPx ConstValue=0.5 rounds per minute (rpm)
@@ -27,7 +27,7 @@ parameter "BrakeApplyRotorSpeedMax" id="PAR-BRS-0002" since="1.0.0" {
 
 parameter "RotorSpeedMeanTime" id="PAR-BRS-0003" since="1.0.0" {
     description "Averaging time of the running-mean filter applied to the generator tacho speed (never below the scan time)."
-    internalName "Turbine/BrakeVariant1/RotorSpeedMeanTimePx"
+    internalName "RotorSpeedMeanTimePx"
     type "Duration"
     unit "s"
     default 20.0  // runtime: PMX TargetParameters.RotorSpeedMeanTimePx ConstValue=20 second (s)

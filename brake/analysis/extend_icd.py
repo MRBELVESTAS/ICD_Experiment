@@ -484,6 +484,16 @@ def main():
         s = s.rstrip('\n') + '\ndatatype "OprCmd" cpp="SubOprCtrl::COprCmd" kind="opaque-enum"  // Operation Manager command; InitCmd/AutoCmd/ManCmd/StopCmd seen\n'
     if 'value "L/min"' not in s:
         s = s.replace('    value "m3/s" 8\n', '    value "m3/s" 8\n    value "L/min" 9\n')
+    if (MAIN / 'Behavior.kdl').exists():
+        # EXPERIMENT (behaviour): guards need enumerators of the foreign types. Names from phBrakeVariant1/docs/signals.md and the
+        # constants used in BrakeVariant1.cpp; the NUMBERING IS AN ASSUMPTION (order of the docs), the owning subsystems must confirm it.
+        s = s.replace('datatype "MainStateType"     cpp="OperationManager::EMainStateType"   kind="opaque-enum"\n',
+                      '// ASSUMED numbering (docs/signals.md order); owner: OperationManager\nenum "MainStateType" since="1.0.0" {\n'
+                      + ''.join(f'    value "{n}" {i}\n' for i, n in enumerate(['PendingInit', 'Emergency', 'PendingStop', 'Stopped', 'PendingIdle', 'Idle', 'PendingProduction', 'Production']))
+                      + '}\n')
+        s = s.replace('datatype "OprCmd" cpp="SubOprCtrl::COprCmd" kind="opaque-enum"  // Operation Manager command; InitCmd/AutoCmd/ManCmd/StopCmd seen\n',
+                      '// SubOprCtrl::COprCmd is a CLASS (IsServiceMode(), IsManInTurbine() ...); only its command constants are modelled. ASSUMED numbering.\n'
+                      'enum "OprCmd" since="1.0.0" {\n    value "InitCmd" 0\n    value "AutoCmd" 1\n    value "ManCmd" 2\n    value "StopCmd" 3\n}\n')
     rootdt.write_text(s)
 
     # ---- signals + groups ---------------------------------------------------------------
@@ -547,6 +557,10 @@ def main():
                   'cycleMs 100  // runtime: Brake_Seq / DataModel [Rate]=100 ms; unit-test harness runs the deployment at 100 ms (DFIG: Brake_50_seq 50 ms)', 1)
     s = s.replace('cycleMs 100  // TODO: cycle time is not recorded in attach.jsonl (placeholder)',
                   'cycleMs 100  // runtime: app::Subcomponent, scanned by CBrakeVariant1 (rate = GetComponentBase()->getrate())', 1)
+    beh = MAIN / 'Behavior.kdl'  # hand-written (experiment): the generator must not drop it when it rewrites Architecture.kdl
+    if beh.exists():
+        s = s.replace('        implements "IBrakeVariant1"\n', '        implements "IBrakeVariant1"\n        behavior "BrakeActualState"  // the one machine the language allows per component; see Behavior.kdl\n', 1)
+        s = s.replace('    include "CBrakeVariant1/Alarms.kdl"\n', '    include "CBrakeVariant1/Alarms.kdl"\n    include "CBrakeVariant1/Behavior.kdl"\n', 1)
     a.write_text(s)
     (T / 'Variants.kdl').write_text(
         '// Variant point of the brake. Source: runtime PMX HelperParameters.BrakeType (relation BrakeVariant1Installed: only "Variant 1" installs\n'

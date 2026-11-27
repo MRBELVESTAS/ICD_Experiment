@@ -158,3 +158,17 @@ class CompatOfExternals(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class GeneratedTags(unittest.TestCase):
+    """The tag a generated component attaches under must be the tag the runtime uses (attach.jsonl), or it never binds."""
+
+    def test_parameter_tags_equal_the_runtime_tags(self):
+        import json
+        scope = json.loads((ROOT / 'analysis' / 'data' / 'brake_scope.json').read_text())
+        for comp, key in (('CBrakeVariant1', 'Turbine::BrakeVariant1|CBrakeVariant1'),
+                          ('CBrakeApplyAllowedRotorSpeed', 'Turbine::BrakeVariant1|CBrakeApplyAllowedRotorSpeed')):
+            want = {r['tag'] for r in scope[key] if r['kind'] == 'Parameter' and r['tag']}
+            cpp = (NODE / comp / f'{comp}.cpp').read_text()
+            got = set(re.findall(r'attach\(m_\w+, "(/[^"]+Px)"\)', cpp))
+            self.assertEqual(sorted(want ^ got), [], comp)

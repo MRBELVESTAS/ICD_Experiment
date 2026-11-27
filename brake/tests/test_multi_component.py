@@ -83,14 +83,21 @@ class SeveralComponents(Scratch):
         self.assertTrue(any('ARC006' in e for e in errors(load(self.root))))
 
     def test_supervision_belongs_to_the_component_that_provides_the_alarm(self):
-        self.add_behavior('supervision "BrakeWorn" when="BrakeThermistorOK"\n')
+        # BrakeLeakageLevel1 has no supervision in the committed model, so adding one cannot clash with Behavior.kdl of the component
+        self.add_behavior('supervision "BrakeLeakageLevel1" when="BrakeThermistorOK"\n')
         m = load(self.root)
         self.assertEqual(errors(m), [])
         comps = {c.name: c for c in m.components()}
-        self.assertEqual(list(m.supervisions_of(comps[MAIN])), ['BrakeWorn'])
+        self.assertIn('BrakeLeakageLevel1', m.supervisions_of(comps[MAIN]))
         self.assertEqual(m.supervisions_of(comps[SUB]), {})
-        self.assertIn('supervision:BrakeWorn', compat.snapshot(m, m.interface_of(comps[MAIN]))['behavior'])
+        self.assertIn('supervision:BrakeLeakageLevel1', compat.snapshot(m, m.interface_of(comps[MAIN]))['behavior'])
         self.assertEqual(compat.snapshot(m, m.interface_of(comps[SUB]))['behavior'], {})
+
+    def test_a_supervision_or_statemachine_defined_twice_is_rejected(self):
+        self.add_behavior('supervision "BrakeWorn" when="BrakeThermistorOK"\n')  # BrakeWorn is already supervised in CBrakeVariant1/Behavior.kdl
+        self.assertTrue(any('DUP004' in e and 'BrakeWorn' in e for e in errors(load(self.root))))
+        self.add_behavior('statemachine "BrakeActualState" id="BEH-X" since="1.0.0" initial="A" codegen=#false { state "A" }\n')
+        self.assertTrue(any('DUP004' in e and 'BrakeActualState' in e for e in errors(load(self.root))))
 
     def test_supervision_of_an_alarm_nobody_provides_is_rejected(self):
         self.add_behavior('supervision "NoSuchAlarm" when="BrakeThermistorOK"\n')
@@ -106,8 +113,11 @@ class SeveralComponents(Scratch):
         ifaces = m.node_at('Turbine::BrakeVariant1').interfaces
         _, main_errors, _ = compat.check_interface(m, ifaces['IBrakeVariant1'])
         _, sub_errors, _ = compat.check_interface(m, ifaces['IBrakeApplyAllowedRotorSpeed'])
-        self.assertEqual(main_errors, [])
         self.assertTrue(any('released' in e for e in sub_errors))
+        # the main interface is judged on its own contract only: the sub-component change must not alter its snapshot
+        main_hash = compat.snapshot(m, ifaces['IBrakeVariant1'])['hash']
+        untouched = load(ROOT)
+        self.assertEqual(main_hash, compat.snapshot(untouched, untouched.node_at('Turbine::BrakeVariant1').interfaces['IBrakeVariant1'])['hash'])
 
 
 class ComponentFolders(Scratch):

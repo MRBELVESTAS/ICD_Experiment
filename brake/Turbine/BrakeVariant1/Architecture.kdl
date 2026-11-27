@@ -2,6 +2,7 @@ node "BrakeVariant1" kind="variant" version="1.0.0" {
     description "Brake variant 1 (existing namespace Turbine::BrakeVariant1)"
     component "CBrakeVariant1" {
         implements "IBrakeVariant1"
+        behavior "BrakeActualState"  // the one machine the language allows per component; see Behavior.kdl
         folder "CBrakeVariant1"  // files of this component; the namespace stays Turbine::BrakeVariant1::CBrakeVariant1
         cycleMs 100  // runtime: Brake_Seq / DataModel [Rate]=100 ms; unit-test harness runs the deployment at 100 ms (DFIG: Brake_50_seq 50 ms)
     }
@@ -17,6 +18,7 @@ node "BrakeVariant1" kind="variant" version="1.0.0" {
     include "CBrakeVariant1/Parameters.kdl"
     include "CBrakeVariant1/Commands.kdl"
     include "CBrakeVariant1/Alarms.kdl"
+    include "CBrakeVariant1/Behavior.kdl"
     include "CBrakeApplyAllowedRotorSpeed/Interface.kdl"
     include "CBrakeApplyAllowedRotorSpeed/Signals.kdl"
     include "CBrakeApplyAllowedRotorSpeed/Groups.kdl"

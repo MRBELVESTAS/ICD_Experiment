@@ -196,7 +196,8 @@ def parameter_block(node, r):
     s = dm_for(tag) or {}
     out = [f'parameter {kstr(name)} id="{eid("PAR", COMPS[node]["pfx"])}" since="1.0.0" {{']
     out.append(f'    description {kstr(s.get("Description") or "TODO: description (no source)")}')
-    out.append(f'    internalName {kstr(tag)}')
+    # leaf name only: codegen prefixes '/<node path>/' (FireProtection convention); the full tag would be doubled
+    out.append(f'    internalName {kstr(short(tag))}')
     out.append(f'    type {kstr(t)}')
     out.append(f'    unit {kstr(UNIT.get(t, "none"))}')
     out.append(f'    default {PLACEHOLDER_DEFAULT[t]}  // TODO: real default unknown (placeholder)')
