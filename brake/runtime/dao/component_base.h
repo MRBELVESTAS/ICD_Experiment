@@ -140,12 +140,22 @@ class parameter : public parameter_base {
 public:
     explicit parameter(T def = T{}) : m_value(def) {}
     void bind(const char* tag) override {
-        bus::instance().add_parameter(tag, [this](const void* v) { m_value = *static_cast<const T*>(v); });
+        bus::instance().add_parameter(tag, [this](const void* v) {
+            m_value = *static_cast<const T*>(v);
+            for (auto& cb : m_onChange) cb();
+        });
     }
     const T& get() const { return m_value; }
 
+    /// Change handler, same call shape as the platform: `Px_X.attach(this, &Component::Handler)`. Fired whenever a new value is written.
+    template <class Owner>
+    void attach(Owner* owner, void (Owner::*handler)()) {
+        m_onChange.push_back([owner, handler] { (owner->*handler)(); });
+    }
+
 private:
     T m_value;
+    std::vector<std::function<void()>> m_onChange;
 };
 
 class alarm : public alarm_base {

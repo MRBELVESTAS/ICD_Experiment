@@ -33,7 +33,7 @@ template <class T> static void in(const char* tag, T v) { dao::bus::instance().p
 static void par(const char* name, double v) { dao::bus::instance().write_parameter(std::string("/Turbine/BrakeVariant1/") + name + "Px", v); }
 static void parb(const char* name, bool v) { dao::bus::instance().write_parameter(std::string("/Turbine/BrakeVariant1/") + name + "Px", v); }
 static void pars(const char* name, const std::string& v) { dao::bus::instance().write_parameter(std::string("/Turbine/BrakeVariant1/") + name + "Px", v); }
-static void run(Probe& b, int cycles) { for (int i = 0; i < cycles; ++i) b.step(); }
+static void run(Probe& b, int cycles) { for (int i = 0; i < cycles; ++i) { legacy::Clock::advance(B::CBrakeVariant1::CBrakeVariant1::kCycleMs / 1000.0); b.step(); } }  // the scheduler's job
 
 // parameters of a plausible turbine type (values in the range of the PMX relation TurbineType; flags set per scenario)
 static void typicalParameters() {

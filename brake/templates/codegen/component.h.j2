@@ -74,6 +74,9 @@ public:
 {% endif %}
 
 protected:
+    /// Lifecycle hook, called once before the first cycle (the platform's Active()): initialise state that depends on parameter values.
+    virtual void onActive();
+
     /// Hook for hand-written application logic; runs first in every cycle, before supervisions and behaviour.
     virtual void applicationStep();
 {% for c in commands %}
@@ -131,6 +134,7 @@ protected:
 {% endif %}
 
 private:
+    bool m_activated = false;
 {% if sm %}
     void runBehavior();
     void applyOutputs();

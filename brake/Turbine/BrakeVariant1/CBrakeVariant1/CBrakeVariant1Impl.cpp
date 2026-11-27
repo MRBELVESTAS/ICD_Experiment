@@ -92,6 +92,13 @@ CBrakeVariant1Impl::CBrakeVariant1Impl(const halo::string& instanceName)
     Hx_MonitorLowAccPress.substate(Hx_MonitorLowAccPressSuperviseLow);
     Hx_MonitorLowAccPress.substate(Hx_MonitorLowAccPressInactive);
 
+    // Parameter handler(s): same lines as the runtime constructor
+    m_BrakeLeakageSlidingWindowTime.attach(this, &CBrakeVariant1Impl::BrakeLeakageSlidingWindowTimeParameterUpdate);
+    m_BrakeAccDrainingMaxActivationTime.attach(this, &CBrakeVariant1Impl::BrakeAccDrainingTimeParameterUpdate);
+    m_BrakeReleasedToggleCountTime.attach(this, &CBrakeVariant1Impl::ResetToggleCountFilters);
+    m_BrakeAppliedToggleCount.attach(this, &CBrakeVariant1Impl::ResetToggleCountFilters);
+    m_BrakeAppliedToggleCountTime.attach(this, &CBrakeVariant1Impl::ResetToggleCountFilters);
+
     // Constructor defaults of the runtime that the generated port declarations cannot express (the model has no initial value for inputs):
     // inputs start healthy in the runtime (Ix_BrakeWearIndicatorOK(true) ...), but a generated dao::input starts at false and would raise BrakeWorn,
     // BrakeHot* and the CB alarms in the first cycle. HACK: deliver the initial values over the name-based bus; there is no setter on the port.
@@ -113,9 +120,8 @@ CBrakeVariant1Impl::CBrakeVariant1Impl(const halo::string& instanceName)
 // ======================================================================================================================================
 // Cycle
 // ======================================================================================================================================
-void CBrakeVariant1Impl::start() {  // CBrakeVariant1::Active()
-    m_started = true;
-    // handlers attached to parameters run once at start-up in the runtime (parameter load)
+void CBrakeVariant1Impl::onActive() {  // CBrakeVariant1::Active()
+    // the parameter handlers also run for the initial parameter values
     BrakeLeakageSlidingWindowTimeParameterUpdate();
     BrakeAccDrainingTimeParameterUpdate();
     ResetToggleCountFilters();
@@ -132,27 +138,7 @@ void CBrakeVariant1Impl::start() {  // CBrakeVariant1::Active()
     Tx_BrakeManualModeReconnectTimer.reset();
 }
 
-void CBrakeVariant1Impl::tickTimers() {
-    for (auto* c : {&Tx_BrakeSupplyValveActivationSlidingWindowTimer, &Tx_BrakeFeedbackStabilizeTimer, &Tx_BrakeSupplyValvePressStableTimer,
-                    &Tx_BrakeAccDrainingActivationSlidingWindowTimer})
-        c->tick(kDt);
-    for (auto* s : {&Tx_LowAccPressStableTime, &Tx_LowAccBrakeStateSettleTime, &Tx_HighAccumulatorPressDelayTimer, &Tx_BrakeReleaseTimer,
-                    &Tx_BrakeFeedbackInconsistentTimer, &Tx_BrakeApplyTime, &Tx_BrakeManualModeReconnectTimer})
-        s->tick(kDt);
-}
-
-void CBrakeVariant1Impl::pollParameterChanges() {
-    if (m_seenLeakageWindow != m_BrakeLeakageSlidingWindowTime.get()) BrakeLeakageSlidingWindowTimeParameterUpdate();
-    if (m_seenDrainWindow != m_BrakeAccDrainingMaxActivationTime.get()) BrakeAccDrainingTimeParameterUpdate();
-    if (m_seenReleasedToggleTime != m_BrakeReleasedToggleCountTime.get() || m_seenAppliedToggleTime != m_BrakeAppliedToggleCountTime.get() ||
-        m_seenAppliedToggleCount != m_BrakeAppliedToggleCount.get())
-        ResetToggleCountFilters();
-}
-
 void CBrakeVariant1Impl::applicationStep() {  // CBrakeVariant1::Scan()
-    if (!m_started) start();
-    tickTimers();
-    pollParameterChanges();
     if (m_rotor) m_rotor->step();  // sub-component: scanned before its parent (ASSUMED order)
 
     m_ctrl.scan();
@@ -189,7 +175,6 @@ void CBrakeVariant1Impl::applicationStep() {  // CBrakeVariant1::Scan()
 // Parameter handlers
 // ======================================================================================================================================
 void CBrakeVariant1Impl::BrakeLeakageSlidingWindowTimeParameterUpdate() {
-    m_seenLeakageWindow = m_BrakeLeakageSlidingWindowTime.get();
     m_SupplyValveRunningMean.Init(m_BrakeLeakageSlidingWindowBinTime.get(), m_BrakeLeakageSlidingWindowTime.get(), 0.0);
     Tx_BrakeSupplyValveActivationSlidingWindowTimer.start(m_BrakeLeakageSlidingWindowBinTime.get());
     diag().RunningNumberOfSupplyValveActivations = 0;
@@ -197,15 +182,11 @@ void CBrakeVariant1Impl::BrakeLeakageSlidingWindowTimeParameterUpdate() {
 }
 
 void CBrakeVariant1Impl::ResetToggleCountFilters() {
-    m_seenReleasedToggleTime = m_BrakeReleasedToggleCountTime.get();
-    m_seenAppliedToggleTime = m_BrakeAppliedToggleCountTime.get();
-    m_seenAppliedToggleCount = m_BrakeAppliedToggleCount.get();
     m_BrakeReleaseCountMean.Init(kDt, m_BrakeReleasedToggleCountTime.get(), 0.0);
     m_BrakeApplyCountMean.Init(kDt, m_BrakeAppliedToggleCountTime.get(), 0.0);
 }
 
 void CBrakeVariant1Impl::BrakeAccDrainingTimeParameterUpdate() {
-    m_seenDrainWindow = m_BrakeAccDrainingMaxActivationTime.get();
     m_AccDrainingRunningMean.Init(m_BrakeAccDrainingSlidingWindowBinTime.get(), m_BrakeAccDrainingMaxActivationTime.get(), 0.0);
     Tx_BrakeAccDrainingActivationSlidingWindowTimer.start(m_BrakeAccDrainingSlidingWindowBinTime.get());
     diag().RunningNumberOfBrakeAccDrainingActivations = 0;

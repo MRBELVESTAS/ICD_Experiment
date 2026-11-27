@@ -43,6 +43,9 @@ public:
     static const icd::ParameterInfo kParameters[kParameterCount];
 
 protected:
+    /// Lifecycle hook, called once before the first cycle (the platform's Active()): initialise state that depends on parameter values.
+    virtual void onActive();
+
     /// Hook for hand-written application logic; runs first in every cycle, before supervisions and behaviour.
     virtual void applicationStep();
 
@@ -60,6 +63,7 @@ protected:
     dao::parameter<halo::si::time> m_RotorSpeedMeanTime{20.0};
 
 private:
+    bool m_activated = false;
 
 };
 

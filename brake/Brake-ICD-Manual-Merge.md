@@ -30,7 +30,7 @@ Result: **builds with zero warnings, 56 of 56 scenario checks pass**, the genera
 | 18 command handlers + 5 `ExternalCommand` | 18 handlers as public methods; **no registration, no security, no ExternalCommand feedback** (not generated) |
 | sub-component via `attach<CBrakeApplyAllowedRotorSpeed>` | owned `unique_ptr`, created when `Px_BrakeApplyRotorSpeedLimitationEnabled`; parent calls `RotorSpeedTooHigh()` |
 | counters, sliding windows (`RunningMeanFilter`), 12 timers, 2 `ConditionMonitor`s, 2 operation logs | all, on stand-ins |
-| parameter-change callbacks | polling in `pollParameterChanges()` |
+| `Active()`, parameter-change callbacks, timers | `onActive()` hook (generated), `Px.attach(this,&Handler)` (as in the runtime), timers driven by the platform clock: the impl has no lifecycle, polling or tick code |
 | acoustic / hydraulic / LED / motor-mode gates | `m_X.set(...)` on the generated gate ports |
 
 Size: the runtime logic + declarations are 2602 lines; the hand-written part is 1096 lines because the generator absorbs the 56 + 3 parameter
@@ -55,7 +55,7 @@ function bodies are ported one to one.
 | M5 | **Commands are not generated** (`Commands.kdl` commented out): handlers are plain methods, no registration, no role check, no `ExternalCommand` feedback | the 23 commands are invisible to the command layer | public handlers, to be registered by the platform |
 | M6 | **Platform libraries are missing from the repo**: HSM engine (`state`), timers, `RunningMeanFilter`, `bam::ConditionMonitor`, `logsys`, `HydrStation` constants, `SubOprCtrl`. 206 lines of stand-ins with **assumed semantics** | the port is only as right as these guesses; biggest risk: HSM scan order (parent first, stop on transition) and "transition to self re-enters" | every assumption marked `ASSUMED` in `runtime/legacy/platform_stub.h` |
 | M7 | **Units are not types**: `halo::si::*` are `double` in the stand-ins; the ICD stores seconds / bar / rpm / L/min | a unit mix-up compiles silently (e.g. `ThermalConditionStabilizeTime` is hours in the PMX, seconds in the ICD) | none; real `si` types needed in the build |
-| M8 | **Parameter-change callbacks** do not exist on generated parameters | polling code in the impl | `pollParameterChanges()` |
+| M8 | **Lifecycle and parameter-change callbacks** are not provided by the generated class / stand-in framework (first version: `start()`, `tickTimers()`, `pollParameterChanges()` in the impl, which are framework jobs) | resolved: the generator now emits an `onActive()` hook (called once before the first `step()`, the platform's `Active()`), the stand-in `dao::parameter` has `attach(this,&Handler)`, and `legacy::Stopwatch/Countdown` read a platform `Clock` that the scheduler advances | verify against the real framework API (names and call shapes assumed) |
 | M9 | **Constructor state beyond inputs** (`Ox_BrakeReleaseAllowed(true)`, expected state `Released`) | set by hand through `edit()` in the constructor | same hack class as M1 |
 | M10 | **Contract changes do not break the build.** Adding a parameter or changing a default in the model regenerates silently; the impl compiles unchanged and just does not use it | the manual logic can drift from the contract | the existing `test_runtime_evidence.py` guards model vs runtime, not model vs impl: needs a check that every provided signal is written and every parameter read |
 

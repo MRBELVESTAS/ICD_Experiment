@@ -74,32 +74,39 @@ constexpr double DontCareMinFlow = 0.0, DontCareMaxFlow = 1.0e6, DontCareMinPres
 
 namespace legacy {
 
-// ---------------------------------------------------------------- timers (dao::stopwatch_timer / dao::countdown_timer)
-// ASSUMED semantics: time advances only while running; reset() zeroes without changing the running flag; countdown timeout() is false until start(T).
+// ---------------------------------------------------------------- platform clock + timers (dao::stopwatch_timer / dao::countdown_timer)
+// The platform scheduler advances the clock once per cycle BEFORE it scans the components; timers read it, components never tick them.
+// ASSUMED semantics: a stopwatch accumulates only while running; reset() zeroes without changing the running flag; a countdown's timeout() is
+// false until start(T).
+struct Clock {
+    static double& t() { static double v = 0.0; return v; }
+    static double now() { return t(); }
+    static void advance(double dt) { t() += dt; }
+    static void reset() { t() = 0.0; }
+};
+
 class Stopwatch {
 public:
-    void tick(double dt) { if (m_running) m_value += dt; }
-    void start() { m_running = true; }
-    void stop() { m_running = false; }
-    void reset() { m_value = 0.0; }
-    void restart() { m_value = 0.0; m_running = true; }
-    double value() const { return m_value; }
+    void start() { if (!m_running) { m_running = true; m_since = Clock::now(); } }
+    void stop() { if (m_running) { m_acc += Clock::now() - m_since; m_running = false; } }
+    void reset() { m_acc = 0.0; m_since = Clock::now(); }
+    void restart() { m_acc = 0.0; m_since = Clock::now(); m_running = true; }
+    double value() const { return m_acc + (m_running ? Clock::now() - m_since : 0.0); }
 private:
     bool m_running = false;
-    double m_value = 0.0;
+    double m_acc = 0.0, m_since = 0.0;
 };
 
 class Countdown {
 public:
-    void tick(double dt) { if (m_running) m_elapsed += dt; }
-    void start(double duration) { m_duration = duration; m_elapsed = 0.0; m_running = true; }
-    void restart() { m_elapsed = 0.0; m_running = true; }
+    void start(double duration) { m_duration = duration; restart(); }
+    void restart() { m_since = Clock::now(); m_running = true; }
     void stop() { m_running = false; }
-    void reset() { m_elapsed = 0.0; }
-    bool timeout() const { return m_running && m_elapsed >= m_duration; }
+    void reset() { m_since = Clock::now(); }
+    bool timeout() const { return m_running && Clock::now() - m_since >= m_duration - 1e-9; }
 private:
     bool m_running = false;
-    double m_duration = 0.0, m_elapsed = 0.0;
+    double m_duration = 0.0, m_since = 0.0;
 };
 
 // ---------------------------------------------------------------- filters::RunningMeanFilter<double> (used as a sliding-window SUM)

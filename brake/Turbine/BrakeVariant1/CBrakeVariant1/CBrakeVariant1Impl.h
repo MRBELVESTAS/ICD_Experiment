@@ -42,7 +42,8 @@ public:
     CBrakeApplyAllowedRotorSpeedImpl* rotorSpeed() { return m_rotor.get(); }
 
 protected:
-    void applicationStep() override;
+    void onActive() override;       // CBrakeVariant1::Active()
+    void applicationStep() override;  // CBrakeVariant1::Scan()
 
     /// Status of the BrakePress input. The runtime reads `Ix_BrakePress.Status == status::Valid`; the generated port is a plain value without
     /// status, so this is the seam: the platform layer overrides it. Default: always valid (NOT what the runtime does when the signal fails).
@@ -60,10 +61,6 @@ private:
     SafetySystemRequests& requests() { return m_SafetySystemRequests.edit(); }
     BrakeDiagnostics& diag() { return m_BrakeDiagnostics.edit(); }
     const SubOprCtrl::COprCmd& opr() const { return m_BrakeVariant1OperationCommand.get(); }
-
-    void start();
-    void tickTimers();
-    void pollParameterChanges();
 
     // ---- parameter handlers
     void BrakeLeakageSlidingWindowTimeParameterUpdate();
@@ -178,7 +175,6 @@ private:
     legacy::ECondition BrakeAccDrainingDurationMonitor();
 
     // ---- state of the legacy component
-    bool m_started = false;
     std::unique_ptr<CBrakeApplyAllowedRotorSpeedImpl> m_rotor;
     std::vector<legacy::LogEvent> m_logs;
 
@@ -196,9 +192,6 @@ private:
     legacy::RunningSum m_SupplyValveRunningMean, m_AccDrainingRunningMean, m_BrakeReleaseCountMean, m_BrakeApplyCountMean;
     legacy::ConditionMonitor m_BrakeAccDrainingDurationMonitor, m_BrakePressureHighMonitor;
 
-    // parameter values seen by the change handlers (the runtime has callbacks, the stand-in does not)
-    double m_seenLeakageWindow = -1, m_seenDrainWindow = -1, m_seenReleasedToggleTime = -1, m_seenAppliedToggleTime = -1;
-    std::uint32_t m_seenAppliedToggleCount = ~0u;
 
     // ---- hierarchical state machines (declaration = the runtime constructor)
     legacy::HState Hx_BrakeCtrl, Hx_BrakeCtrlInactive, Hx_BrakeCtrlNormal, Hx_BrakeCtrlNormalRelease, Hx_BrakeCtrlNormalDrainAccPress,

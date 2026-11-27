@@ -34,8 +34,16 @@ CBrakeApplyAllowedRotorSpeed::CBrakeApplyAllowedRotorSpeed(const halo::string& i
 
 void CBrakeApplyAllowedRotorSpeed::step()
 {
+    if (!m_activated) {
+        m_activated = true;
+        onActive();
+    }
     applicationStep();
     m_RotorSpeedLimit.publish();
+}
+
+void CBrakeApplyAllowedRotorSpeed::onActive()
+{
 }
 
 void CBrakeApplyAllowedRotorSpeed::applicationStep()

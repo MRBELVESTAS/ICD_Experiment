@@ -67,6 +67,10 @@ const icd::AlarmInfo {{ name }}::kAlarms[{{ name }}::kAlarmCount] = {
 
 void {{ name }}::step()
 {
+    if (!m_activated) {
+        m_activated = true;
+        onActive();
+    }
     applicationStep();
 {% if supervisions %}
     runSupervisions();
@@ -80,6 +84,10 @@ void {{ name }}::step()
 {% for g in group_outs %}
     m_{{ g.name }}.publish();
 {% endfor %}
+}
+
+void {{ name }}::onActive()
+{
 }
 
 void {{ name }}::applicationStep()

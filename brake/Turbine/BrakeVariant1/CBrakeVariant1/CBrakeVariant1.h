@@ -44,6 +44,9 @@ public:
     static const icd::AlarmInfo kAlarms[kAlarmCount];
 
 protected:
+    /// Lifecycle hook, called once before the first cycle (the platform's Active()): initialise state that depends on parameter values.
+    virtual void onActive();
+
     /// Hook for hand-written application logic; runs first in every cycle, before supervisions and behaviour.
     virtual void applicationStep();
 
@@ -198,6 +201,7 @@ protected:
     dao::alarm m_alarm_BrakeWorn;
 
 private:
+    bool m_activated = false;
 
 };
 

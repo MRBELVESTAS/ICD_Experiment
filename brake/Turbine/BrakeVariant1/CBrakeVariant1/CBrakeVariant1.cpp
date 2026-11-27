@@ -321,12 +321,20 @@ CBrakeVariant1::CBrakeVariant1(const halo::string& instanceName)
 
 void CBrakeVariant1::step()
 {
+    if (!m_activated) {
+        m_activated = true;
+        onActive();
+    }
     applicationStep();
     m_BrakeStatus.publish();
     m_BrakePermissions.publish();
     m_BrakeValves.publish();
     m_SafetySystemRequests.publish();
     m_BrakeDiagnostics.publish();
+}
+
+void CBrakeVariant1::onActive()
+{
 }
 
 void CBrakeVariant1::applicationStep()
