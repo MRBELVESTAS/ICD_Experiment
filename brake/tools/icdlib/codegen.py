@@ -35,11 +35,15 @@ def _env(model: Model) -> Environment:
 
 
 def header_path(comp: Component) -> Path:
-    return comp.dir / f'{comp.name}.h'
+    return comp.node.gen_dir / f'{comp.name}.h'
 
 
 def source_path(comp: Component) -> Path:
-    return comp.dir / f'{comp.name}.cpp'
+    return comp.node.gen_dir / f'{comp.name}.cpp'
+
+
+def datatypes_include(model: Model, node: Node) -> str:
+    return include_of(model, node.gen_dir / 'Datatypes.h')
 
 
 def include_of(model: Model, path: Path) -> str:
@@ -69,7 +73,7 @@ def _port(model: Model, it) -> dict:
                 'deprecated': None, 'optional': it.optional, 'meta': None, 'element': None, 'type': t}
     t = a['type']
     tag = a['internalName']
-    if it.kind == 'parameter':
+    if it.kind == 'parameter' and not tag.startswith('/'):  # an absolute tag is a legacy tag kept as binding; others follow the path
         tag = '/' + '/'.join(el.node.path) + '/' + tag
     return {'name': it.name, 'cpp_type': model.type_cpp(el.node, t), 'tag': tag, 'type': t,
             'doc': _one_line(a.get('description')), 'optional': it.optional, 'element': el,
@@ -110,14 +114,12 @@ def build_context(model: Model, comp: Component) -> dict:
                              'doc': _one_line(el.attrs.get('description'))})
     ctx.update(inputs=inputs, outputs=outputs, params=params, alarms=alarms, commands=commands,
                group_ins=group_ins, group_outs=group_outs, group_members=group_members)
-    ctx['sources_dir'] = include_of(model, node.dir)
-    other = [node.dir / c['folder'] for c in node.components if c.get('folder') and c['name'] != comp.name]
-    ctx['sources'] = sorted({'Architecture.kdl'} | {str(p.relative_to(node.dir)) for _, p, k in node.includes
-                                                    if k == 'defs' and not any(o in p.parents for o in other)})
+    ctx['sources_dir'] = include_of(model, node.model_dir)
+    ctx['sources'] = sorted({'Architecture.kdl'} | {str(p.relative_to(node.model_dir)) for _, p, k in node.includes if k == 'defs'})
     # Datatype headers: every ancestor that defines enums
-    ctx['datatype_includes'] = [f'{"/".join(n.path)}/Datatypes.h' for n in reversed(list(node.chain())) if n.enums]
+    ctx['datatype_includes'] = [datatypes_include(model, n) for n in reversed(list(node.chain())) if n.enums]
     for g in group_ins + group_outs:  # the structure is defined in the Datatypes.h of the node that owns the group
-        inc = f'{"/".join(g["element"].node.path)}/Datatypes.h'
+        inc = datatypes_include(model, g['element'].node)
         if inc not in ctx['datatype_includes']:
             ctx['datatype_includes'].append(inc)
 
@@ -220,11 +222,12 @@ def render_datatypes(model: Model, node: Node) -> str:
         groups.append({'name': g.name, 'doc': _one_line(g.attrs.get('description')),
                        'members': [{'name': s.name, 'cpp_type': model.type_cpp(s.node, s.attrs['type']),
                                     'doc': _one_line(s.attrs.get('description'))} for s in model.group_members(g)]})
-    includes = [f'{"/".join(n.path)}/Datatypes.h' for n in reversed(list(node.chain())[1:]) if n.enums or n.elements['signal-group']] \
+    includes = [datatypes_include(model, n) for n in reversed(list(node.chain())[1:]) if n.enums or n.elements['signal-group']] \
         if groups else []
+    sources = ', '.join(f for f in ('Datatypes.kdl', 'Signals.kdl') if (node.model_dir / f).exists())
     return env.get_template('datatypes.h.j2').render(node=node, path=list(node.path), tool_version=TOOL_VERSION, groups=groups,
                                                      includes=includes, enums=node.enums,
-                                                     source=include_of(model, node.dir / 'Datatypes.kdl'))
+                                                     source=f'{include_of(model, node.model_dir)}/{{{sources}}}')
 
 
 def generate(model: Model) -> dict[Path, str]:
@@ -232,7 +235,7 @@ def generate(model: Model) -> dict[Path, str]:
     out: dict[Path, str] = {}
     for node in model.all_nodes():
         if node.enums or node.elements['signal-group']:
-            out[node.dir / 'Datatypes.h'] = render_datatypes(model, node)
+            out[node.gen_dir / 'Datatypes.h'] = render_datatypes(model, node)
     for comp in model.components():
         h, c = render_component(model, comp)
         out[header_path(comp)] = h

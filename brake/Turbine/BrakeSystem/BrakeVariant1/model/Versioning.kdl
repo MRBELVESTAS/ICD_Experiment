@@ -1,0 +1,8 @@
+// Release history of the interfaces owned by this node.
+versioning scheme="MAJOR.MINOR.PATCH" {
+    interface "IBrakeVariant1" {
+        release "1.0.0" date="2026-11-16" baseline=#true {
+            note "Draft baseline reconstructed from attach.jsonl, re-baselined after validation against the runtime implementation (see Brake-ICD-Delta.md) and again after the move to Turbine::BrakeSystem (IBrakeSystem base, groups declared on signals, new layout); still unreleased, no consumer pins it. Earlier contracts are archived in model/releases/archive/"
+        }
+    }
+}

@@ -12,7 +12,7 @@
 //               rate   increase = minor, decrease = major
 //               finer  smaller resolution = minor, larger = major
 //               set    values added = minor, values removed = major
-//               members  (signal-group) members appended = minor, removed / reordered = major;
+//               members  (derived signal-group) members appended = minor, removed / reordered = major;
 //                        appending to a REQUIRED group is major (every provider must supply the new member)
 // "When unsure, treat the change as breaking."
 //
@@ -21,11 +21,13 @@
 
 meta {
     attr "id"         type="String" required=#true  layer="contract" change="major"  // stable identity, never reused
-    attr "since"      type="String" required=#true  layer="doc"      change="none"   // MAJOR.MINOR (or MAJOR.MINOR.PATCH) of first release
+    attr "since"      type="String" required=#true  layer="doc"      change="none"   // MAJOR.MINOR.PATCH of first release
     attr "deprecated" type="String" required=#false layer="doc"      change="none"   // version in which the element was deprecated
     attr "removal"    type="String" required=#false layer="doc"      change="none"   // planned removal version (must be a MAJOR step)
     attr "feature"    type="String" required=#false layer="contract" change="none"   // variant feature that gates this element
-    attr "trace"      type="Trace"  required=#false layer="doc"      change="none"   // requirement= hazard= test= links
+    attr "group"      type="String" required=#false layer="contract" change="major"   // signals only: signal-group the signal belongs to (see below)
+    attr "trace"      type="Trace"  required=#false layer="doc"      change="none"   // requirement= only (id, or comma-separated ids, from the requirement source). Test ids are never stored here
+    attr "provenance" type="Trace"  required=#false layer="doc"      change="none"   // free-form notes on where the definition came from (source=, evidence=, ...); never read by icd trace
 }
 
 template "signal" {
@@ -46,14 +48,13 @@ template "signal" {
     attr "recordedLocally" type="Boolean"            required=#false layer="doc"      change="none"    default=#false
 }
 
-// A signal-group is a named, ordered structure of signals owned by the same node. An interface provides or requires the group
-// as ONE item; the receiver fetches all members together. Members are ordinary `signal` elements (they keep their own contract
-// attributes) but cannot be provided/required on their own. All members must share sampleRateHz and timeoutMs.
-template "signal-group" {
-    attr "description"  type="String"          required=#true layer="doc"      change="none"
-    attr "internalName" type="String"          required=#true layer="binding"  change="none"   // tag of the one port that carries the structure
-    attr "signals"      type="RefList:signal"  required=#true layer="contract" change="members"
-}
+// Signal groups are declared AT THE SIGNAL, not as an element of their own: every signal of a node that carries the same
+// `group="Name"` belongs to the group `Name`, in declaration order. The group is ONE port (a C++ structure, tag
+// Turbine/<node path>/<Name>): the receiver fetches all members together. Members keep their own contract attributes.
+//   - members must be signals of the same node and share sampleRateHz and timeoutMs; a signal with `gate` cannot be a member
+//   - an interface lists all signals of a group or none of them (the group is the port)
+//   - versioning: a new member is MINOR for the provider and breaks a consumer that lists the group (MAJOR), moving a signal
+//     into / out of a group, renaming or reordering is MAJOR. The compatibility check sees the group as one interface item.
 
 template "parameter" {
     attr "description"   type="String"        required=#true  layer="doc"      change="none"

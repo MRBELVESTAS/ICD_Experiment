@@ -1,0 +1,10 @@
+node "BrakeSystem" kind="function" version="1.0.0" {
+    description "Brake of the turbine: functional contract IBrakeSystem and its hardware implementations"
+    include "Datatypes.kdl"
+    include "Variants.kdl"
+    include "Interface.kdl"
+    include "Signals.kdl"
+    include "Versioning.kdl"
+    child "BrakeVariant1"
+    child "BrakeApplyAllowedRotorSpeed"
+}

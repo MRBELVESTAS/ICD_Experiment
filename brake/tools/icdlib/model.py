@@ -7,18 +7,24 @@ from pathlib import Path
 from . import kdlio
 
 ELEMENT_KINDS = ('signal', 'parameter', 'command', 'alarm', 'signal-group')
-META_PROPS = ('id', 'since', 'deprecated', 'removal', 'feature')
+META_PROPS = ('id', 'since', 'deprecated', 'removal', 'feature', 'group')
+
+# A signal-group is not authored: it is derived from the `group` property of its member signals (see Model._derive_groups).
+# Its attributes are classified here because it is not part of templates/element-templates.kdl.
+GROUP_TEMPLATE = {
+    'description': {'type': 'String', 'required': False, 'layer': 'doc', 'change': 'none'},
+    'internalName': {'type': 'String', 'required': False, 'layer': 'binding', 'change': 'none'},
+    'signals': {'type': 'RefList:signal', 'required': False, 'layer': 'contract', 'change': 'members'},
+}
 
 # File name -> top-level KDL node kinds it may contain (the folder convention of the ICD).
 FILE_KINDS = {
     'Datatypes.kdl': {'datatype', 'enum'},
     'Interface.kdl': {'interface'},
     'Signals.kdl': {'signal'},
-    'Groups.kdl': {'signal-group'},
     'Parameters.kdl': {'parameter'},
     'Commands.kdl': {'command'},
     'Alarms.kdl': {'alarm'},
-    'Behavior.kdl': {'statemachine', 'supervision'},
     'Variants.kdl': {'variant-point'},
     'Security.kdl': {'security'},
     'Versioning.kdl': {'versioning'},
@@ -46,6 +52,7 @@ class Element:
     attrs: dict
     args: list = field(default_factory=list)
     trace: dict = field(default_factory=dict)
+    provenance: dict = field(default_factory=dict)
     dup_attrs: list = field(default_factory=list)
 
     @property
@@ -124,6 +131,30 @@ class Node:
         return '::'.join(self.path)
 
     @property
+    def model_dir(self) -> Path:
+        """Human-authored ICD source of this node (Architecture.kdl and the files it includes)."""
+        return self.dir / 'model'
+
+    @property
+    def gen_dir(self) -> Path:
+        """Generated C++ and README (never hand-edited)."""
+        return self.dir / 'gen'
+
+    @property
+    def src_dir(self) -> Path:
+        """Hand-written domain C++."""
+        return self.dir / 'src'
+
+    @property
+    def tests_dir(self) -> Path:
+        return self.dir / 'tests'
+
+    @property
+    def releases_dir(self) -> Path:
+        """Frozen contract snapshots of the interfaces owned by this node."""
+        return self.model_dir / 'releases'
+
+    @property
     def kind(self) -> str:
         return self.props.get('kind', '')
 
@@ -145,24 +176,22 @@ class Node:
 
 @dataclass
 class Component:
+    """The executable component bound to a node. Its C++ namespace is the namespace of the node (the logical architecture path)."""
     name: str
     node: Node
     spec: dict
 
     @property
     def ns(self) -> str:
-        """Namespace chain of the component. The component is itself a level of the hierarchy."""
-        return f'{self.node.ns}::{self.name}'
+        return self.node.ns
 
     @property
     def path(self) -> tuple:
-        return self.node.path + (self.name,)
+        return self.node.path
 
     @property
     def dir(self) -> Path:
-        """Folder of the component's files. Without `folder` it is the node folder; with `folder "X"` it is the subfolder X
-        (a plain file grouping: the namespace stays node::component, the subfolder is not a node)."""
-        return self.node.dir / self.spec['folder'] if self.spec.get('folder') else self.node.dir
+        return self.node.dir
 
 
 class Model:
@@ -173,8 +202,8 @@ class Model:
         self.templates: dict[str, dict] = {}
         self.meta_spec: dict = {}
         self.top: Node | None = None
+        self.requirement_catalogue: set | None = None  # ids from the requirement source (Visure / StaM); None = not checked
         self._visited: set[Path] = set()
-        self._group_index: dict | None = None
 
     # ---------------------------------------------------------------- loading
     def issue(self, severity, code, where, message):
@@ -184,12 +213,29 @@ class Model:
     def load(cls, root: Path) -> 'Model':
         m = cls(root)
         m._load_templates()
-        manifest = m.root / 'Turbine' / 'Architecture.kdl'
+        manifest = m.root / 'Turbine' / 'model' / 'Architecture.kdl'
         if not manifest.exists():
             raise FileNotFoundError(manifest)
         m.top = m._load_node(manifest, None)
+        m._derive_groups()
         m._apply_defaults()
         return m
+
+    def _derive_groups(self):
+        """A signal-group is the set of signals of one node that carry the same `group` name, in declaration order.
+        It is transferred as ONE port (a C++ structure) whose tag follows the architecture path: Turbine/<node path>/<Group>."""
+        for node in self.nodes.values():
+            members: dict[str, list[Element]] = {}
+            for sig in node.elements['signal'].values():
+                if g := sig.props.get('group'):
+                    members.setdefault(str(g), []).append(sig)
+            for g, sigs in members.items():
+                since = min((str(x.props.get('since', '1.0.0')) for x in sigs), key=lambda v: tuple(int(p) for p in v.split('.') if p.isdigit()))
+                node.elements['signal-group'][g] = Element(
+                    kind='signal-group', name=g, node=node, file=sigs[0].file,
+                    props={'id': 'GRP-' + '-'.join(node.path[1:] + (g,)), 'since': since},
+                    attrs={'description': f'Signal group {g}: {len(sigs)} signals published together as one consistent snapshot.',
+                           'internalName': '/'.join(node.path + (g,)), 'signals': [x.name for x in sigs]})
 
     def _apply_defaults(self):
         """Template defaults make optional attributes explicit (e.g. ipProtected = false)."""
@@ -213,8 +259,11 @@ class Model:
                 self.meta_spec = specs
             elif n.name == 'template':
                 self.templates[n.args[0]] = specs
+        self.templates['signal-group'] = {a: dict(v) for a, v in GROUP_TEMPLATE.items()}
 
     def _load_node(self, manifest: Path, parent: Node | None) -> Node | None:
+        """`manifest` is <node>/model/Architecture.kdl. `include` names a file in the same model/ folder, `child` names a
+        sub-folder that holds the child node (<node>/<child>/model/Architecture.kdl)."""
         where = self.rel(manifest)
         if manifest in self._visited:
             self.issue('error', 'INC001', where, 'include cycle or file included twice')
@@ -226,10 +275,13 @@ class Model:
             return None
         n = top[0]
         name = n.args[0]
-        if name != manifest.parent.name:
-            self.issue('error', 'ARC002', where, f'node "{name}" does not match folder "{manifest.parent.name}" '
+        node_dir = manifest.parent.parent
+        if manifest.parent.name != 'model':
+            self.issue('error', 'ARC011', where, 'Architecture.kdl must be in the `model/` folder of its node')
+        if name != node_dir.name:
+            self.issue('error', 'ARC002', where, f'node "{name}" does not match folder "{node_dir.name}" '
                        '(the folder structure defines the namespace)')
-        node = Node(name=name, path=(parent.path if parent else ()) + (name,), dir=manifest.parent,
+        node = Node(name=name, path=(parent.path if parent else ()) + (name,), dir=node_dir,
                     props=dict(n.properties), parent=parent)
         self.nodes[node.path] = node
         if parent:
@@ -245,51 +297,43 @@ class Model:
                     node.components.append(comp)
             elif c.name == 'include':
                 self._include(node, manifest, c.args[0])
+            elif c.name == 'child':
+                self._child(node, manifest, c.args[0])
             else:
                 self.issue('error', 'ARC003', where, f'unknown node attribute `{c.name}`')
-        for comp in node.components:
-            if comp['name'] in {ch.name for ch in node.children}:
-                self.issue('error', 'ARC006', where, f'component "{comp["name"]}" has the same name as a child node '
-                           '(both would define the namespace '
-                           f'{node.ns}::{comp["name"]})')
-        folders = {}
-        for comp in node.components:
-            f = comp.get('folder')
-            if f is None:
-                continue
-            if not isinstance(f, str) or f in ('', '.', '..') or '/' in f or '\\' in f:
-                self.issue('error', 'ARC009', where, f'component "{comp["name"]}": folder must be the name of a direct subfolder')
-            elif not (node.dir / f).is_dir():
-                self.issue('error', 'ARC009', where, f'component "{comp["name"]}": folder "{f}" does not exist')
-            elif (node.dir / f / 'Architecture.kdl').exists():
-                self.issue('error', 'ARC009', where, f'component "{comp["name"]}": folder "{f}" holds an Architecture.kdl, so it is a '
-                           'child node (its own namespace), not a component folder')
-            elif f in folders:
-                self.issue('error', 'ARC010', where, f'components "{folders[f]}" and "{comp["name"]}" share the folder "{f}"')
-            else:
-                folders[f] = comp['name']
         listed = {p for _, p, _ in node.includes}
-        for d in [node.dir] + [node.dir / f for f in folders]:
-            for f in sorted(d.glob('*.kdl')):
-                if f.name != 'Architecture.kdl' and f.resolve() not in listed:
-                    self.issue('warning', 'INC002', self.rel(f), 'file is not included by Architecture.kdl (orphan)')
+        for f in sorted(node.model_dir.glob('*.kdl')):
+            if f.name != 'Architecture.kdl' and f.resolve() not in listed:
+                self.issue('warning', 'INC002', self.rel(f), 'file is not included by Architecture.kdl (orphan)')
         return node
 
     def _include(self, node: Node, manifest: Path, rel: str):
-        target = (manifest.parent / rel).resolve()
         where = self.rel(manifest)
+        if '/' in rel or '\\' in rel or rel in ('', '.', '..'):
+            self.issue('error', 'INC004', where, f'include "{rel}" must be a file of the node\'s own model/ folder '
+                       '(use `child` for a child node)')
+            return
+        target = (manifest.parent / rel).resolve()
         if not target.exists():
             self.issue('error', 'INC003', where, f'include "{rel}" does not exist')
             return
         if target.name == 'Architecture.kdl':
-            if target.parent.parent != node.dir:
-                self.issue('error', 'INC004', where, f'child manifest "{rel}" must be exactly one folder below the node')
-                return
-            node.includes.append((rel, target, 'child'))
-            self._load_node(target, node)
-        else:
-            node.includes.append((rel, target, 'defs'))
-            self._load_defs(node, target)
+            self.issue('error', 'INC004', where, 'a manifest cannot be included; use `child "<Name>"`')
+            return
+        node.includes.append((rel, target, 'defs'))
+        self._load_defs(node, target)
+
+    def _child(self, node: Node, manifest: Path, name: str):
+        where = self.rel(manifest)
+        if '/' in name or '\\' in name or name in ('', '.', '..'):
+            self.issue('error', 'INC004', where, f'child "{name}" must be the name of a direct sub-folder')
+            return
+        target = (node.dir / name / 'model' / 'Architecture.kdl').resolve()
+        if not target.exists():
+            self.issue('error', 'INC003', where, f'child "{name}": {self.rel(target)} does not exist')
+            return
+        node.includes.append((name, target, 'child'))
+        self._load_node(target, node)
 
     def _load_defs(self, node: Node, path: Path):
         where = self.rel(path)
@@ -309,14 +353,9 @@ class Model:
                 node.datatypes[n.args[0]] = dict(n.properties)
             elif kind == 'interface':
                 self._add_interface(node, n, where)
-            elif kind == 'statemachine':
-                if n.args[0] in node.statemachines:
-                    self.issue('error', 'DUP004', where, f'statemachine "{n.args[0]}" is defined twice in {node.ns}')
-                node.statemachines[n.args[0]] = self._statemachine(n)
-            elif kind == 'supervision':
-                if n.args[0] in node.supervisions:
-                    self.issue('error', 'DUP004', where, f'supervision "{n.args[0]}" is defined twice in {node.ns}')
-                node.supervisions[n.args[0]] = {**n.properties, 'trace': self._trace(n)}
+            elif kind in ('statemachine', 'supervision'):
+                self.issue('error', 'BEH000', where, f'`{kind}`: behaviour is not modelled; state machines, guards and alarm supervision '
+                           'are native C++ in the component src/ folder')
             elif kind == 'variant-point':
                 node.variant_points[n.args[0]] = self._variant_point(n)
             elif kind == 'security':
@@ -343,6 +382,8 @@ class Model:
         for c in n.children or []:
             if c.name == 'trace':
                 el.trace = dict(c.properties)
+            elif c.name == 'provenance':
+                el.provenance = dict(c.properties)
             elif c.name == 'args':
                 el.args = [{'name': a.args[0], **a.properties} for a in c.children or []]
             elif c.name in META_PROPS:
@@ -448,11 +489,9 @@ class Model:
         return [s for n in member_names(group) if (s := group.node.elements['signal'].get(n))]
 
     def group_of(self, signal: Element) -> Element | None:
-        """The signal-group a signal belongs to, if any."""
-        if self._group_index is None:
-            self._group_index = {s.fqn: g for node in self.all_nodes() for g in node.elements['signal-group'].values()
-                                 for s in self.group_members(g)}
-        return self._group_index.get(signal.fqn)
+        """The signal-group a signal belongs to (its `group` property), if any."""
+        g = signal.props.get('group')
+        return signal.node.elements['signal-group'].get(str(g)) if g else None
 
     def supervisions_of(self, comp: Component) -> dict:
         """Supervisions of the node that raise an alarm provided by the component's interface.
@@ -509,7 +548,27 @@ class Model:
                 return anc, anc.datatypes[name]
         return None
 
-    def effective_items(self, iface: Interface, _stack=()) -> list[Item]:
+    def effective_items(self, iface: Interface, collapse: bool = True) -> list[Item]:
+        """Items of an interface including the inherited ones. With `collapse` (default) the signals of one group are folded into
+        ONE `signal-group` item at the position of the first member, because the group is the port; with collapse=False every
+        signal stays a separate item (used to validate what the interface lists)."""
+        items = self._raw_items(iface, ())
+        return self._collapse_groups(items) if collapse else items
+
+    def _collapse_groups(self, items: list[Item]) -> list[Item]:
+        out, seen = [], set()
+        for it in items:
+            grp = self.group_of(it.element) if it.kind == 'signal' and it.element is not None else None
+            if grp is None:
+                out.append(it)
+                continue
+            key = (it.direction, grp.fqn)
+            if key not in seen:
+                seen.add(key)
+                out.append(Item(it.direction, 'signal-group', grp.name, grp, it.optional, None, it.inherited_from))
+        return out
+
+    def _raw_items(self, iface: Interface, _stack) -> list[Item]:
         items: list[Item] = []
         if iface.fqn in _stack:
             return items
@@ -517,7 +576,7 @@ class Model:
         if base_ref:
             base = self.resolve(iface.node, base_ref, 'interface')
             if base:
-                for it in self.effective_items(base, _stack + (iface.fqn,)):
+                for it in self._raw_items(base, _stack + (iface.fqn,)):
                     items.append(Item(it.direction, it.kind, it.name, it.element, it.optional, it.external,
                                       it.inherited_from or base.fqn))
         for raw in iface.raw_items:

@@ -13,6 +13,13 @@ every change in the `trace` of the element.  Run it exactly once after build_icd
 
 Usage: python3 analysis/extend_icd.py
 """
+import os
+import sys
+
+if os.environ.get('ICD_REBUILD_DRAFT') != '1':
+    sys.exit(f'{__file__}: bootstrap script of the first Brake draft. It writes the pre-BrakeSystem layout (Turbine/BrakeVariant1, '
+             'Groups.kdl) and would overwrite the maintained model. Set ICD_REBUILD_DRAFT=1 to run it anyway.')
+
 import json
 import re
 import sys

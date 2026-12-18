@@ -1,5 +1,7 @@
 # Brake ICD - delta analysis against the runtime implementation
 
+> Historical document (stage 1/2 of the first draft). Paths, namespaces (`Turbine::BrakeVariant1`) and the `signal-group` element are those of the layout before `Turbine::BrakeSystem`; see [README.md](README.md) and [Brake-ICD-Compliance.md](Brake-ICD-Compliance.md) for the current model.
+
 Baseline: the ICD built from `attach.jsonl` ([Brake-ICD-Analysis.md](Brake-ICD-Analysis.md), `Turbine/BrakeVariant1`, 2 components, 2 interfaces, 6 signal groups).
 Final source of truth: `currentRepo/phBrakeVariant1/` (C++ source, unit tests, PMX, docs) + `currentRepo/BrakeVariant1/*.yml` and `currentRepo/DataModel/` (data model).
 

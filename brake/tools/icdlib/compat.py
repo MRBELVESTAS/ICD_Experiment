@@ -82,7 +82,7 @@ def snapshot(model: Model, iface: Interface) -> dict:
         else:
             entry = _contract_attrs(model, it.element)
             entry['optional'] = it.optional
-            key = f'{it.kind}:{it.element.id}'
+            key = f'{it.kind}:{it.element.id or it.element.name}'
             type_names.update(filter(None, [it.element.attrs.get('type')] + [a.get('type') for a in it.element.args]))
             if it.kind == 'signal-group':  # the contract of every member is part of the group's contract
                 entry['member-signals'] = {}
@@ -300,13 +300,13 @@ def bump_ok(old_v: str, new_v: str, level: str) -> bool:
     if level == 'major':
         return n[0] > o[0]
     if level == 'minor':
-        return n >= (o[0], o[1] + 1)
+        return n >= (o[0], o[1] + 1, 0)
     return n >= o
 
 
 def next_version(old_v: str, level: str) -> str:
     o = vtuple(old_v)
-    return {'major': f'{o[0] + 1}.0', 'minor': f'{o[0]}.{o[1] + 1}', 'none': old_v}[level]
+    return {'major': f'{o[0] + 1}.0.0', 'minor': f'{o[0]}.{o[1] + 1}.0', 'none': old_v}[level]
 
 
 def snapshot_name(iface_fqn: str, version: str) -> str:
@@ -315,8 +315,9 @@ def snapshot_name(iface_fqn: str, version: str) -> str:
 
 def snapshots_for(model: Model, iface_fqn: str) -> list[tuple[str, Path]]:
     stem = iface_fqn.replace('::', '.')
+    node = model.node_at('::'.join(iface_fqn.split('::')[:-1]))
     found = [(p.name[len(stem) + 1:-len('.contract.kdl')], p)
-             for p in (model.root / 'releases').glob(f'{stem}@*.contract.kdl')]
+             for p in node.releases_dir.glob(f'{stem}@*.contract.kdl')] if node else []
     return sorted(found, key=lambda t: vtuple(t[0]))
 
 

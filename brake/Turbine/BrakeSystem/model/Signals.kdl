@@ -1,0 +1,124 @@
+// Signals of the functional node Turbine::BrakeSystem: the variant-neutral contract IBrakeSystem that every brake implementation provides.
+// Source: moved from the BrakeVariant1 model; ids are stable and keep their BRV1 prefix.
+// A `group="X"` property bundles signals into one port; the members of a group are consecutive and in port order.
+
+// ---- Group BrakeStatus: brake state, expected state, feedback and operation request. Published as one port; members share rate and timeout.
+signal "BrakeState" id="SIG-BRV1-0021" since="1.0.0" group="BrakeStatus" {
+    description "Actual brake state determined from the brake pressure: InTransition, Applied or Released (status follows the status of the BrakePress input)."
+    internalName "BrakeState"
+    type "BrakeState"
+    unit "none"
+    timestamp #false
+    quality "good" "invalid"  // runtime: signals::SOutputAndStatusDerived carries a status
+    sampleRateHz 10  // runtime: DataModel [Rate]=100 ms (Brake_Seq) = 10 Hz; unit-test harness runs CBrakeVariant1Deployment at 100 ms (DFIG: Brake_50_seq 50 ms)
+    timeoutMs 0  // TODO: no timeout source
+    trace requirement="TBD-BRAKESYSTEM"
+    provenance attach="application/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1921:3" source="BrakeVariant1.cpp:1921"
+}
+
+signal "BrakeExpectedState" id="SIG-BRV1-0020" since="1.0.0" group="BrakeStatus" {
+    description "Brake state expected by the turbine control (Released or Applied); the brake feedback supervision compares it with BrakeState."
+    internalName "Turbine/BrakeVariant1/BrakeExpectedState"
+    type "BrakeState"
+    unit "none"
+    timestamp #false
+    quality "good" "invalid"  // TODO: plain dao::output port; no status in the source, quality semantics unconfirmed
+    sampleRateHz 10  // runtime: DataModel [Rate]=100 ms (Brake_Seq) = 10 Hz; unit-test harness runs CBrakeVariant1Deployment at 100 ms (DFIG: Brake_50_seq 50 ms)
+    timeoutMs 0  // TODO: no timeout source
+    trace requirement="TBD-BRAKESYSTEM"
+    provenance attach="application/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1920:3" source="BrakeVariant1.cpp:1920"
+}
+
+signal "BrakeFeedbackApplied" id="SIG-BRV1-0018" since="1.0.0" group="BrakeStatus" {
+    description "Feedback signal from the brake pressure switch hardware."
+    internalName "BrakeFeedbackApplied"
+    internalPath "IO.Digital.Input.S208"
+    type "Boolean"
+    unit "none"
+    timestamp #false
+    quality "good" "invalid"  // runtime: signals::SOutputAndStatusDerived carries a status
+    sampleRateHz 10  // runtime: DataModel [Rate]=100 ms (Brake_Seq) = 10 Hz; unit-test harness runs CBrakeVariant1Deployment at 100 ms (DFIG: Brake_50_seq 50 ms)
+    timeoutMs 0  // TODO: no timeout source
+    ipProtected #false
+    trace requirement="TBD-BRAKESYSTEM"
+    provenance attach="application/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1918:3" source="BrakeVariant1.cpp:1918"
+}
+
+signal "BrakeFeedbackReleased" id="SIG-BRV1-0019" since="1.0.0" group="BrakeStatus" {
+    description "True when the brake pressure is below the release limit (brake released). Status follows the BrakePress input."
+    internalName "BrakeFeedbackReleased"
+    type "Boolean"
+    unit "none"
+    timestamp #false
+    quality "good" "invalid"  // runtime: signals::SOutputAndStatusDerived carries a status
+    sampleRateHz 10  // runtime: DataModel [Rate]=100 ms (Brake_Seq) = 10 Hz; unit-test harness runs CBrakeVariant1Deployment at 100 ms (DFIG: Brake_50_seq 50 ms)
+    timeoutMs 0  // TODO: no timeout source
+    trace requirement="TBD-BRAKESYSTEM"
+    provenance attach="application/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1919:3" source="BrakeVariant1.cpp:1919"
+}
+
+signal "BrakeOperationRequest" id="SIG-BRV1-0024" since="1.0.0" group="BrakeStatus" {
+    description "Request currently issued by the brake control state machine: Release, Apply, Drain, ManualRelease, ManualApply or ManualValveCtrl."
+    internalName "Turbine/BrakeVariant1/BrakeOperationRequest"
+    type "BrakeRequest"
+    unit "none"
+    timestamp #false
+    quality "good" "invalid"  // TODO: plain dao::output port; no status in the source, quality semantics unconfirmed
+    sampleRateHz 10  // runtime: DataModel [Rate]=100 ms (Brake_Seq) = 10 Hz; unit-test harness runs CBrakeVariant1Deployment at 100 ms (DFIG: Brake_50_seq 50 ms)
+    timeoutMs 0  // TODO: no timeout source
+    trace requirement="TBD-BRAKESYSTEM"
+    provenance attach="application/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1925:3" source="BrakeVariant1.cpp:1925"
+}
+
+// ---- Group BrakePermissions: permission to apply / release the brake and the reasons when not allowed. Published as one port; members share rate and timeout.
+signal "BrakeApplyAllowed" id="SIG-BRV1-0009" since="1.0.0" group="BrakePermissions" {
+    description "True when the brake may be applied: the safety system allows it, the brake temperature is OK and the rotor speed is not too high."
+    internalName "BrakeApplyAllowed"
+    type "Boolean"
+    unit "none"
+    timestamp #false
+    quality "good" "invalid"  // TODO: plain dao::output port; no status in the source, quality semantics unconfirmed
+    sampleRateHz 10  // runtime: DataModel [Rate]=100 ms (Brake_Seq) = 10 Hz; unit-test harness runs CBrakeVariant1Deployment at 100 ms (DFIG: Brake_50_seq 50 ms)
+    timeoutMs 0  // TODO: no timeout source
+    trace requirement="TBD-BRAKESYSTEM"
+    provenance attach="application/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1909:3" source="BrakeVariant1.cpp:1909"
+}
+
+signal "BrakeReleaseAllowed" id="SIG-BRV1-0010" since="1.0.0" group="BrakePermissions" {
+    description "True when the brake may be released: the safety system allows it (always true while Px_BrakeReleaseAllowedInterfaceUpdated is false)."
+    internalName "BrakeReleaseAllowed"
+    type "Boolean"
+    unit "none"
+    timestamp #false
+    quality "good" "invalid"  // TODO: plain dao::output port; no status in the source, quality semantics unconfirmed
+    sampleRateHz 10  // runtime: DataModel [Rate]=100 ms (Brake_Seq) = 10 Hz; unit-test harness runs CBrakeVariant1Deployment at 100 ms (DFIG: Brake_50_seq 50 ms)
+    timeoutMs 0  // TODO: no timeout source
+    trace requirement="TBD-BRAKESYSTEM"
+    provenance attach="application/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1910:3" source="BrakeVariant1.cpp:1910"
+}
+
+signal "BrakeApplyNotAllowedReason" id="SIG-BRV1-0022" since="1.0.0" group="BrakePermissions" {
+    description "Reason why BrakeApplyAllowed is false (None, SafetyRotorSpeedTooHigh, ModeSelectorPositionWrong, PitchAngleTooLow, SignalFaultAwaitingShutdown, AwaitingIdlePitchAngle, BlockedBySafety, TemperatureTooHigh, RotorSpeedTooHigh)."
+    internalName "Turbine/BrakeVariant1/BrakeApplyNotAllowedReason"
+    type "BrakeApplyNotAllowedReason"
+    unit "none"
+    timestamp #false
+    quality "good" "invalid"  // TODO: plain dao::output port; no status in the source, quality semantics unconfirmed
+    sampleRateHz 10  // runtime: DataModel [Rate]=100 ms (Brake_Seq) = 10 Hz; unit-test harness runs CBrakeVariant1Deployment at 100 ms (DFIG: Brake_50_seq 50 ms)
+    timeoutMs 0  // TODO: no timeout source
+    trace requirement="TBD-BRAKESYSTEM"
+    provenance attach="application/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1923:3" source="BrakeVariant1.cpp:1923"
+}
+
+signal "BrakeReleaseNotAllowedReason" id="SIG-BRV1-0023" since="1.0.0" group="BrakePermissions" {
+    description "Reason why BrakeReleaseAllowed is false (None, RotorLockInTransit, BlockedBySafety)."
+    internalName "Turbine/BrakeVariant1/BrakeReleaseNotAllowedReason"
+    type "BrakeReleaseNotAllowedReason"
+    unit "none"
+    timestamp #false
+    quality "good" "invalid"  // TODO: plain dao::output port; no status in the source, quality semantics unconfirmed
+    sampleRateHz 10  // runtime: DataModel [Rate]=100 ms (Brake_Seq) = 10 Hz; unit-test harness runs CBrakeVariant1Deployment at 100 ms (DFIG: Brake_50_seq 50 ms)
+    timeoutMs 0  // TODO: no timeout source
+    trace requirement="TBD-BRAKESYSTEM"
+    provenance attach="application/phBrakeVariant1/Source/BrakeVariant1/BrakeVariant1.cpp:1924:3" source="BrakeVariant1.cpp:1924"
+}

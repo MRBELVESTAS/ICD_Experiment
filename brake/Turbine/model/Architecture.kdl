@@ -1,0 +1,7 @@
+// Root of the architecture hierarchy (Brake slice). The folder path is the namespace path: every node owns <node>/model/ (this
+// manifest and the files it includes); executable components also own gen/ (generated, never edited), src/ and tests/.
+node "Turbine" kind="system" version="1.0.0" {
+    description "Wind turbine software architecture (ICD draft: Turbine::BrakeSystem slice)"
+    include "Datatypes.kdl"
+    child "BrakeSystem"
+}

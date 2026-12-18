@@ -1,0 +1,11 @@
+node "BrakeApplyAllowedRotorSpeed" kind="component" version="1.0.0" {
+    description "Rotor-speed limitation that gates \"brake apply allowed\" (sub-component attached by CBrakeVariant1)"
+    component "CBrakeApplyAllowedRotorSpeed" {
+        implements "IBrakeApplyAllowedRotorSpeed"
+        cycleMs 100  // runtime: app::Subcomponent, scanned by CBrakeVariant1 (rate = GetComponentBase()->getrate())
+    }
+    include "Interface.kdl"
+    include "Signals.kdl"
+    include "Parameters.kdl"
+    include "Versioning.kdl"
+}

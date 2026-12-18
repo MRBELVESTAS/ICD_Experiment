@@ -1,5 +1,7 @@
 # ICD model of `CBrakeVariant1` and `CBrakeApplyAllowedRotorSpeed`
 
+> Historical document (stage 1/2 of the first draft). Paths, namespaces (`Turbine::BrakeVariant1`) and the `signal-group` element are those of the layout before `Turbine::BrakeSystem`; see [README.md](README.md) and [Brake-ICD-Compliance.md](Brake-ICD-Compliance.md) for the current model.
+
 Source: `software-interface-management/model/attach.jsonl`. Reference methodology: [`fireprotection`](../fireprotection).
 **Scope (decided with the model owner):** only the two components of namespace `Turbine::BrakeVariant1`. `CBrake`
 (`Turbine::Brake`) is out of scope and not modelled. No new functions, variants, facades or interfaces are invented; the

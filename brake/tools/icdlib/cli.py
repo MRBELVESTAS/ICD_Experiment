@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 import sys
 from pathlib import Path
 
@@ -13,7 +14,18 @@ ROOT = Path(__file__).resolve().parents[2]
 
 
 def load(args) -> Model:
-    return Model.load(Path(args.root))
+    model = Model.load(Path(args.root))
+    if getattr(args, 'requirements', None):
+        model.requirement_catalogue = read_catalogue(Path(args.requirements))
+    return model
+
+
+def read_catalogue(path: Path) -> set:
+    """Requirement ids of the requirement source: a JSON list, or one id per line (a CSV/text export; the first column is the id)."""
+    text = path.read_text(encoding='utf-8')
+    if path.suffix == '.json':
+        return {str(x) for x in json.loads(text)}
+    return {line.split(',')[0].strip() for line in text.splitlines() if line.strip() and not line.startswith('#')}
 
 
 def print_issues(model: Model) -> int:
@@ -53,6 +65,7 @@ def cmd_gen(args) -> int:
                 stale += 1
             continue
         if old != text:
+            path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(text)
             print(f'wrote   {rel}')
         else:
@@ -61,6 +74,7 @@ def cmd_gen(args) -> int:
         for rel, text in export.readmes(model).items():
             p = model.root / rel
             if not p.exists() or p.read_text() != text:
+                p.parent.mkdir(parents=True, exist_ok=True)
                 p.write_text(text)
                 print(f'wrote   {rel}')
     elif stale:
@@ -93,7 +107,7 @@ def cmd_snapshot(args) -> int:
             if args.interface and iface.name != args.interface and iface.fqn != args.interface:
                 continue
             snap = compat.snapshot(model, iface)
-            path = Path(args.out) if args.out else model.root / 'releases'
+            path = Path(args.out) if args.out else node.releases_dir
             path = path / compat.snapshot_name(iface.fqn, iface.version)
             path.parent.mkdir(parents=True, exist_ok=True)
             if path.exists() and not args.force:
@@ -172,6 +186,7 @@ def cmd_export(args) -> int:
 def main(argv=None) -> int:
     p = argparse.ArgumentParser(prog='icd', description=__doc__)
     p.add_argument('--root', default=str(ROOT), help='model root (the folder that contains Turbine/)')
+    p.add_argument('--requirements', help='requirement catalogue (JSON list or one id per line): unknown requirement ids become errors')
     sub = p.add_subparsers(dest='cmd', required=True)
     sub.add_parser('validate', help='check templates, references, uniqueness, versions, behaviour').set_defaults(fn=cmd_validate)
     g = sub.add_parser('gen', help='generate component .h/.cpp, Datatypes.h and README.md files')

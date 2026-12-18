@@ -1,0 +1,5 @@
+// Datatypes owned by Turbine::BrakeSystem::BrakeVariant1 (the enums of the brake contract are in the BrakeSystem node).
+
+// Foreign types used by the new ports (opaque: the owning subsystems define the numbering).
+datatype "AcousticSignallingRequest" cpp="EAcousticSignallingRequest" kind="opaque-enum"  // enumerators seen: eDeactivateSignalReq, eCautionSignalReq; docs: Deactivate, Caution, Startup
+datatype "OprState"                  cpp="SubOprCtrl::COprState"       kind="opaque-enum"  // Operation Manager return state; Initialised/Manual/Auto/Stopped seen

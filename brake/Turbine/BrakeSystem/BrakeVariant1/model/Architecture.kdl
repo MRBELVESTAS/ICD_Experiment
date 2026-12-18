@@ -1,0 +1,14 @@
+node "BrakeVariant1" kind="component" version="1.0.0" {
+    description "Hydraulic brake, hardware implementation 1 of IBrakeSystem (legacy namespace Turbine::BrakeVariant1, class CBrakeVariant1)"
+    component "CBrakeVariant1" {
+        implements "IBrakeVariant1"
+        cycleMs 100  // runtime: Brake_Seq / DataModel [Rate]=100 ms; unit-test harness runs the deployment at 100 ms (DFIG: Brake_50_seq 50 ms)
+    }
+    include "Datatypes.kdl"
+    include "Interface.kdl"
+    include "Signals.kdl"
+    include "Parameters.kdl"
+    include "Commands.kdl"
+    include "Alarms.kdl"
+    include "Versioning.kdl"
+}

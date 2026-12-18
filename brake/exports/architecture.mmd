@@ -1,7 +1,11 @@
 flowchart LR
 subgraph Turbine["Turbine"]
-  subgraph Turbine__BrakeVariant1["BrakeVariant1"]
-    Turbine__BrakeVariant1__CBrakeVariant1["CBrakeVariant1"]
-    Turbine__BrakeVariant1__CBrakeApplyAllowedRotorSpeed["CBrakeApplyAllowedRotorSpeed"]
+  subgraph Turbine__BrakeSystem["BrakeSystem"]
+    subgraph Turbine__BrakeSystem__BrakeVariant1["BrakeVariant1"]
+      Turbine__BrakeSystem__BrakeVariant1__CBrakeVariant1["CBrakeVariant1"]
+    end
+    subgraph Turbine__BrakeSystem__BrakeApplyAllowedRotorSpeed["BrakeApplyAllowedRotorSpeed"]
+      Turbine__BrakeSystem__BrakeApplyAllowedRotorSpeed__CBrakeApplyAllowedRotorSpeed["CBrakeApplyAllowedRotorSpeed"]
+    end
   end
 end

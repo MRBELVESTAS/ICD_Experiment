@@ -1,5 +1,7 @@
 # Brake ICD - manual merge: generated skeleton + hand-written logic
 
+> Paths and namespaces in this document are those of the layout before `Turbine::BrakeSystem` (`Turbine/BrakeVariant1/CBrakeVariant1/C*.{h,cpp}`, `C*Impl.*` next to them). They are now `Turbine/BrakeSystem/BrakeVariant1/{gen,src}/`, see [README.md](README.md). Friction items M1-M10 still apply; `BrakeSupplyValveOpen` is no longer a group member.
+
 Branch `experiment/manual-merge`. The behaviour KDL is **removed**; the model is the interface-only contract (`icd check` passes against the 1.0.0 snapshots).
 The generator only produces the component skeleton; the logic of `phBrakeVariant1/Source` is merged **by hand**, the way a developer would, into separate files.
 

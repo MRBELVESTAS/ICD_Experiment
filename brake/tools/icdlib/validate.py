@@ -11,14 +11,17 @@ from .model import ELEMENT_KINDS, META_PROPS, Element, Item, Model, Node, member
 VERSION = re.compile(r'^\d+\.\d+(\.\d+)?$')
 UUID = re.compile(r'^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$')
 PERIOD = re.compile(r'^\d+ (second|minute|hour|day)s?$')
+PLACEHOLDER = 'TBD-'  # requirement id used until the requirement source (Visure or StaM SysML v2) is connected
 
 
 def vtuple(v: str) -> tuple:
-    return tuple(int(x) for x in v.split('.')[:2])
+    """MAJOR.MINOR.PATCH as a tuple; a missing PATCH is 0 (`requires version="1.0"` names a minimum MINOR)."""
+    parts = [int(x) for x in v.split('.')[:3]]
+    return tuple(parts + [0] * (3 - len(parts)))
 
 
 def compatible(built_for: str, provider: str) -> bool:
-    """ICD 9.6: a consumer built for X.Y works with a provider X.Z where Z >= Y."""
+    """A consumer built against X.Y.* works with any provider X.Z.* where Z >= Y (PATCH never matters)."""
     b, p = vtuple(built_for), vtuple(provider)
     return b[0] == p[0] and p[1] >= b[1]
 
@@ -26,6 +29,7 @@ def compatible(built_for: str, provider: str) -> bool:
 class Validator:
     def __init__(self, model: Model):
         self.m = model
+        self.placeholders: dict[str, int] = defaultdict(int)  # node -> elements whose requirement is still a placeholder
 
     def err(self, code, where, msg):
         self.m.issue('error', code, where, msg)
@@ -37,6 +41,8 @@ class Validator:
         for node in self.m.all_nodes():
             self.node_checks(node)
             for kind in ELEMENT_KINDS:
+                if kind == 'signal-group':
+                    continue  # derived from the `group` property of the signals, checked in groups()
                 for el in node.elements[kind].values():
                     self.element(el)
             for iface in node.interfaces.values():
@@ -53,15 +59,23 @@ class Validator:
             self.component(comp)
         self.uniqueness()
         self.unused()
+        for ns, n in sorted(self.placeholders.items()):
+            self.warn('REQ001', ns, f'{n} element(s) still have a placeholder requirement ({PLACEHOLDER}*); replace them with ids from the '
+                      'requirement source once it is defined')
         return self.m.issues
 
     # ------------------------------------------------------------------ nodes
     def node_checks(self, node: Node):
-        where = self.m.rel(node.dir / 'Architecture.kdl')
+        where = self.m.rel(node.model_dir / 'Architecture.kdl')
         if not VERSION.match(node.version):
             self.err('VER001', where, f'node version "{node.version}" is not MAJOR.MINOR[.PATCH]')
         if not node.kind:
             self.err('ARC004', where, 'node has no kind')
+        if len(node.components) > 1:
+            self.err('ARC007', where, f'node has {len(node.components)} components; a node binds one component '
+                     '(model each executable component as its own child node with its own model/ gen/ src/ tests/)')
+        if node.versioning and node.versioning.get('scheme') not in (None, 'MAJOR.MINOR.PATCH'):
+            self.err('VER006', where, f'versioning scheme "{node.versioning["scheme"]}" must be "MAJOR.MINOR.PATCH"')
 
     # --------------------------------------------------------------- elements
     def element(self, el: Element):
@@ -89,9 +103,31 @@ class Validator:
                 self.err('VER001', where, f'`{p}` "{el.props[p]}" is not MAJOR.MINOR[.PATCH]')
         self.element_versions(el, where)
         self.element_semantics(el, where)
+        self.trace(el, where)
         for a in el.args:
             if not (m.find_datatype(el.node, a.get('type', '')) or m.find_enum(el.node, a.get('type', ''))):
                 self.err('TYP001', where, f'argument `{a["name"]}` has unknown type "{a.get("type")}"')
+
+    def trace(self, el: Element, where: str):
+        """`trace` carries requirement links only. Test ids are harvested from <component>/tests/ and CI reports, never stored here."""
+        for k in el.trace:
+            if k == 'test':
+                self.err('TRC001', where, '`trace test=` is not allowed: tests tag themselves with the requirement / element id '
+                         'in <component>/tests/ and `icd trace` joins the CI report')
+            elif k != 'requirement':
+                self.err('TRC002', where, f'unknown trace key `{k}` (only `requirement`; provenance notes go in `provenance`)')
+        req = el.trace.get('requirement')
+        if req is None:
+            return
+        ids = [r.strip() for r in str(req).split(',') if r.strip()]
+        if not ids:
+            self.err('TRC003', where, '`trace requirement` is empty')
+        catalogue = self.m.requirement_catalogue
+        for r in ids:
+            if r.startswith(PLACEHOLDER):
+                self.placeholders[el.node.ns] += 1
+            elif catalogue is not None and r not in catalogue:
+                self.err('REQ002', where, f'requirement "{r}" is not in the requirement catalogue (Visure / StaM export)')
 
     def element_versions(self, el: Element, where: str):
         p = el.props
@@ -178,8 +214,19 @@ class Validator:
             self.err('TYP001', where, 'resolution must be > 0')
         if 'feature' in el.props:
             self.feature(el, where)
+        if 'group' in el.props:
+            self.group_prop(el, where)
         if el.kind == 'alarm' and isinstance(a.get('max-auto-count'), int) and 'max-auto-period' not in a:
             self.err('ALM001', where, 'max-auto-count requires max-auto-period')
+
+    def group_prop(self, el: Element, where: str):
+        g = el.props['group']
+        if el.kind != 'signal':
+            self.err('GRP008', where, '`group` only applies to signals')
+        elif not isinstance(g, str) or not re.match(r'^[A-Za-z_][A-Za-z0-9_]*$', g):
+            self.err('GRP009', where, f'group name {g!r} must be a C++ identifier')
+        elif el.attrs.get('gate'):
+            self.err('GRP007', where, f'signal feeds the consumer-owned gate "{el.attrs["gate"]}" and cannot be a group member')
 
     def feature(self, el: Element, where: str):
         feat = el.props['feature']
@@ -218,12 +265,17 @@ class Validator:
             if not compatible(rq.get('version', '0.0'), dep.version):
                 self.err('VER010', where, f'built against {dep.fqn} {rq["version"]} but provider is {dep.version} '
                          '(same MAJOR and provider MINOR >= required MINOR is needed)')
-            for it in m.effective_items(dep):
+            for it in m.effective_items(dep, collapse=False):
                 if it.direction == 'provided' and it.element:
                     provided_by_dep[(it.kind, it.name)] = dep
         seen = set()
-        for it in m.effective_items(iface):
+        listed = defaultdict(set)  # (direction, group fqn) -> members this interface lists
+        for it in m.effective_items(iface, collapse=False):
             key = (it.direction, it.kind, it.name)
+            if it.kind == 'signal-group':
+                self.err('IFC011', where, f'{it.direction} item "{it.name}": a group is declared on its signals (`group="{it.name}"`); '
+                         'list the signals')
+                continue
             if it.kind not in ELEMENT_KINDS:
                 self.err('IFC008', where, f'{it.direction} item "{it.name}" has unknown kind "{it.kind}" (allowed: {", ".join(ELEMENT_KINDS)})')
                 continue
@@ -240,11 +292,10 @@ class Validator:
             if it.element is None:
                 self.err('REF001', where, f'{it.direction} {it.kind} "{it.name}" cannot be resolved')
                 continue
+            if it.kind == 'signal' and (g := m.group_of(it.element)) is not None:
+                listed[(it.direction, g.fqn)].add(it.name)
             if it.inherited_from:
                 continue
-            if it.kind == 'signal' and (g := m.group_of(it.element)) is not None:
-                self.err('IFC009', where, f'{it.direction} signal "{it.name}" is a member of signal-group "{g.name}" and can only be '
-                         f'{it.direction} through the group')
             if it.direction == 'provided' and iface.node.path != it.element.node.path[:len(iface.node.path)]:
                 self.err('IFC004', where, f'provided {it.kind} "{it.name}" is owned by {it.element.node.ns}, '
                          'outside this node; promote it from a descendant instead')
@@ -252,63 +303,49 @@ class Validator:
                 self.err('IFC005', where, f'required {it.kind} "{it.name}" is not provided by any interface listed in `requires`')
             if it.direction == 'required' and it.element.deprecated:
                 self.warn('DEP001', where, f'required {it.kind} "{it.name}" is deprecated (removal {it.element.props.get("removal")})')
+        for (direction, gfqn), names in listed.items():
+            node = m.node_at('::'.join(gfqn.split('::')[:-1]))
+            group = node.elements['signal-group'][gfqn.split('::')[-1]]
+            missing = [x for x in member_names(group) if x not in names]
+            if missing:
+                self.err('GRP010', where, f'{direction} group "{group.name}" is only partly listed: add {", ".join(missing)} '
+                         '(an interface lists all signals of a group or none, the group is one port)')
 
     # ----------------------------------------------------------------- groups
     def groups(self, node: Node):
-        """signal-group rules: members are distinct signals of this node, in at most one group, with a common rate and timeout."""
-        member_of: dict[str, str] = {}
+        """Rules of the groups derived from `group=` on signals: members are signals of this node with a common rate and timeout."""
         for g in node.elements['signal-group'].values():
-            where = f'{g.file} signal-group {g.name}'
+            where = f'{g.file} group {g.name}'
             names = member_names(g)
-            if not names:
-                self.err('GRP001', where, 'a signal-group needs at least one member')
-            for dup in sorted({n for n in names if names.count(n) > 1}):
-                self.err('GRP003', where, f'member "{dup}" is listed twice')
+            if len(names) == 1:
+                self.warn('GRP011', where, f'group "{g.name}" has a single member "{names[0]}"; a group is meant to bundle related signals')
             if g.name in node.elements['signal'] or g.name in node.elements['parameter']:
                 self.err('GRP005', where, f'the group name collides with a signal or parameter named "{g.name}" in {node.ns}')
-            shape = set()
-            for n in dict.fromkeys(names):
-                sig = node.elements['signal'].get(n)
-                if sig is None:
-                    if self.m.resolve(node, n, 'signal') or self.m.find_in_subtree(node, 'signal', n):
-                        self.err('GRP002', where, f'member "{n}" is not owned by {node.ns}; members must be signals of the same node as the group')
-                    continue  # unknown names are reported as REF001
-                if n in member_of:
-                    self.err('GRP004', where, f'signal "{n}" is already a member of signal-group "{member_of[n]}"')
-                member_of[n] = g.name
-                shape.add((sig.attrs.get('sampleRateHz'), sig.attrs.get('timeoutMs')))
+            members = self.m.group_members(g)
+            shape = {(x.attrs.get('sampleRateHz'), x.attrs.get('timeoutMs')) for x in members}
             if len(shape) > 1:
                 self.err('GRP006', where, 'members must share sampleRateHz and timeoutMs (the group is transferred as one consistent '
                          f'snapshot); found {sorted(shape, key=str)}')
+            features = {x.props.get('feature') for x in members}
+            if len(features) > 1:
+                self.warn('GRP012', where, 'members are gated by different features '
+                          f'({sorted(str(f) for f in features)}); the port exists for all of them. Split the group so that every '
+                          'member of a group has the same `feature`')
 
     # ------------------------------------------------------------- components
     def node_components(self, node: Node):
-        """Rules for nodes with one or several components (the namespace is node::component)."""
+        """The supervisions of a node belong to the alarms provided by its component."""
         if not node.components:
             return
-        where = self.m.rel(node.dir / 'Architecture.kdl')
-        owners = defaultdict(list)  # interface fqn -> component names
-        provided_by = defaultdict(list)  # alarm name -> component names
+        where = self.m.rel(node.model_dir / 'Architecture.kdl')
+        provided = set()
         for c in node.components:
             iface = self.m.resolve(node, c['implements'], 'interface') if c.get('implements') else None
-            if iface is None:
-                continue  # reported by `component`
-            owners[iface.fqn].append(c['name'])
-            for i in self.m.effective_items(iface):
-                if i.kind == 'alarm' and i.direction == 'provided':
-                    provided_by[i.name].append(c['name'])
-        for fqn, names in owners.items():
-            if len(names) > 1:
-                self.err('ARC007', where, f'interface {fqn.split("::")[-1]} is implemented by several components '
-                         f'({", ".join(names)}); every component needs its own interface')
+            if iface is not None:
+                provided |= {i.name for i in self.m.effective_items(iface) if i.kind == 'alarm' and i.direction == 'provided'}
         for aname in node.supervisions:
-            who = provided_by.get(aname, [])
-            if not who:
-                self.err('REF001', f'{self.m.rel(node.dir)} supervision {aname}',
-                         'alarm is not provided by the interface of any component of this node')
-            elif len(who) > 1:
-                self.err('ARC008', f'{self.m.rel(node.dir)} supervision {aname}',
-                         f'alarm is provided by several components ({", ".join(who)}); the supervision is ambiguous')
+            if aname not in provided:
+                self.err('REF001', f'{where} supervision {aname}', 'alarm is not provided by the interface of the component of this node')
 
     def component(self, comp):
         m, where = self.m, f'{self.m.rel(comp.node.dir)} component {comp.name}'
@@ -341,8 +378,6 @@ class Validator:
             hold = sup.get('hold')
             if isinstance(hold, str) and scope.kind_of(hold) != 'parameter':
                 self.err('REF001', w, f'hold "{hold}" is not a parameter of the component')
-        for a in sorted(provided_alarms - set(supervisions)):
-            self.warn('ALM002', where, f'alarm "{a}" has no supervision in Behavior.kdl (never raised by generated code)')
 
     def expr(self, scope: Scope, text: str, where: str):
         try:

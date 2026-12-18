@@ -14,9 +14,9 @@ The experiment has two projects that answer two different questions.
 |---|---|---|
 | Question | Can the ICD format and tooling describe a **new** subsystem end to end? | Can the same format describe an **existing, legacy** subsystem, and can we move to it without touching the running code? |
 | Direction | model → code (greenfield example) | code → model (reverse engineering), then model checked against code |
-| Scope | `Turbine::FireProtection`: facade, 2 functions, 2 variants, 2 components | `Turbine::BrakeVariant1`: 1 node, 2 components, 2 interfaces |
+| Scope | `Turbine::FireProtection`: facade, 2 functions, 2 variants, 2 components | `Turbine::BrakeSystem`: function node `IBrakeSystem` + 2 component nodes, 3 interfaces |
 | Source of truth | the model | the runtime implementation (`phBrakeVariant1`) |
-| Status | complete example, contracts frozen in `releases/`; **work in progress** on signal groups (see below) | draft 1.0.0 baseline validated against the runtime; migration open |
+| Status | complete example in the previous model layout, contracts frozen in `releases/`; **work in progress** on signal groups (see below) | draft 1.0.0 baseline validated against the runtime, moved to the updated Modular ICD layout (`model/ gen/ src/ tests/` per component, groups on signals); code generator and variants still open |
 | Start here | [fireprotection/README.md](fireprotection/README.md) | [brake/README.md](brake/README.md) |
 
 ## How the two relate
@@ -26,8 +26,8 @@ The experiment has two projects that answer two different questions.
 
    | Extension (in `brake/tools`) | Why the legacy code needed it |
    |---|---|
-   | several components per node (`folder`) | `CBrakeVariant1` and `CBrakeApplyAllowedRotorSpeed` share one namespace |
-   | `signal-group` element | one port per group instead of 25 individual tags (consumers fetch a consistent snapshot) |
+   | several components per node (`folder`) | removed again: the updated model has one component per node (leaf node with `model/ gen/ src/ tests/`) |
+   | `signal-group`, now declared as `group="X"` on the signals | one port per group instead of 25 individual tags (consumers fetch a consistent snapshot) |
    | `gate` attribute on signals | outputs that feed consumer-owned gates (`gate::COutput`) cannot be grouped |
    | `optional` external inputs in the compatibility check | many inputs are attached only under a `Px_` configuration |
    | variant features from runtime conditions | `AttachOptional()` configures the component |
@@ -39,14 +39,14 @@ The experiment has two projects that answer two different questions.
 
 * The format is expressive enough for a real subsystem: 26 alarms, 59 parameters, 32 inputs, 28+19 outputs, 23 commands, 7 variant features mapped without redesign.
 * An ICD derived only from the extracted `attach.jsonl` is **structurally right but content-wrong in places** (it cannot see gates, commands or conditional attaching; the alarm export had two fields swapped). The runtime implementation must remain the final source of truth until the model is enforced. Details: [brake/Brake-ICD-Delta.md](brake/Brake-ICD-Delta.md).
-* Transition path that does not touch the runtime first: guard the model with conformance tests (done: `brake/tests/test_runtime_evidence.py`), then make interface changes model-first, then adopt signal groups with dual publication, then generated code, then `requires` edges to neighbours.
+* Transition path that does not touch the runtime first: guard the model with conformance tests (done: `brake/tools/tests/test_runtime_evidence.py`), then make interface changes model-first, then adopt signal groups with dual publication, then generated code, then `requires` edges to neighbours.
 * Blocked on decisions from outside this repo: signal timeouts, command roles (`Security.kdl`), requirement ids, ICD interfaces of the neighbouring subsystems, and whether the platform `dao` framework supports struct outputs (needed by signal groups).
 
 ## Layout
 
 ```
 fireprotection/   ICD example: Turbine/ (model), tools/ (icd CLI), templates/, runtime/ (dao stand-in), releases/, exports/, docs/, tests/
-brake/            ICD of a legacy subsystem: Turbine/ (model), tools/ (extended icd CLI), analysis/ (extraction + evidence pipeline), releases/, exports/, tests/
+brake/            ICD of a legacy subsystem: Turbine/<node>/{model,gen,src,tests} (releases under model/), tools/ (extended icd CLI, tools/tests), analysis/ (extraction + evidence data), exports/
                   currentRepo/  (git-ignored) proprietary runtime source + data model used as evidence
 ```
 

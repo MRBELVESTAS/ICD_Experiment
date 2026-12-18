@@ -1,0 +1,17 @@
+// Functional brake contract of the turbine, independent of the brake hardware. Every brake implementation (BrakeVariant1, ...)
+// provides it through an interface that extends IBrakeSystem.
+interface "IBrakeSystem" id="IF-BRK" since="1.0.0" version="1.0.0" {
+    description "Brake state and the permission to apply / release the brake, independent of the brake hardware"
+
+    provided {
+        signal "BrakeState"
+        signal "BrakeExpectedState"
+        signal "BrakeFeedbackApplied"
+        signal "BrakeFeedbackReleased"
+        signal "BrakeOperationRequest"
+        signal "BrakeApplyAllowed"
+        signal "BrakeReleaseAllowed"
+        signal "BrakeApplyNotAllowedReason"
+        signal "BrakeReleaseNotAllowedReason"
+    }
+}
